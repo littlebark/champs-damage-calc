@@ -584,6 +584,28 @@ private fun ManualCalculatorScreen(
     val needsSpeed = moveNeedsBothSpeeds(moveId)
     val needsBoostCount = moveUsesBoostCount(moveId)
     val needsGender = ownSelection.config.ability?.showdownId == "Rivalry"
+    // 特性自带天气 / 场地（电气制造者、日照等）时自动选上顶部条件；
+    // 换到不带条件的特性时，只把「上次自动设上的」清掉，玩家手改过的不动。
+    var autoWeather by rememberSaveable { mutableStateOf("") }
+    var autoTerrain by rememberSaveable { mutableStateOf("") }
+    LaunchedEffect(ownSelection.config.species.showdownId, ownSelection.config.ability?.showdownId) {
+        val impliedWeather = impliedWeatherForAbility(ownSelection.config.ability?.showdownId)
+        val impliedTerrain = impliedTerrainForAbility(ownSelection.config.ability?.showdownId)
+        if (impliedWeather != null) {
+            if (weather != impliedWeather) weather = impliedWeather
+            autoWeather = impliedWeather
+        } else {
+            if (autoWeather.isNotBlank() && weather == autoWeather) weather = ""
+            autoWeather = ""
+        }
+        if (impliedTerrain != null) {
+            if (terrain != impliedTerrain) terrain = impliedTerrain
+            autoTerrain = impliedTerrain
+        } else {
+            if (autoTerrain.isNotBlank() && terrain == autoTerrain) terrain = ""
+            autoTerrain = ""
+        }
+    }
     // 场地加成看「谁接地」：我方接地才有 1.3 倍，对方接地才会被薄雾/青草削弱。
     val attackerGrounded = isGroundedForHints(
         repository.formFor(ownSelection.config.species)?.types.orEmpty(),
@@ -1075,7 +1097,35 @@ private fun ManualCalculatorScreen(
         }
 
         val hitsNote = effectiveHits?.let { "多段招式：按 $it 段计算" }.orEmpty()
-        result?.let { CalculationResultCard(it, manualStateHints, hitsNote) }
+        val speciesTypes = repository.formFor(ownSelection.config.species)?.types.orEmpty()
+        val detail = CalculationDetail(
+            moveName = move?.entity?.displayName ?: selectedMove,
+            moveType = move?.type.orEmpty(),
+            moveCategory = move?.category.orEmpty(),
+            power = move?.basePower,
+            stab = move?.type?.let { type -> speciesTypes.any { normalizeShowdownId(it) == normalizeShowdownId(type) } } == true,
+            attackerStatLabel = if (usesDefenderAttack) "对方攻击" else offenseLabel,
+            attackerStatValue = if (usesDefenderAttack) {
+                opponentSelection.config.actualStats.atk.toIntOrNull()
+            } else {
+                ownSelection.config.actualStats.asMap()[offenseStat]?.toIntOrNull()
+            },
+            attackerPoints = if (usesDefenderAttack) defenderAttackPoints else attackerPoints,
+            attackerNature = if (usesDefenderAttack) defenderAttackNature else attackerNature,
+            attackerStage = if (usesDefenderAttack) null else attackerStage,
+            attackerAbility = if (usesDefenderAttack) "" else ownSelection.config.ability?.displayName.orEmpty(),
+            attackerItem = if (usesDefenderAttack) "" else ownSelection.config.item?.displayName.orEmpty(),
+            defenderStatLabel = defenseLabel,
+            defenderStatValue = opponentSelection.config.actualStats.asMap()[defenseStat]?.toIntOrNull(),
+            defenderHpValue = opponentSelection.config.actualStats.hp.toIntOrNull(),
+            defenderHpPoints = opponentSelection.config.statPoints.hp.toIntOrNull() ?: 0,
+            defenderPoints = defenderPoints,
+            defenderNature = defenderNature,
+            defenderStage = defenderStage,
+            defenderAbility = opponentSelection.config.ability?.displayName.orEmpty(),
+            defenderItem = opponentSelection.config.item?.displayName.orEmpty(),
+        )
+        result?.let { CalculationResultCard(it, manualStateHints, hitsNote, detail) }
         Spacer(Modifier.height(16.dp))
     }
 }
@@ -2295,6 +2345,7 @@ private fun CalculationResultCard(
     result: CalculationUiResult,
     stateHints: List<String> = emptyList(),
     hitsNote: String = "",
+    detail: CalculationDetail? = null,
 ) {
     SectionCard(if (result.direction == "OWN_TO_OPPONENT") "结果：我方输出" else "结果：我方承伤") {
         Text("${result.attacker}  →  ${result.defender}", fontWeight = FontWeight.Bold)
@@ -2326,6 +2377,116 @@ private fun CalculationResultCard(
             Text("计算提示", fontWeight = FontWeight.Bold, color = Color(0xFFB26A00))
             result.warnings.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
         }
+        if (detail != null) {
+            HorizontalDivider()
+            CalculationDetailPanel(detail)
+        }
+    }
+}
+
+/** 本次计算实际代入的数值，默认折叠，展开后按攻守两栏列出来。 */
+private data class CalculationDetail(
+    val moveName: String,
+    val moveType: String,
+    val moveCategory: String,
+    val power: Int?,
+    val stab: Boolean,
+    val attackerStatLabel: String,
+    val attackerStatValue: Int?,
+    val attackerPoints: Int,
+    val attackerNature: Double,
+    val attackerStage: Int?,
+    val attackerAbility: String,
+    val attackerItem: String,
+    val defenderStatLabel: String,
+    val defenderStatValue: Int?,
+    val defenderHpValue: Int?,
+    val defenderHpPoints: Int,
+    val defenderPoints: Int,
+    val defenderNature: Double,
+    val defenderStage: Int?,
+    val defenderAbility: String,
+    val defenderItem: String,
+)
+
+@Composable
+private fun CalculationDetailPanel(detail: CalculationDetail) {
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    TextButton(
+        onClick = { expanded = !expanded },
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 0.dp, vertical = 2.dp),
+    ) {
+        Text(
+            if (expanded) "本次计算用到的数值 ▴" else "本次计算用到的数值 ▾",
+            style = MaterialTheme.typography.labelLarge,
+            color = Color(0xFF2F6B5E),
+        )
+    }
+    if (!expanded) return
+
+    fun natureText(value: Double): String = when {
+        kotlin.math.abs(value - 1.1) < 0.001 -> "×1.1"
+        kotlin.math.abs(value - 0.9) < 0.001 -> "×0.9"
+        else -> "×1.0"
+    }
+
+    Text(
+        buildString {
+            append(detail.moveType.ifBlank { "—" }).append(" · ").append(detail.moveName)
+            if (detail.moveCategory.isNotBlank()) {
+                append(" · ").append(if (detail.moveCategory == "Special") "特殊" else "物理")
+            }
+            append(" · 威力 ").append(detail.power ?: "—")
+        },
+        style = MaterialTheme.typography.bodySmall,
+        fontWeight = FontWeight.Bold,
+    )
+    if (detail.stab) {
+        Text("属性一致 ×1.5", style = MaterialTheme.typography.bodySmall, color = Color(0xFF2F6B5E))
+    }
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(
+            Modifier
+                .weight(1f)
+                .clip(RoundedCornerShape(8.dp))
+                .background(Color(0xFFF5F6F8))
+                .padding(8.dp),
+            verticalArrangement = Arrangement.spacedBy(3.dp),
+        ) {
+            Text("攻击方", style = MaterialTheme.typography.labelMedium, color = Color(0xFF8A9099))
+            DetailLine("${detail.attackerStatLabel} 实数值", detail.attackerStatValue?.toString() ?: "—")
+            DetailLine("${detail.attackerStatLabel} 点数", detail.attackerPoints.toString())
+            DetailLine("${detail.attackerStatLabel} 性格", natureText(detail.attackerNature))
+            detail.attackerStage?.let { DetailLine("能力等级", if (it >= 0) "+$it" else "$it") }
+            DetailLine("特性", detail.attackerAbility.ifBlank { "无" })
+            DetailLine("持有物", detail.attackerItem.ifBlank { "无" })
+        }
+        Column(
+            Modifier
+                .weight(1f)
+                .clip(RoundedCornerShape(8.dp))
+                .background(Color(0xFFF5F6F8))
+                .padding(8.dp),
+            verticalArrangement = Arrangement.spacedBy(3.dp),
+        ) {
+            Text("防守方", style = MaterialTheme.typography.labelMedium, color = Color(0xFF8A9099))
+            DetailLine("${detail.defenderStatLabel} 实数值", detail.defenderStatValue?.toString() ?: "—")
+            DetailLine("HP 实数值", detail.defenderHpValue?.toString() ?: "—")
+            DetailLine("HP 点数", detail.defenderHpPoints.toString())
+            DetailLine("${detail.defenderStatLabel} 点数", detail.defenderPoints.toString())
+            DetailLine("${detail.defenderStatLabel} 性格", natureText(detail.defenderNature))
+            detail.defenderStage?.let { DetailLine("能力等级", if (it >= 0) "+$it" else "$it") }
+            DetailLine("特性", detail.defenderAbility.ifBlank { "无" })
+            DetailLine("持有物", detail.defenderItem.ifBlank { "无" })
+        }
+    }
+}
+
+@Composable
+private fun DetailLine(label: String, value: String) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(label, style = MaterialTheme.typography.bodySmall, color = Color(0xFF5A616A), modifier = Modifier.weight(1f))
+        Text(value, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold, maxLines = 1)
     }
 }
 

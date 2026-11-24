@@ -1827,6 +1827,28 @@ internal fun hpDependentPower(moveId: String, hpPercent: Int): Int? {
 }
 
 /**
+ * 特性自带的天气 / 场地：选中这类特性时计算器顶部自动带上对应条件。
+ * 只覆盖「出场即开」的特性，受击触发类（沙穴、落雷等）不在此列。
+ */
+internal fun impliedWeatherForAbility(abilityShowdownId: String?): String? =
+    when (normalizeShowdownId(abilityShowdownId.orEmpty())) {
+        "drought", "orichalcumpulse" -> "Sun"
+        "drizzle", "primordialsea" -> "Rain"
+        "sandstream" -> "Sand"
+        "snowwarning" -> "Snow"
+        else -> null
+    }
+
+internal fun impliedTerrainForAbility(abilityShowdownId: String?): String? =
+    when (normalizeShowdownId(abilityShowdownId.orEmpty())) {
+        "electricsurge", "hadronengine" -> "Electric"
+        "grassysurge" -> "Grassy"
+        "mistysurge" -> "Misty"
+        "psychicsurge" -> "Psychic"
+        else -> null
+    }
+
+/**
  * 界面提示用的接地判定，口径同引擎：
  * 重力 / 黑色铁球一定接地；飞行系、浮游特性、气球不接地。
  * 只影响「状态加成」的文案，实际计算仍由引擎负责。
