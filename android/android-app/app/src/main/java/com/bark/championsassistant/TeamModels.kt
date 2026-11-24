@@ -354,6 +354,7 @@ fun buildDamageRequest(
     powerSpot: Boolean = false,
     steelySpirit: Boolean = false,
     flowerGift: Boolean = false,
+    chargedElectricPowerOverride: Int? = null,
     attackerStages: Map<String, Int> = emptyMap(),
     defenderStages: Map<String, Int> = emptyMap(),
     moveHits: Int? = null,
@@ -367,7 +368,7 @@ fun buildDamageRequest(
     if (attackerHpPercent in 1..99) ownBuild.put("currentHpPercent", attackerHpPercent)
     // 多段招式：引擎在每个招式包装层读 hits（不是 move 对象里面），
     // 不传时它会按 2~5 段的默认 3 段算，这里显式写进去。
-    if (moveHits != null) {
+    if (moveHits != null || chargedElectricPowerOverride != null) {
         val moves = ownBuild.optJSONArray("moves")
         if (moves != null) {
             for (index in 0 until moves.length()) {
@@ -377,7 +378,11 @@ fun buildDamageRequest(
                 if (selectedMove.isNullOrBlank() || id.equals(selectedMove, ignoreCase = true) ||
                     normalizeShowdownId(id) == normalizeShowdownId(selectedMove)
                 ) {
-                    wrapper.put("hits", moveHits)
+                    if (moveHits != null) wrapper.put("hits", moveHits)
+                    // 充电状态：引擎只认 isCharge 却不做加成，这里直接按 2 倍基础威力覆盖。
+                    if (chargedElectricPowerOverride != null) {
+                        wrapper.put("basePowerOverride", chargedElectricPowerOverride)
+                    }
                 }
             }
         }

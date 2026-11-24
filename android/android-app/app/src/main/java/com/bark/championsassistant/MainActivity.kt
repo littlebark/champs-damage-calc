@@ -540,6 +540,7 @@ private fun ManualCalculatorScreen(
     var powerSpot by rememberSaveable { mutableStateOf(false) }
     var steelySpirit by rememberSaveable { mutableStateOf(false) }
     var flowerGift by rememberSaveable { mutableStateOf(false) }
+    var charged by rememberSaveable { mutableStateOf(false) }
     var calculating by remember { mutableStateOf(false) }
     var result by remember { mutableStateOf<CalculationUiResult?>(null) }
     var errorMessage by remember { mutableStateOf("") }
@@ -590,6 +591,7 @@ private fun ManualCalculatorScreen(
         if (ownTailwind) add("我方顺风")
         if (opponentTailwind) add("对方顺风")
         if (ownPowerTrick) add("我方力量戏法")
+        if (charged) add("充电")
         if (opponentPowerTrick) add("对方力量戏法")
         if (battleType == "DOUBLE" && helpingHand) add("帮助")
         if (battleType == "DOUBLE" && friendGuard) add("友情防守")
@@ -599,6 +601,11 @@ private fun ManualCalculatorScreen(
         if (battleType == "DOUBLE" && flowerGift) add("花之礼")
     }.joinToString("·").ifBlank { "无" }
     val selectedMultiHitRange = multiHitRange(selectedMove, ownSelection.config.ability?.showdownId)
+    // 充电（以及电磁浮游/风力发电）让下一发电系招式威力翻倍；
+    // 引擎的 isCharge 只写标记不做加成，这里自己按 2 倍基础威力覆盖。
+    val chargedElectricPower = if (
+        charged && move?.type?.equals("Electric", ignoreCase = true) == true && (move.basePower ?: 0) > 0
+    ) (move?.basePower ?: 0) * 2 else null
     val attackerHpPower = if (moveUsesAttackerHp(selectedMove)) hpDependentPower(selectedMove, attackerHpPercent) else null
     val defenderHpPower = if (moveUsesDefenderHp(selectedMove)) hpDependentPower(selectedMove, defenderHpPercent) else null
     val effectiveHits = selectedMultiHitRange?.let { range ->
@@ -616,6 +623,7 @@ private fun ManualCalculatorScreen(
         opponentTailwind = opponentTailwind,
         ownPowerTrick = ownPowerTrick,
         opponentPowerTrick = opponentPowerTrick,
+        charged = charged,
         helpingHand = battleType == "DOUBLE" && helpingHand,
         friendGuard = battleType == "DOUBLE" && friendGuard,
         auroraVeil = auroraVeil,
@@ -725,6 +733,7 @@ private fun ManualCalculatorScreen(
             defenderStatus = defenderStatus,
             attackerHpPercent = if (attackerHpPower != null) attackerHpPercent else 100,
             defenderHpPercent = if (defenderHpPower != null) defenderHpPercent else 100,
+            chargedElectricPowerOverride = chargedElectricPower,
         )
         val startedAt = android.os.SystemClock.elapsedRealtime()
         runtime.calculate(request) { calculation ->
@@ -752,7 +761,7 @@ private fun ManualCalculatorScreen(
         append('|').append(gravity).append(wonderRoom).append(magicRoom)
         append('|').append(ownTailwind).append(ownPowerTrick).append(opponentTailwind).append(opponentPowerTrick)
         append('|').append(helpingHand).append(friendGuard).append(auroraVeil)
-        append('|').append(battery).append(powerSpot).append(steelySpirit).append(flowerGift)
+        append('|').append(battery).append(powerSpot).append(steelySpirit).append(flowerGift).append(charged)
         append('|').append(effectiveHits)
         append('|').append(attackerStatus).append(defenderStatus).append(critical)
         append('|').append(attackerHpPower?.let { attackerHpPercent }).append(defenderHpPower?.let { defenderHpPercent })
@@ -883,6 +892,8 @@ private fun ManualCalculatorScreen(
                 onOwnTailwind = { ownTailwind = it },
                 ownPowerTrick = ownPowerTrick,
                 onOwnPowerTrick = { ownPowerTrick = it },
+                charged = charged,
+                onCharged = { charged = it },
                 opponentTailwind = opponentTailwind,
                 onOpponentTailwind = { opponentTailwind = it },
                 opponentPowerTrick = opponentPowerTrick,
@@ -2087,6 +2098,7 @@ private fun buildStateHints(
     opponentTailwind: Boolean,
     ownPowerTrick: Boolean,
     opponentPowerTrick: Boolean,
+    charged: Boolean = false,
     helpingHand: Boolean,
     friendGuard: Boolean,
     auroraVeil: Boolean,
@@ -2149,6 +2161,7 @@ private fun buildStateHints(
     if (opponentPowerTrick) hints += "对方力量戏法：对方攻击与防御互换"
     if (ownTailwind) hints += "我方顺风：我方速度 2 倍（陀螺球 / 电球与出手顺序）"
     if (opponentTailwind) hints += "对方顺风：对方速度 2 倍（陀螺球 / 电球与出手顺序）"
+    if (charged) hints += "充电：电系招式威力 2 倍（只对电气系招式生效）"
     if (helpingHand) hints += "帮助：伤害 1.5 倍"
     if (friendGuard) hints += "友情防守：伤害 0.75 倍"
     if (battery) hints += "电池：特殊招式 1.3 倍"
@@ -2305,6 +2318,8 @@ private fun OtherConditionsField(
     onOwnTailwind: (Boolean) -> Unit,
     ownPowerTrick: Boolean,
     onOwnPowerTrick: (Boolean) -> Unit,
+    charged: Boolean = false,
+    onCharged: (Boolean) -> Unit = {},
     opponentTailwind: Boolean,
     onOpponentTailwind: (Boolean) -> Unit,
     opponentPowerTrick: Boolean,
@@ -2363,6 +2378,7 @@ private fun OtherConditionsField(
                     )
                     CheckRow("顺风（速度×2）", ownTailwind, onOwnTailwind)
                     CheckRow("力量戏法（攻击↔防御）", ownPowerTrick, onOwnPowerTrick)
+                    CheckRow("充电 / 电磁浮游（电系招式 ×2）", charged, onCharged)
                     Text(
                         "对方",
                         style = MaterialTheme.typography.labelMedium,
