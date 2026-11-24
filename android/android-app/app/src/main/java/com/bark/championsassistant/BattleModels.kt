@@ -1768,6 +1768,34 @@ internal fun moveUsesBoostCount(moveId: String): Boolean =
 
 internal fun storedPowerBasePower(boostCount: Int): Int = 20 + 20 * boostCount.coerceAtLeast(0)
 
+private val MULTI_HIT_VARIABLE_MOVES = setOf(
+    "barrage", "cometpunch", "doubleslap", "furyattack", "furyswipes",
+    "pinmissile", "spikecannon", "bonerush", "armthrust", "bulletseed",
+    "iciclespear", "rockblast", "tailslap", "watershuriken", "scaleshot",
+)
+
+private val MULTI_HIT_FIXED_MOVES = mapOf(
+    "doublekick" to 2, "bonemerang" to 2, "twineedle" to 2, "doublehit" to 2,
+    "geargrind" to 2, "dualchop" to 2, "dragondarts" to 2, "dualwingbeat" to 2,
+    "doubleironbash" to 2, "tachyoncutter" to 2,
+    "surgingstrikes" to 3, "tripleaxel" to 3, "triplekick" to 3,
+    "populationbomb" to 10,
+)
+
+/**
+ * 多段招式的段数区间；不是多段招式返回 null。
+ * 连续攻击（Skill Link）会把 2~5 段固定成 5 段，引擎自己也是这么处理的。
+ */
+internal fun multiHitRange(moveId: String, abilityId: String?): IntRange? {
+    val id = normalizeShowdownId(moveId)
+    if (id in MULTI_HIT_VARIABLE_MOVES) {
+        return if (normalizeShowdownId(abilityId.orEmpty()) == "skilllink") 5..5 else 2..5
+    }
+    val fixed = MULTI_HIT_FIXED_MOVES[id] ?: return null
+    return fixed..fixed
+}
+
+
 private val DEFENDER_DEF_MOVES = setOf("psyshock", "psystrike", "secretsword")
 
 /** 对手三档包络里该取哪一档：吃防御的招取防御档，其余特殊招取特防档。 */

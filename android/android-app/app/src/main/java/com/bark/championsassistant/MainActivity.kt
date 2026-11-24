@@ -526,6 +526,7 @@ private fun ManualCalculatorScreen(
     var defenderSpeedNature by rememberSaveable { mutableStateOf(1.0) }
     // 辅助力量 / 嚣张：威力 = 20 + 20 × 能力上升次数。
     var attackerBoostCount by rememberSaveable { mutableStateOf(0) }
+    var multiHitCount by rememberSaveable { mutableStateOf(3) }
     var calculating by remember { mutableStateOf(false) }
     var result by remember { mutableStateOf<CalculationUiResult?>(null) }
     var errorMessage by remember { mutableStateOf("") }
@@ -581,6 +582,11 @@ private fun ManualCalculatorScreen(
         if (battleType == "DOUBLE" && helpingHand) add("帮助")
         if (battleType == "DOUBLE" && friendGuard) add("友情防守")
     }.joinToString("·").ifBlank { "无" }
+    val selectedMultiHitRange = multiHitRange(selectedMove, ownSelection.config.ability?.showdownId)
+    val effectiveHits = selectedMultiHitRange?.let { range ->
+        if (range.first == range.last) range.first
+        else multiHitCount.coerceIn(range.first, range.last)
+    }
     val manualStateHints = buildStateHints(
         moveId = selectedMove,
         weather = weather,
@@ -686,6 +692,7 @@ private fun ManualCalculatorScreen(
             },
             // 欺诈打的是对方的攻击，能力等级落在对方的 atk 上；其余招式落在吃到的那项防御。
             defenderStages = if (usesDefenderAttack) mapOf("atk" to defenderStage) else mapOf(defenseStat to defenderStage),
+            moveHits = effectiveHits,
         )
         val startedAt = android.os.SystemClock.elapsedRealtime()
         runtime.calculate(request) { calculation ->
@@ -713,6 +720,7 @@ private fun ManualCalculatorScreen(
         append('|').append(gravity).append(wonderRoom).append(magicRoom)
         append('|').append(ownTailwind).append(ownPowerTrick).append(opponentTailwind).append(opponentPowerTrick)
         append('|').append(helpingHand).append(friendGuard).append(auroraVeil)
+        append('|').append(effectiveHits)
     }
     LaunchedEffect(signature) {
         kotlinx.coroutines.delay(300)
@@ -853,6 +861,35 @@ private fun ManualCalculatorScreen(
             )
         }
 
+        if (selectedMultiHitRange != null) {
+            val range = selectedMultiHitRange
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (range.first == range.last) {
+                    Text(
+                        "多段招式：固定 ${range.first} 段",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Color(0xFF6B7278),
+                    )
+                } else {
+                    Text("段数", style = MaterialTheme.typography.labelMedium)
+                    CompactStepper(
+                        value = effectiveHits ?: range.first,
+                        min = range.first,
+                        max = range.last,
+                        onChange = { multiHitCount = it },
+                    )
+                    Text(
+                        "多段招式（${range.first}~${range.last} 段），按实际命中段数选",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Color(0xFF6B7278),
+                    )
+                }
+            }
+        }
+
         CalculatorSideCard(
             title = "攻击方",
             state = ownSelection,
@@ -939,7 +976,8 @@ private fun ManualCalculatorScreen(
             }
         }
 
-        result?.let { CalculationResultCard(it, manualStateHints) }
+        val hitsNote = effectiveHits?.let { "多段招式：按 $it 段计算" }.orEmpty()
+        result?.let { CalculationResultCard(it, manualStateHints, hitsNote) }
         Spacer(Modifier.height(16.dp))
     }
 }
@@ -2012,7 +2050,11 @@ private fun DamagePercentBar(minPercent: Double, maxPercent: Double, totalHp: In
 }
 
 @Composable
-private fun CalculationResultCard(result: CalculationUiResult, stateHints: List<String> = emptyList()) {
+private fun CalculationResultCard(
+    result: CalculationUiResult,
+    stateHints: List<String> = emptyList(),
+    hitsNote: String = "",
+) {
     SectionCard(if (result.direction == "OWN_TO_OPPONENT") "结果：我方输出" else "结果：我方承伤") {
         Text("${result.attacker}  →  ${result.defender}", fontWeight = FontWeight.Bold)
         result.moves.forEachIndexed { index, move ->
@@ -2026,6 +2068,9 @@ private fun CalculationResultCard(result: CalculationUiResult, stateHints: List<
                     fontWeight = FontWeight.Bold,
                     color = if (move.maxPercent >= 100.0) Color(0xFFC8641B) else Color(0xFF2E7D63),
                 )
+                if (hitsNote.isNotBlank()) {
+                    Text(hitsNote, style = MaterialTheme.typography.bodySmall, color = Color(0xFF6B7278))
+                }
                 move.assumptions.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
             }
         }
