@@ -18,6 +18,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -87,6 +88,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -589,7 +591,6 @@ private fun ManualCalculatorScreen(
         if (opponentTailwind) add("对方顺风")
         if (ownPowerTrick) add("我方力量戏法")
         if (opponentPowerTrick) add("对方力量戏法")
-        if (auroraVeil) add("极光幕")
         if (battleType == "DOUBLE" && helpingHand) add("帮助")
         if (battleType == "DOUBLE" && friendGuard) add("友情防守")
         if (battleType == "DOUBLE" && battery) add("电池")
@@ -898,8 +899,6 @@ private fun ManualCalculatorScreen(
                 onSteelySpirit = { steelySpirit = it },
                 flowerGift = flowerGift,
                 onFlowerGift = { flowerGift = it },
-                auroraVeil = auroraVeil,
-                onAuroraVeil = { auroraVeil = it },
             )
         }
 
@@ -1029,6 +1028,8 @@ private fun ManualCalculatorScreen(
             onReflect = { opponentReflect = it },
             lightScreen = opponentLightScreen,
             onLightScreen = { opponentLightScreen = it },
+            auroraVeil = auroraVeil,
+            onAuroraVeil = { auroraVeil = it },
             extraAtkLabel = if (usesDefenderAttack) "对方攻击点数（欺诈取用）" else null,
             extraAtkPoints = if (usesDefenderAttack) defenderAttackPoints else null,
             onExtraAtkPoints = { defenderAttackPoints = it },
@@ -1085,6 +1086,8 @@ private fun CalculatorSideCard(
     onReflect: (Boolean) -> Unit,
     lightScreen: Boolean,
     onLightScreen: (Boolean) -> Unit,
+    auroraVeil: Boolean = false,
+    onAuroraVeil: (Boolean) -> Unit = {},
     // 欺诈：攻击方一侧的点数/性格/等级失效；防守方一侧多出「对方攻击」点数与性格。
     primaryPointsEnabled: Boolean = true,
     stageEnabled: Boolean = true,
@@ -1251,55 +1254,72 @@ private fun CalculatorSideCard(
                     color = Color(0xFF9AA0A6),
                 )
             }
-            if (showSpeedPoints) {
-                StepperField("速度点数（电球／陀螺球用）", speedPoints, 0, 32, Modifier.fillMaxWidth(), onSpeedPoints)
-                Row(
-                    Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+            if (showSpeedPoints || boostCountLabel != null || hpMovePower != null) {
+                Column(
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(Color(0xFFEFF6F3))
+                        .border(1.dp, Color(0xFFC8E0D6), RoundedCornerShape(10.dp))
+                        .padding(horizontal = 10.dp, vertical = 9.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Text(
-                        "速度性格修正",
+                        "因所选招式追加的条件",
                         style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = Color(0xFF2F6B5E),
                     )
-                    listOf(0.9 to "×0.9", 1.0 to "×1.0", 1.1 to "×1.1").forEach { (value, chipLabel) ->
-                        CompactChoiceChip(
-                            label = chipLabel,
-                            selected = kotlin.math.abs(speedNature - value) < 0.001,
-                            onClick = { onSpeedNature(value) },
-                        )
+                    if (showSpeedPoints) {
+                        StepperField("速度点数（电球／陀螺球用）", speedPoints, 0, 32, Modifier.fillMaxWidth(), onSpeedPoints)
+                        Row(
+                            Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                "速度性格修正",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            listOf(0.9 to "×0.9", 1.0 to "×1.0", 1.1 to "×1.1").forEach { (value, chipLabel) ->
+                                CompactChoiceChip(
+                                    label = chipLabel,
+                                    selected = kotlin.math.abs(speedNature - value) < 0.001,
+                                    onClick = { onSpeedNature(value) },
+                                )
+                            }
+                        }
                     }
-                }
-            }
 
-            boostCountLabel?.let { label ->
-                Text(
-                    "$label → 威力 ${storedPowerBasePower(boostCount)}",
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.Bold,
-                )
-                CompactStepper(boostCount, 0, 12, onBoostCount)
-            }
+                    boostCountLabel?.let { label ->
+                        Text(
+                            "$label → 威力 ${storedPowerBasePower(boostCount)}",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        CompactStepper(boostCount, 0, 12, onBoostCount)
+                    }
 
-            hpMovePower?.let { power ->
-                Text(
-                    "自身剩余 HP% → 威力 $power",
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.Bold,
-                )
-                Row(
-                    Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Slider(
-                        value = hpPercent.toFloat(),
-                        onValueChange = { onHpPercent(it.roundToInt().coerceIn(1, 100)) },
-                        valueRange = 1f..100f,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Text("$hpPercent%", style = MaterialTheme.typography.labelLarge)
+                    hpMovePower?.let { power ->
+                        Text(
+                            "自身剩余 HP% → 威力 $power",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        Row(
+                            Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Slider(
+                                value = hpPercent.toFloat(),
+                                onValueChange = { onHpPercent(it.roundToInt().coerceIn(1, 100)) },
+                                valueRange = 1f..100f,
+                                modifier = Modifier.weight(1f),
+                            )
+                            Text("$hpPercent%", style = MaterialTheme.typography.labelLarge)
+                        }
+                    }
                 }
             }
 
@@ -1375,7 +1395,10 @@ private fun CalculatorSideCard(
 
             if (showScreens) {
                 TextButton(onClick = { screensExpanded = !screensExpanded }) {
-                    Text(if (screensExpanded) "对战条件（反射壁 / 光墙）▴" else "对战条件（反射壁 / 光墙）▾")
+                    Text(
+                        if (screensExpanded) "对战条件（反射壁 / 光墙 / 极光幕）▴"
+                        else "对战条件（反射壁 / 光墙 / 极光幕）▾",
+                    )
                 }
                 if (screensExpanded) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1388,6 +1411,13 @@ private fun CalculatorSideCard(
                             selected = lightScreen,
                             onClick = { onLightScreen(!lightScreen) },
                             label = { Text("光墙（特殊减半）") },
+                        )
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FilterChip(
+                            selected = auroraVeil,
+                            onClick = { onAuroraVeil(!auroraVeil) },
+                            label = { Text("极光幕（冰雹/雪天减半）") },
                         )
                     }
                 }
@@ -2159,12 +2189,19 @@ private fun DamagePercentBar(minPercent: Double, maxPercent: Double, totalHp: In
                 Box(Modifier.weight(lo.coerceAtLeast(0.0001f)).fillMaxHeight().background(strong))
                 Spacer(Modifier.weight((1f - lo).coerceAtLeast(0.0001f)))
             }
-            Text(
-                "${formatPercent(minPercent)} – ${formatPercent(maxPercent)}",
-                fontWeight = FontWeight.Bold,
-                color = if (hi > 0.45f) Color.White else Color(0xFF3A4249),
-                style = MaterialTheme.typography.bodyMedium,
-            )
+            Box(
+                Modifier
+                    .clip(RoundedCornerShape(6.dp))
+                    .background(Color(0xE62A3A33))
+                    .padding(horizontal = 7.dp, vertical = 1.dp),
+            ) {
+                Text(
+                    "${formatPercent(minPercent)} – ${formatPercent(maxPercent)}",
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
         }
         Text(
             "HP $totalHp",
@@ -2284,8 +2321,6 @@ private fun OtherConditionsField(
     onSteelySpirit: (Boolean) -> Unit,
     flowerGift: Boolean,
     onFlowerGift: (Boolean) -> Unit,
-    auroraVeil: Boolean,
-    onAuroraVeil: (Boolean) -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -2336,7 +2371,6 @@ private fun OtherConditionsField(
                     )
                     CheckRow("顺风（速度×2）", opponentTailwind, onOpponentTailwind)
                     CheckRow("力量戏法（攻击↔防御）", opponentPowerTrick, onOpponentPowerTrick)
-                    CheckRow("极光幕", auroraVeil, onAuroraVeil)
                     if (battleType == "DOUBLE") {
                         Text(
                             "双打",
@@ -2428,9 +2462,16 @@ private fun <T> SimplePicker(
 
 @Composable
 private fun CheckRow(label: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Checkbox(checked = checked, onCheckedChange = onCheckedChange)
-        Text(label)
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(8.dp))
+            .toggleable(value = checked, role = Role.Checkbox, onValueChange = onCheckedChange)
+            .padding(vertical = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Checkbox(checked = checked, onCheckedChange = null)
+        Text(label, Modifier.weight(1f))
     }
 }
 
