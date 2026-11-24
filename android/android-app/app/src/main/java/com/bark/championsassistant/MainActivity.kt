@@ -480,6 +480,16 @@ private fun ManualCalculatorScreen(
     var terrain by rememberSaveable { mutableStateOf("") }
     var opponentReflect by rememberSaveable { mutableStateOf(false) }
     var opponentLightScreen by rememberSaveable { mutableStateOf(false) }
+    var gravity by rememberSaveable { mutableStateOf(false) }
+    var wonderRoom by rememberSaveable { mutableStateOf(false) }
+    var magicRoom by rememberSaveable { mutableStateOf(false) }
+    var ownTailwind by rememberSaveable { mutableStateOf(false) }
+    var ownPowerTrick by rememberSaveable { mutableStateOf(false) }
+    var opponentTailwind by rememberSaveable { mutableStateOf(false) }
+    var opponentPowerTrick by rememberSaveable { mutableStateOf(false) }
+    var helpingHand by rememberSaveable { mutableStateOf(false) }
+    var friendGuard by rememberSaveable { mutableStateOf(false) }
+    var auroraVeil by rememberSaveable { mutableStateOf(false) }
     var attackerPoints by rememberSaveable { mutableStateOf(0) }
     var attackerStage by rememberSaveable { mutableStateOf(0) }
     var attackerNature by rememberSaveable { mutableStateOf(1.0) }
@@ -539,6 +549,18 @@ private fun ManualCalculatorScreen(
     val needsSpeed = moveNeedsBothSpeeds(moveId)
     val needsBoostCount = moveUsesBoostCount(moveId)
     val needsGender = ownSelection.config.ability?.showdownId == "Rivalry"
+    val otherConditionsSummary = buildList {
+        if (gravity) add("重力")
+        if (wonderRoom) add("奇妙空间")
+        if (magicRoom) add("魔法空间")
+        if (ownTailwind) add("我方顺风")
+        if (opponentTailwind) add("对方顺风")
+        if (ownPowerTrick) add("我方力量戏法")
+        if (opponentPowerTrick) add("对方力量戏法")
+        if (auroraVeil) add("极光幕")
+        if (battleType == "DOUBLE" && helpingHand) add("帮助")
+        if (battleType == "DOUBLE" && friendGuard) add("友情防守")
+    }.joinToString("·").ifBlank { "无" }
 
     fun ownConfig(): PokemonConfig {
         val points = (if (usesDefenderAttack) {
@@ -607,6 +629,16 @@ private fun ManualCalculatorScreen(
             critical = false,
             spread = false,
             tierProfiles = false,
+            gravity = gravity,
+            wonderRoom = wonderRoom,
+            magicRoom = magicRoom,
+            ownTailwind = ownTailwind,
+            ownPowerTrick = ownPowerTrick,
+            opponentTailwind = opponentTailwind,
+            opponentPowerTrick = opponentPowerTrick,
+            helpingHand = battleType == "DOUBLE" && helpingHand,
+            friendGuard = battleType == "DOUBLE" && friendGuard,
+            auroraVeil = auroraVeil,
             attackerStages = when {
                 usesDefenderAttack -> emptyMap()
                 needsBoostCount -> {
@@ -643,6 +675,9 @@ private fun ManualCalculatorScreen(
         append('|').append(defenderAttackPoints).append(defenderAttackNature)
         append('|').append(speedPoints).append(attackerSpeedNature).append(defenderSpeedPoints).append(defenderSpeedNature)
         append('|').append(attackerBoostCount)
+        append('|').append(gravity).append(wonderRoom).append(magicRoom)
+        append('|').append(ownTailwind).append(ownPowerTrick).append(opponentTailwind).append(opponentPowerTrick)
+        append('|').append(helpingHand).append(friendGuard).append(auroraVeil)
     }
     LaunchedEffect(signature) {
         kotlinx.coroutines.delay(300)
@@ -755,6 +790,31 @@ private fun ManualCalculatorScreen(
                 selected = terrain,
                 modifier = Modifier.weight(1f),
                 onSelect = { terrain = it },
+            )
+            OtherConditionsField(
+                modifier = Modifier.weight(1f),
+                summary = otherConditionsSummary,
+                battleType = battleType,
+                gravity = gravity,
+                onGravity = { gravity = it },
+                wonderRoom = wonderRoom,
+                onWonderRoom = { wonderRoom = it },
+                magicRoom = magicRoom,
+                onMagicRoom = { magicRoom = it },
+                ownTailwind = ownTailwind,
+                onOwnTailwind = { ownTailwind = it },
+                ownPowerTrick = ownPowerTrick,
+                onOwnPowerTrick = { ownPowerTrick = it },
+                opponentTailwind = opponentTailwind,
+                onOpponentTailwind = { opponentTailwind = it },
+                opponentPowerTrick = opponentPowerTrick,
+                onOpponentPowerTrick = { opponentPowerTrick = it },
+                helpingHand = helpingHand,
+                onHelpingHand = { helpingHand = it },
+                friendGuard = friendGuard,
+                onFriendGuard = { friendGuard = it },
+                auroraVeil = auroraVeil,
+                onAuroraVeil = { auroraVeil = it },
             )
         }
 
@@ -1859,6 +1919,99 @@ private fun parseCalculation(raw: String): CalculationUiResult {
             localizeWarning(warning.getString("code"), warning.getString("message"))
         }.distinct(),
     )
+}
+
+@Composable
+private fun OtherConditionsField(
+    modifier: Modifier = Modifier,
+    summary: String,
+    battleType: String,
+    gravity: Boolean,
+    onGravity: (Boolean) -> Unit,
+    wonderRoom: Boolean,
+    onWonderRoom: (Boolean) -> Unit,
+    magicRoom: Boolean,
+    onMagicRoom: (Boolean) -> Unit,
+    ownTailwind: Boolean,
+    onOwnTailwind: (Boolean) -> Unit,
+    ownPowerTrick: Boolean,
+    onOwnPowerTrick: (Boolean) -> Unit,
+    opponentTailwind: Boolean,
+    onOpponentTailwind: (Boolean) -> Unit,
+    opponentPowerTrick: Boolean,
+    onOpponentPowerTrick: (Boolean) -> Unit,
+    helpingHand: Boolean,
+    onHelpingHand: (Boolean) -> Unit,
+    friendGuard: Boolean,
+    onFriendGuard: (Boolean) -> Unit,
+    auroraVeil: Boolean,
+    onAuroraVeil: (Boolean) -> Unit,
+) {
+    var expanded by remember { mutableStateOf(false) }
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text("其他", style = MaterialTheme.typography.labelMedium)
+        Box(Modifier.fillMaxWidth()) {
+            OutlinedButton(
+                onClick = { expanded = true },
+                modifier = Modifier.fillMaxWidth(),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+            ) {
+                Text(
+                    summary,
+                    modifier = Modifier.weight(1f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                Text("▾")
+            }
+        }
+    }
+    if (expanded) {
+        AlertDialog(
+            onDismissRequest = { expanded = false },
+            title = { Text("其他场地状态") },
+            text = {
+                Column(
+                    Modifier.verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    Text("全局", style = MaterialTheme.typography.labelMedium, color = Color(0xFF9AA0A6))
+                    CheckRow("重力", gravity, onGravity)
+                    CheckRow("奇妙空间（防御↔特防）", wonderRoom, onWonderRoom)
+                    CheckRow("魔法空间（道具失效）", magicRoom, onMagicRoom)
+                    Text(
+                        "我方",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = Color(0xFF9AA0A6),
+                        modifier = Modifier.padding(top = 8.dp),
+                    )
+                    CheckRow("顺风（速度×2）", ownTailwind, onOwnTailwind)
+                    CheckRow("力量戏法（攻击↔防御）", ownPowerTrick, onOwnPowerTrick)
+                    Text(
+                        "对方",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = Color(0xFF9AA0A6),
+                        modifier = Modifier.padding(top = 8.dp),
+                    )
+                    CheckRow("顺风（速度×2）", opponentTailwind, onOpponentTailwind)
+                    CheckRow("力量戏法（攻击↔防御）", opponentPowerTrick, onOpponentPowerTrick)
+                    CheckRow("极光幕", auroraVeil, onAuroraVeil)
+                    if (battleType == "DOUBLE") {
+                        Text(
+                            "双打",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = Color(0xFF9AA0A6),
+                            modifier = Modifier.padding(top = 8.dp),
+                        )
+                        CheckRow("我方帮助（×1.5）", helpingHand, onHelpingHand)
+                        CheckRow("对方友情防守（×0.75）", friendGuard, onFriendGuard)
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = { expanded = false }) { Text("完成") } },
+        )
+    }
 }
 
 @Composable

@@ -340,6 +340,16 @@ fun buildDamageRequest(
     critical: Boolean,
     spread: Boolean,
     tierProfiles: Boolean = false,
+    gravity: Boolean = false,
+    wonderRoom: Boolean = false,
+    magicRoom: Boolean = false,
+    ownTailwind: Boolean = false,
+    ownPowerTrick: Boolean = false,
+    opponentTailwind: Boolean = false,
+    opponentPowerTrick: Boolean = false,
+    helpingHand: Boolean = false,
+    friendGuard: Boolean = false,
+    auroraVeil: Boolean = false,
     attackerStages: Map<String, Int> = emptyMap(),
     defenderStages: Map<String, Int> = emptyMap(),
 ): String {
@@ -355,6 +365,9 @@ fun buildDamageRequest(
             put("terrain", terrain)
             put("isCritical", critical)
             put("isSpreadMove", spread)
+            put("isGravity", gravity)
+            put("isWonderRoom", wonderRoom)
+            put("isMagicRoom", magicRoom)
             put("attackerSideConditions", JSONObject())
             put("defenderSideConditions", JSONObject())
         })
@@ -376,10 +389,18 @@ fun buildDamageRequest(
             JSONObject().put("mode", "ONE_MOVE").put("moveId", selectedMove)
         })
         root.getJSONObject("battle").apply {
-            put("attackerSideConditions", JSONObject())
+            put("attackerSideConditions", JSONObject().apply {
+                put("tailwind", ownTailwind)
+                put("powerTrick", ownPowerTrick)
+                put("helpingHand", helpingHand)
+            })
             put("defenderSideConditions", JSONObject().apply {
                 put("reflect", opponentReflect)
                 put("lightScreen", opponentLightScreen)
+                put("auroraVeil", auroraVeil)
+                put("tailwind", opponentTailwind)
+                put("powerTrick", opponentPowerTrick)
+                put("friendGuard", friendGuard)
             })
         }
     } else {
