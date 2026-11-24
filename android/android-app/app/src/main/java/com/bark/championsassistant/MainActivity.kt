@@ -534,6 +534,10 @@ private fun ManualCalculatorScreen(
     var critical by rememberSaveable { mutableStateOf(false) }
     var attackerHpPercent by rememberSaveable { mutableStateOf(100) }
     var defenderHpPercent by rememberSaveable { mutableStateOf(100) }
+    var battery by rememberSaveable { mutableStateOf(false) }
+    var powerSpot by rememberSaveable { mutableStateOf(false) }
+    var steelySpirit by rememberSaveable { mutableStateOf(false) }
+    var flowerGift by rememberSaveable { mutableStateOf(false) }
     var calculating by remember { mutableStateOf(false) }
     var result by remember { mutableStateOf<CalculationUiResult?>(null) }
     var errorMessage by remember { mutableStateOf("") }
@@ -588,6 +592,10 @@ private fun ManualCalculatorScreen(
         if (auroraVeil) add("极光幕")
         if (battleType == "DOUBLE" && helpingHand) add("帮助")
         if (battleType == "DOUBLE" && friendGuard) add("友情防守")
+        if (battleType == "DOUBLE" && battery) add("电池")
+        if (battleType == "DOUBLE" && powerSpot) add("能量点")
+        if (battleType == "DOUBLE" && steelySpirit) add("钢之意志")
+        if (battleType == "DOUBLE" && flowerGift) add("花之礼")
     }.joinToString("·").ifBlank { "无" }
     val selectedMultiHitRange = multiHitRange(selectedMove, ownSelection.config.ability?.showdownId)
     val attackerHpPower = if (moveUsesAttackerHp(selectedMove)) hpDependentPower(selectedMove, attackerHpPercent) else null
@@ -610,6 +618,10 @@ private fun ManualCalculatorScreen(
         helpingHand = battleType == "DOUBLE" && helpingHand,
         friendGuard = battleType == "DOUBLE" && friendGuard,
         auroraVeil = auroraVeil,
+        battery = battleType == "DOUBLE" && battery,
+        powerSpot = battleType == "DOUBLE" && powerSpot,
+        steelySpirit = battleType == "DOUBLE" && steelySpirit,
+        flowerGift = battleType == "DOUBLE" && flowerGift,
         attackerStatus = attackerStatus,
         defenderStatus = defenderStatus,
     )
@@ -691,6 +703,10 @@ private fun ManualCalculatorScreen(
             helpingHand = battleType == "DOUBLE" && helpingHand,
             friendGuard = battleType == "DOUBLE" && friendGuard,
             auroraVeil = auroraVeil,
+            battery = battleType == "DOUBLE" && battery,
+            powerSpot = battleType == "DOUBLE" && powerSpot,
+            steelySpirit = battleType == "DOUBLE" && steelySpirit,
+            flowerGift = battleType == "DOUBLE" && flowerGift,
             attackerStages = when {
                 usesDefenderAttack -> emptyMap()
                 needsBoostCount -> {
@@ -735,6 +751,7 @@ private fun ManualCalculatorScreen(
         append('|').append(gravity).append(wonderRoom).append(magicRoom)
         append('|').append(ownTailwind).append(ownPowerTrick).append(opponentTailwind).append(opponentPowerTrick)
         append('|').append(helpingHand).append(friendGuard).append(auroraVeil)
+        append('|').append(battery).append(powerSpot).append(steelySpirit).append(flowerGift)
         append('|').append(effectiveHits)
         append('|').append(attackerStatus).append(defenderStatus).append(critical)
         append('|').append(attackerHpPower?.let { attackerHpPercent }).append(defenderHpPower?.let { defenderHpPercent })
@@ -873,6 +890,14 @@ private fun ManualCalculatorScreen(
                 onHelpingHand = { helpingHand = it },
                 friendGuard = friendGuard,
                 onFriendGuard = { friendGuard = it },
+                battery = battery,
+                onBattery = { battery = it },
+                powerSpot = powerSpot,
+                onPowerSpot = { powerSpot = it },
+                steelySpirit = steelySpirit,
+                onSteelySpirit = { steelySpirit = it },
+                flowerGift = flowerGift,
+                onFlowerGift = { flowerGift = it },
                 auroraVeil = auroraVeil,
                 onAuroraVeil = { auroraVeil = it },
             )
@@ -2035,6 +2060,10 @@ private fun buildStateHints(
     helpingHand: Boolean,
     friendGuard: Boolean,
     auroraVeil: Boolean,
+    battery: Boolean = false,
+    powerSpot: Boolean = false,
+    steelySpirit: Boolean = false,
+    flowerGift: Boolean = false,
     attackerStatus: String = "",
     defenderStatus: String = "",
 ): List<String> {
@@ -2092,6 +2121,10 @@ private fun buildStateHints(
     if (opponentTailwind) hints += "对方顺风：对方速度 2 倍（陀螺球 / 电球与出手顺序）"
     if (helpingHand) hints += "帮助：伤害 1.5 倍"
     if (friendGuard) hints += "友情防守：伤害 0.75 倍"
+    if (battery) hints += "电池：特殊招式 1.3 倍"
+    if (powerSpot) hints += "能量点：伤害 1.3 倍"
+    if (steelySpirit) hints += "钢之意志：钢系招式 1.5 倍"
+    if (flowerGift) hints += "花之礼：晴天时攻击 1.5 倍"
     if (auroraVeil) hints += "极光幕：伤害 0.5 倍"
     if (attackerStatus == "brn") hints += "我方灼伤：物理招式伤害减半（毅力等特性会自动抵消）"
     if (attackerStatus.isNotBlank() && has("facade")) hints += "硬撑：我方带异常状态时威力 2 倍"
@@ -2243,6 +2276,14 @@ private fun OtherConditionsField(
     onHelpingHand: (Boolean) -> Unit,
     friendGuard: Boolean,
     onFriendGuard: (Boolean) -> Unit,
+    battery: Boolean,
+    onBattery: (Boolean) -> Unit,
+    powerSpot: Boolean,
+    onPowerSpot: (Boolean) -> Unit,
+    steelySpirit: Boolean,
+    onSteelySpirit: (Boolean) -> Unit,
+    flowerGift: Boolean,
+    onFlowerGift: (Boolean) -> Unit,
     auroraVeil: Boolean,
     onAuroraVeil: (Boolean) -> Unit,
 ) {
@@ -2305,6 +2346,10 @@ private fun OtherConditionsField(
                         )
                         CheckRow("我方帮助（×1.5）", helpingHand, onHelpingHand)
                         CheckRow("对方友情防守（×0.75）", friendGuard, onFriendGuard)
+                        CheckRow("我方队友电池（特殊招 ×1.3）", battery, onBattery)
+                        CheckRow("我方队友能量点（×1.3）", powerSpot, onPowerSpot)
+                        CheckRow("我方队友钢之意志（钢系 ×1.5）", steelySpirit, onSteelySpirit)
+                        CheckRow("我方队友花之礼（晴天 ×1.5）", flowerGift, onFlowerGift)
                     }
                 }
             },

@@ -350,6 +350,10 @@ fun buildDamageRequest(
     helpingHand: Boolean = false,
     friendGuard: Boolean = false,
     auroraVeil: Boolean = false,
+    battery: Boolean = false,
+    powerSpot: Boolean = false,
+    steelySpirit: Boolean = false,
+    flowerGift: Boolean = false,
     attackerStages: Map<String, Int> = emptyMap(),
     defenderStages: Map<String, Int> = emptyMap(),
     moveHits: Int? = null,
@@ -426,6 +430,10 @@ fun buildDamageRequest(
                 put("tailwind", ownTailwind)
                 put("powerTrick", ownPowerTrick)
                 put("helpingHand", helpingHand)
+                put("battery", battery)
+                put("powerSpot", powerSpot)
+                put("steelySpirit", steelySpirit)
+                put("flowerGift", flowerGift)
             })
             put("defenderSideConditions", JSONObject().apply {
                 put("reflect", opponentReflect)
