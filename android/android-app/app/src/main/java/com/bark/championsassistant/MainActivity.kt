@@ -483,6 +483,9 @@ private fun ManualCalculatorScreen(
     var attackerPoints by rememberSaveable { mutableStateOf(0) }
     var attackerStage by rememberSaveable { mutableStateOf(0) }
     var attackerNature by rememberSaveable { mutableStateOf(1.0) }
+    // 欺诈（Foul Play）吃的是「对方攻击」，所以这两项只在选欺诈时出现在防守方卡片上。
+    var defenderAttackPoints by rememberSaveable { mutableStateOf(0) }
+    var defenderAttackNature by rememberSaveable { mutableStateOf(1.0) }
     var defenderHpPoints by rememberSaveable { mutableStateOf(0) }
     var defenderPoints by rememberSaveable { mutableStateOf(0) }
     var defenderStage by rememberSaveable { mutableStateOf(0) }
@@ -526,11 +529,15 @@ private fun ManualCalculatorScreen(
     // 精神冲击一类的特殊招打的是对手「防御」，加点/性格/等级同理跟着换。
     val defenseStat = if (!isSpecial || moveUsesDefenderDefense(moveId)) "def" else "spd"
     val defenseLabel = if (defenseStat == "def") "防御" else "特防"
+    // 欺诈（Foul Play）用「对方攻击」结算：我方攻击一栏失效，防守方多出攻击点数与性格修正。
+    val usesDefenderAttack = moveUsesDefenderAttack(moveId)
     val needsSpeed = move?.entity?.showdownId == "ElectroBall"
     val needsGender = ownSelection.config.ability?.showdownId == "Rivalry"
 
     fun ownConfig(): PokemonConfig {
-        val points = when (offenseStat) {
+        val points = if (usesDefenderAttack) {
+            StatFields()
+        } else when (offenseStat) {
             "def" -> StatFields(def = attackerPoints.toString())
             "spa" -> StatFields(spa = attackerPoints.toString())
             else -> StatFields(atk = attackerPoints.toString())
@@ -539,7 +546,8 @@ private fun ManualCalculatorScreen(
             ownSelection.config.species,
             points,
             offenseStat,
-            attackerNature,
+            // 欺诈不看攻击方攻击的加成，这一侧性格保持中性，免得影响别的项。
+            if (usesDefenderAttack) 1.0 else attackerNature,
         )
         // 手动计算器里用户选中的那一招就是本次要算的招式，
         // 必须写进攻击方 build 的 moves，否则引擎匹配不到 moveId，会判成 NO_ATTACKER_MOVES。
@@ -548,7 +556,13 @@ private fun ManualCalculatorScreen(
     }
 
     fun opponentConfig(): PokemonConfig {
-        val points = if (defenseStat == "def") {
+        val points = if (usesDefenderAttack) {
+            StatFields(
+                hp = defenderHpPoints.toString(),
+                atk = defenderAttackPoints.toString(),
+                def = defenderPoints.toString(),
+            )
+        } else if (defenseStat == "def") {
             StatFields(hp = defenderHpPoints.toString(), def = defenderPoints.toString())
         } else {
             StatFields(hp = defenderHpPoints.toString(), spd = defenderPoints.toString())
@@ -556,8 +570,8 @@ private fun ManualCalculatorScreen(
         val stats = repository.statsWithNatureMultiplier(
             opponentSelection.config.species,
             points,
-            defenseStat,
-            defenderNature,
+            if (usesDefenderAttack) "atk" else defenseStat,
+            if (usesDefenderAttack) defenderAttackNature else defenderNature,
         )
         return opponentSelection.config.copy(statPoints = points, actualStats = stats, statAlignment = null)
     }
@@ -581,8 +595,9 @@ private fun ManualCalculatorScreen(
             critical = false,
             spread = false,
             tierProfiles = false,
-            attackerStages = mapOf(offenseStat to attackerStage),
-            defenderStages = mapOf(defenseStat to defenderStage),
+            attackerStages = if (usesDefenderAttack) emptyMap() else mapOf(offenseStat to attackerStage),
+            // 欺诈打的是对方的攻击，能力等级落在对方的 atk 上；其余招式落在吃到的那项防御。
+            defenderStages = if (usesDefenderAttack) mapOf("atk" to defenderStage) else mapOf(defenseStat to defenderStage),
         )
         val startedAt = android.os.SystemClock.elapsedRealtime()
         runtime.calculate(request) { calculation ->
@@ -604,6 +619,7 @@ private fun ManualCalculatorScreen(
         append('|').append(weather).append(terrain).append(opponentReflect).append(opponentLightScreen)
         append('|').append(attackerPoints).append(attackerStage).append(attackerNature)
         append('|').append(defenderHpPoints).append(defenderPoints).append(defenderStage).append(defenderNature)
+        append('|').append(defenderAttackPoints).append(defenderAttackNature)
         append('|').append(speedPoints)
     }
     LaunchedEffect(signature) {
@@ -747,6 +763,10 @@ private fun ManualCalculatorScreen(
             onReflect = {},
             lightScreen = false,
             onLightScreen = {},
+            primaryPointsEnabled = !usesDefenderAttack,
+            stageEnabled = !usesDefenderAttack,
+            natureEnabled = !usesDefenderAttack,
+            disabledNote = if (usesDefenderAttack) "欺诈按对方攻击结算，这一栏不参与计算" else null,
             onStateChange = { ownSelection = it },
             onRequestPicker = { pickerRequest = PickerRequest(it, true) },
         )
@@ -778,6 +798,13 @@ private fun ManualCalculatorScreen(
             onReflect = { opponentReflect = it },
             lightScreen = opponentLightScreen,
             onLightScreen = { opponentLightScreen = it },
+            extraAtkLabel = if (usesDefenderAttack) "对方攻击点数（欺诈取用）" else null,
+            extraAtkPoints = if (usesDefenderAttack) defenderAttackPoints else null,
+            onExtraAtkPoints = { defenderAttackPoints = it },
+            extraAtkNature = if (usesDefenderAttack) defenderAttackNature else null,
+            onExtraAtkNature = { defenderAttackNature = it },
+            stageLabel = if (usesDefenderAttack) "对方攻击 等级" else "能力等级",
+            statPointsNote = if (usesDefenderAttack) "欺诈不吃对方这两项，改看上方攻击点数" else null,
             onStateChange = { opponentSelection = it },
             onRequestPicker = { pickerRequest = PickerRequest(it, false) },
         )
@@ -821,6 +848,18 @@ private fun CalculatorSideCard(
     onReflect: (Boolean) -> Unit,
     lightScreen: Boolean,
     onLightScreen: (Boolean) -> Unit,
+    // 欺诈：攻击方一侧的点数/性格/等级失效；防守方一侧多出「对方攻击」点数与性格。
+    primaryPointsEnabled: Boolean = true,
+    stageEnabled: Boolean = true,
+    natureEnabled: Boolean = true,
+    disabledNote: String? = null,
+    extraAtkLabel: String? = null,
+    extraAtkPoints: Int? = null,
+    onExtraAtkPoints: (Int) -> Unit = {},
+    extraAtkNature: Double? = null,
+    onExtraAtkNature: (Double) -> Unit = {},
+    stageLabel: String = "能力等级",
+    statPointsNote: String? = null,
     onStateChange: (CalculatorPokemonState) -> Unit,
     onRequestPicker: (PickerKind) -> Unit,
 ) {
@@ -902,29 +941,73 @@ private fun CalculatorSideCard(
                 Text(
                     "性格",
                     style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = if (natureEnabled) MaterialTheme.colorScheme.onSurfaceVariant else Color(0xFF9AA0A6),
                 )
                 listOf(0.9 to "×0.9", 1.0 to "×1.0", 1.1 to "×1.1").forEach { (value, label) ->
                     CompactChoiceChip(
                         label = label,
                         selected = kotlin.math.abs(nature - value) < 0.001,
                         onClick = { onNatureChange(value) },
+                        enabled = natureEnabled,
                     )
                 }
                 Spacer(Modifier.weight(1f))
                 Text(
-                    "能力等级",
+                    stageLabel,
                     style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = if (stageEnabled) MaterialTheme.colorScheme.onSurfaceVariant else Color(0xFF9AA0A6),
                 )
-                CompactStepper(stage, -6, 6, onStageChange)
+                CompactStepper(stage, -6, 6, onStageChange, enabled = stageEnabled)
+            }
+
+            disabledNote?.let {
+                Text(
+                    it,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = Color(0xFF9AA0A6),
+                )
+            }
+
+            extraAtkLabel?.let { label ->
+                StepperField(label, extraAtkPoints ?: 0, 0, 32, Modifier.fillMaxWidth(), onChange = onExtraAtkPoints)
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        "攻击性格修正",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    listOf(0.9 to "×0.9", 1.0 to "×1.0", 1.1 to "×1.1").forEach { (value, chipLabel) ->
+                        CompactChoiceChip(
+                            label = chipLabel,
+                            selected = kotlin.math.abs((extraAtkNature ?: 1.0) - value) < 0.001,
+                            onClick = { onExtraAtkNature(value) },
+                        )
+                    }
+                }
             }
 
             if (showHpPoints) {
                 StepperField("生命点数", hpPoints, 0, 32, Modifier.fillMaxWidth(), onHpPoints)
-                StepperField("$statLabel 点数", primaryPoints, 0, 32, Modifier.fillMaxWidth(), onPrimaryPoints)
-            } else {
-                StepperField("$statLabel 点数", primaryPoints, 0, 32, Modifier.fillMaxWidth(), onPrimaryPoints)
+            }
+            StepperField(
+                "$statLabel 点数",
+                primaryPoints,
+                0,
+                32,
+                Modifier.fillMaxWidth(),
+                enabled = primaryPointsEnabled,
+                onChange = onPrimaryPoints,
+            )
+            statPointsNote?.let {
+                Text(
+                    it,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = Color(0xFF9AA0A6),
+                )
             }
             if (showSpeedPoints) {
                 StepperField("速度点数（电球用）", speedPoints, 0, 32, Modifier.fillMaxWidth(), onSpeedPoints)
@@ -1015,6 +1098,7 @@ private fun StepperField(
     max: Int,
     modifier: Modifier = Modifier,
     onChange: (Int) -> Unit,
+    enabled: Boolean = true,
 ) {
     var editing by remember { mutableStateOf(false) }
     var draft by remember { mutableStateOf(value.toString()) }
@@ -1037,24 +1121,32 @@ private fun StepperField(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelMedium)
+        Text(
+            label,
+            modifier = Modifier.weight(1f),
+            style = MaterialTheme.typography.labelMedium,
+            color = if (enabled) Color.Unspecified else Color(0xFF9AA0A6),
+        )
         // 两端提供「最小 / 最大」一键落位，中间数字可直接点进去输入
-        CompactTextButton("最小", enabled = value > min) { onChange(min) }
-        CompactRoundButton("−", enabled = value > min) { onChange((value - 1).coerceAtLeast(min)) }
+        CompactTextButton("最小", enabled = enabled && value > min) { onChange(min) }
+        CompactRoundButton("−", enabled = enabled && value > min) { onChange((value - 1).coerceAtLeast(min)) }
         NumericValueBox(
             value = value,
             editing = editing,
             draft = draft,
             onDraftChange = { draft = it },
             onBeginEdit = {
-                draft = value.toString()
-                editing = true
+                if (enabled) {
+                    draft = value.toString()
+                    editing = true
+                }
             },
             onCommit = { if (editing) commitDraft() },
             focusRequester = focusRequester,
+            enabled = enabled,
         )
-        CompactRoundButton("+", enabled = value < max) { onChange((value + 1).coerceAtMost(max)) }
-        CompactTextButton("最大", enabled = value < max) { onChange(max) }
+        CompactRoundButton("+", enabled = enabled && value < max) { onChange((value + 1).coerceAtMost(max)) }
+        CompactTextButton("最大", enabled = enabled && value < max) { onChange(max) }
     }
 }
 
@@ -1067,6 +1159,7 @@ private fun NumericValueBox(
     onBeginEdit: () -> Unit,
     onCommit: () -> Unit,
     focusRequester: FocusRequester,
+    enabled: Boolean = true,
 ) {
     var hadFocus by remember { mutableStateOf(false) }
     Box(
@@ -1084,7 +1177,7 @@ private fun NumericValueBox(
                     Modifier
                 },
             )
-            .clickable(enabled = !editing, onClick = onBeginEdit),
+            .clickable(enabled = enabled && !editing, onClick = onBeginEdit),
         contentAlignment = Alignment.Center,
     ) {
         if (editing) {
@@ -1120,6 +1213,7 @@ private fun NumericValueBox(
                 if (value > 0) "+$value" else value.toString(),
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Bold,
+                color = if (enabled) Color.Unspecified else Color(0xFF9AA0A6),
             )
         }
     }
@@ -1131,20 +1225,22 @@ private fun CompactStepper(
     min: Int,
     max: Int,
     onChange: (Int) -> Unit,
+    enabled: Boolean = true,
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        CompactRoundButton("−", enabled = value > min) { onChange((value - 1).coerceAtLeast(min)) }
+        CompactRoundButton("−", enabled = enabled && value > min) { onChange((value - 1).coerceAtLeast(min)) }
         Text(
             if (value > 0) "+$value" else value.toString(),
             modifier = Modifier.widthIn(min = 30.dp),
             style = MaterialTheme.typography.bodyLarge,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
+            color = if (enabled) Color.Unspecified else Color(0xFF9AA0A6),
         )
-        CompactRoundButton("+", enabled = value < max) { onChange((value + 1).coerceAtMost(max)) }
+        CompactRoundButton("+", enabled = enabled && value < max) { onChange((value + 1).coerceAtMost(max)) }
     }
 }
 
@@ -1201,14 +1297,19 @@ private fun CompactChoiceChip(
     label: String,
     selected: Boolean,
     onClick: () -> Unit,
+    enabled: Boolean = true,
 ) {
     Box(
         Modifier
             .background(
-                if (selected) MaterialTheme.colorScheme.secondaryContainer else Color(0xFFF1F2F6),
+                if (selected) {
+                    MaterialTheme.colorScheme.secondaryContainer
+                } else {
+                    Color(0xFFF1F2F6)
+                },
                 RoundedCornerShape(50),
             )
-            .clickable(onClick = onClick)
+            .then(if (enabled) Modifier.clickable(onClick = onClick) else Modifier)
             .padding(horizontal = 10.dp, vertical = 6.dp),
         contentAlignment = Alignment.Center,
     ) {
@@ -1216,7 +1317,11 @@ private fun CompactChoiceChip(
             label,
             style = MaterialTheme.typography.labelLarge,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-            color = if (selected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+            color = when {
+                !enabled -> Color(0xFF9AA0A6)
+                selected -> MaterialTheme.colorScheme.onSecondaryContainer
+                else -> MaterialTheme.colorScheme.onSurfaceVariant
+            },
         )
     }
 }

@@ -1734,6 +1734,10 @@ internal fun moveUsesAttackerDefense(moveId: String): Boolean =
 internal fun moveUsesDefenderDefense(moveId: String): Boolean =
     normalizeShowdownId(moveId) in DEFENDER_DEF_MOVES
 
+/** 欺诈：拿对手的「攻击」当攻击力，攻击方自己的攻击加点与等级都不参与。 */
+internal fun moveUsesDefenderAttack(moveId: String): Boolean =
+    normalizeShowdownId(moveId) == "foulplay"
+
 private val DEFENDER_DEF_MOVES = setOf("psyshock", "psystrike", "secretsword")
 
 /** 对手三档包络里该取哪一档：吃防御的招取防御档，其余特殊招取特防档。 */

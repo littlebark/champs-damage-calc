@@ -1028,6 +1028,10 @@ internal class BattleOverlayController(
             val opponentLabelText = (pickedForm ?: opponentMegaForm)?.displayName ?: localizedOpponent.displayName
             publish("按当前画面计算：${localizedOwn.displayName} 对 $opponentLabelText")
         }
+        // 欺诈吃的是对方攻击，对方的加点/性格对局里读不出来：统一按 0 点、中性结算，这里只做一次说明。
+        if (containingMoves.any { moveUsesDefenderAttack(it.entity.showdownId) }) {
+            publish("欺诈按对方攻击 0 点 / 性格 ×1.0 计算，实际请按对方的加点自行判断")
+        }
         showDirectHud()
     }
 

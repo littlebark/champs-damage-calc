@@ -23,6 +23,13 @@ class MoveStatOverrideTest {
     }
 
     @Test
+    fun foulPlayUsesDefenderAttack() {
+        assertTrue(moveUsesDefenderAttack("Foul Play"))
+        assertTrue(moveUsesDefenderAttack("foulplay"))
+        assertFalse(moveUsesDefenderAttack("Body Press"))
+    }
+
+    @Test
     fun tierProfileFollowsRealDefensiveStat() {
         assertEquals(TIER_PROFILE_PHYSICAL, damageTierProfileId("Body Press", "Physical"))
         assertEquals(TIER_PROFILE_PHYSICAL, damageTierProfileId("Psyshock", "Special"))
