@@ -561,6 +561,21 @@ private fun ManualCalculatorScreen(
         if (battleType == "DOUBLE" && helpingHand) add("帮助")
         if (battleType == "DOUBLE" && friendGuard) add("友情防守")
     }.joinToString("·").ifBlank { "无" }
+    val manualStateHints = buildStateHints(
+        moveId = selectedMove,
+        weather = weather,
+        terrain = terrain,
+        gravity = gravity,
+        wonderRoom = wonderRoom,
+        magicRoom = magicRoom,
+        ownTailwind = ownTailwind,
+        opponentTailwind = opponentTailwind,
+        ownPowerTrick = ownPowerTrick,
+        opponentPowerTrick = opponentPowerTrick,
+        helpingHand = battleType == "DOUBLE" && helpingHand,
+        friendGuard = battleType == "DOUBLE" && friendGuard,
+        auroraVeil = auroraVeil,
+    )
 
     fun ownConfig(): PokemonConfig {
         val points = (if (usesDefenderAttack) {
@@ -904,7 +919,7 @@ private fun ManualCalculatorScreen(
             }
         }
 
-        result?.let { CalculationResultCard(it) }
+        result?.let { CalculationResultCard(it, manualStateHints) }
         Spacer(Modifier.height(16.dp))
     }
 }
@@ -1857,8 +1872,85 @@ private fun dismissingKeyboardActions(): KeyboardActions {
     )
 }
 
+/**
+ * 把当前选中的天气/场地/其他状态翻译成「对伤害有什么影响」的说明，
+ * 只在计算器页展示（引擎本身已按这些字段计算）。
+ */
+private fun buildStateHints(
+    moveId: String,
+    weather: String,
+    terrain: String,
+    gravity: Boolean,
+    wonderRoom: Boolean,
+    magicRoom: Boolean,
+    ownTailwind: Boolean,
+    opponentTailwind: Boolean,
+    ownPowerTrick: Boolean,
+    opponentPowerTrick: Boolean,
+    helpingHand: Boolean,
+    friendGuard: Boolean,
+    auroraVeil: Boolean,
+): List<String> {
+    val move = moveId.lowercase().filter { it.isLetterOrDigit() }
+    val hints = mutableListOf<String>()
+    fun has(vararg ids: String) = ids.any { move == it }
+
+    when (weather) {
+        "Sun" -> hints += "晴天：火系招式 1.5 倍、水系 0.5 倍"
+        "Rain" -> hints += "雨天：水系招式 1.5 倍、火系 0.5 倍"
+        "Sand" -> hints += "沙暴：日光束 / 日光刃 威力减半"
+        "Snow" -> hints += "雪天：日光束 / 日光刃 威力减半"
+    }
+    if (weather.isNotBlank()) {
+        if (has("weatherball")) hints += "气象球：威力 2 倍，属性跟随天气"
+        if (has("hydrosteam") && weather == "Sun") hints += "水蒸气：晴天威力 1.5 倍"
+        if (has("solarbeam", "solarblade") && weather in listOf("Rain", "Sand", "Snow")) {
+            hints += "日光类招式在当前天气下威力减半"
+        }
+    }
+
+    when (terrain) {
+        "Electric" -> {
+            hints += "电气场地：接地的电气系招式 1.3 倍"
+            if (has("risingvoltage")) hints += "电力上升：威力 2 倍"
+            if (has("psyblade")) hints += "精神之刃：威力 1.5 倍"
+        }
+        "Grassy" -> {
+            hints += "青草场地：接地的草系招式 1.3 倍，地震 / 重踏 0.5 倍"
+        }
+        "Psychic" -> {
+            hints += "精神场地：接地的超能系招式 1.3 倍"
+            if (has("expandingforce")) hints += "广域战力：威力 1.5 倍，双打变范围攻击"
+        }
+        "Misty" -> {
+            hints += "薄雾场地：龙系招式 0.5 倍"
+            if (has("mistyexplosion")) hints += "薄雾爆炸：威力 1.5 倍"
+        }
+    }
+    if (terrain.isNotBlank() && has("terrainpulse")) hints += "大地波动：威力 2 倍，属性跟随场地"
+    if (terrain == "Psychic") hints += "精神场地下，对方接地时先制招式会失效"
+
+    if (gravity) {
+        hints += "重力：全场接地，地面系招式可以打中飞行 / 飘浮 / 气球"
+        if (has("gravapple")) hints += "万有引力：威力 1.5 倍"
+    }
+    if (wonderRoom) hints += "奇妙空间：防御与特防互换，扑击、精神冲击类反过来取另一项"
+    if (magicRoom) {
+        hints += "魔法空间：全部道具失效（命玉、专爱、石板等都不算）"
+        if (has("acrobatics")) hints += "杂技：因无道具生效，威力 2 倍"
+    }
+    if (ownPowerTrick) hints += "我方力量戏法：攻击与防御互换，扑击按互换后的数值"
+    if (opponentPowerTrick) hints += "对方力量戏法：对方攻击与防御互换"
+    if (ownTailwind) hints += "我方顺风：我方速度 2 倍（陀螺球 / 电球与出手顺序）"
+    if (opponentTailwind) hints += "对方顺风：对方速度 2 倍（陀螺球 / 电球与出手顺序）"
+    if (helpingHand) hints += "帮助：伤害 1.5 倍"
+    if (friendGuard) hints += "友情防守：伤害 0.75 倍"
+    if (auroraVeil) hints += "极光幕：伤害 0.5 倍"
+    return hints
+}
+
 @Composable
-private fun CalculationResultCard(result: CalculationUiResult) {
+private fun CalculationResultCard(result: CalculationUiResult, stateHints: List<String> = emptyList()) {
     SectionCard(if (result.direction == "OWN_TO_OPPONENT") "结果：我方输出" else "结果：我方承伤") {
         Text("${result.attacker}  →  ${result.defender}", fontWeight = FontWeight.Bold)
         result.moves.forEachIndexed { index, move ->
@@ -1876,6 +1968,11 @@ private fun CalculationResultCard(result: CalculationUiResult) {
             }
         }
         if (result.moves.isEmpty()) Text("没有可计算的招式，请重新选择。", color = Color(0xFFB26A00))
+        if (stateHints.isNotEmpty()) {
+            HorizontalDivider()
+            Text("状态加成（已计入）", fontWeight = FontWeight.Bold, color = Color(0xFF2F6B5E))
+            stateHints.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
+        }
         if (result.warnings.isNotEmpty()) {
             HorizontalDivider()
             Text("计算提示", fontWeight = FontWeight.Bold, color = Color(0xFFB26A00))
