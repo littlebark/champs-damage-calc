@@ -355,9 +355,12 @@ fun buildDamageRequest(
     moveHits: Int? = null,
     attackerStatus: String = "",
     defenderStatus: String = "",
+    attackerHpPercent: Int = 100,
+    defenderHpPercent: Int = 100,
 ): String {
     val ownBuild = own.toBuildJson("OWN_BUILD").apply { putStages(attackerStages) }
     if (attackerStatus.isNotBlank()) ownBuild.put("status", attackerStatus)
+    if (attackerHpPercent in 1..99) ownBuild.put("currentHpPercent", attackerHpPercent)
     // 多段招式：引擎在每个招式包装层读 hits（不是 move 对象里面），
     // 不传时它会按 2~5 段的默认 3 段算，这里显式写进去。
     if (moveHits != null) {
@@ -404,10 +407,12 @@ fun buildDamageRequest(
             if (tierProfiles) tierDefenderProfileSet(opponentBuild.getJSONObject("species"))
             else exactDefenderProfile(opponentBuild),
         )
-        if (defenderStatus.isNotBlank()) {
+        if (defenderStatus.isNotBlank() || defenderHpPercent in 1..99) {
             root.optJSONObject("defenderProfileSet")?.optJSONArray("profiles")?.let { profiles ->
                 for (index in 0 until profiles.length()) {
-                    profiles.optJSONObject(index)?.put("status", defenderStatus)
+                    val profile = profiles.optJSONObject(index) ?: continue
+                    if (defenderStatus.isNotBlank()) profile.put("status", defenderStatus)
+                    if (defenderHpPercent in 1..99) profile.put("currentHpPercent", defenderHpPercent)
                 }
             }
         }

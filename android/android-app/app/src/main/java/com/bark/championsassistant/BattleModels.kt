@@ -1768,8 +1768,7 @@ internal fun moveUsesBoostCount(moveId: String): Boolean =
 
 internal fun storedPowerBasePower(boostCount: Int): Int = 20 + 20 * boostCount.coerceAtLeast(0)
 
-private val MULTI_HIT_VARIABLE_MOVES = setOf(
-    "barrage", "cometpunch", "doubleslap", "furyattack", "furyswipes",
+private val MULTI_HIT_VARIABLE_MOVES = setOf(    "barrage", "cometpunch", "doubleslap", "furyattack", "furyswipes",
     "pinmissile", "spikecannon", "bonerush", "armthrust", "bulletseed",
     "iciclespear", "rockblast", "tailslap", "watershuriken", "scaleshot",
 )
@@ -1794,6 +1793,39 @@ internal fun multiHitRange(moveId: String, abilityId: String?): IntRange? {
     val fixed = MULTI_HIT_FIXED_MOVES[id] ?: return null
     return fixed..fixed
 }
+
+/** 威力随「我方剩余 HP」变化的招式：喷火 / 喷水 / 巨龙威能 / 抓狂 / 起死回生。 */
+internal fun moveUsesAttackerHp(moveId: String): Boolean =
+    normalizeShowdownId(moveId) in setOf(
+        "eruption", "waterspout", "dragonenergy", "flail", "reversal",
+    )
+
+/** 威力随「对方剩余 HP」变化的招式：紧压（Hard Press）。 */
+internal fun moveUsesDefenderHp(moveId: String): Boolean =
+    normalizeShowdownId(moveId) == "hardpress"
+
+/** 与引擎同口径的威力换算，用于界面上的「剩余 HP% → 威力 N」提示。 */
+internal fun hpDependentPower(moveId: String, hpPercent: Int): Int? {
+    val id = normalizeShowdownId(moveId)
+    val pct = hpPercent.coerceIn(1, 100)
+    return when (id) {
+        "eruption", "waterspout", "dragonenergy" -> (150 * pct) / 100
+        "hardpress" -> pct.coerceAtLeast(1)
+        "flail", "reversal" -> {
+            val band = (48 * pct) / 100
+            when {
+                band <= 1 -> 200
+                band <= 4 -> 150
+                band <= 9 -> 100
+                band <= 16 -> 80
+                band <= 32 -> 40
+                else -> 20
+            }
+        }
+        else -> null
+    }
+}
+
 
 
 private val DEFENDER_DEF_MOVES = setOf("psyshock", "psystrike", "secretsword")

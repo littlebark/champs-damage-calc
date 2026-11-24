@@ -60,6 +60,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -94,6 +95,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import org.json.JSONObject
+import kotlin.math.roundToInt
 
 class MainActivity : ComponentActivity() {
     private lateinit var engineRuntime: DamageEngineRuntime
@@ -530,6 +532,8 @@ private fun ManualCalculatorScreen(
     var attackerStatus by rememberSaveable { mutableStateOf("") }
     var defenderStatus by rememberSaveable { mutableStateOf("") }
     var critical by rememberSaveable { mutableStateOf(false) }
+    var attackerHpPercent by rememberSaveable { mutableStateOf(100) }
+    var defenderHpPercent by rememberSaveable { mutableStateOf(100) }
     var calculating by remember { mutableStateOf(false) }
     var result by remember { mutableStateOf<CalculationUiResult?>(null) }
     var errorMessage by remember { mutableStateOf("") }
@@ -586,6 +590,8 @@ private fun ManualCalculatorScreen(
         if (battleType == "DOUBLE" && friendGuard) add("友情防守")
     }.joinToString("·").ifBlank { "无" }
     val selectedMultiHitRange = multiHitRange(selectedMove, ownSelection.config.ability?.showdownId)
+    val attackerHpPower = if (moveUsesAttackerHp(selectedMove)) hpDependentPower(selectedMove, attackerHpPercent) else null
+    val defenderHpPower = if (moveUsesDefenderHp(selectedMove)) hpDependentPower(selectedMove, defenderHpPercent) else null
     val effectiveHits = selectedMultiHitRange?.let { range ->
         if (range.first == range.last) range.first
         else multiHitCount.coerceIn(range.first, range.last)
@@ -700,6 +706,8 @@ private fun ManualCalculatorScreen(
             moveHits = effectiveHits,
             attackerStatus = attackerStatus,
             defenderStatus = defenderStatus,
+            attackerHpPercent = if (attackerHpPower != null) attackerHpPercent else 100,
+            defenderHpPercent = if (defenderHpPower != null) defenderHpPercent else 100,
         )
         val startedAt = android.os.SystemClock.elapsedRealtime()
         runtime.calculate(request) { calculation ->
@@ -729,6 +737,7 @@ private fun ManualCalculatorScreen(
         append('|').append(helpingHand).append(friendGuard).append(auroraVeil)
         append('|').append(effectiveHits)
         append('|').append(attackerStatus).append(defenderStatus).append(critical)
+        append('|').append(attackerHpPower?.let { attackerHpPercent }).append(defenderHpPower?.let { defenderHpPercent })
     }
     LaunchedEffect(signature) {
         kotlinx.coroutines.delay(300)
@@ -945,6 +954,9 @@ private fun ManualCalculatorScreen(
             showGender = needsGender,
             status = attackerStatus,
             onStatus = { attackerStatus = it },
+            hpMovePower = attackerHpPower,
+            hpPercent = attackerHpPercent,
+            onHpPercent = { attackerHpPercent = it },
             showScreens = false,
             reflect = false,
             onReflect = {},
@@ -984,6 +996,9 @@ private fun ManualCalculatorScreen(
             showGender = false,
             status = defenderStatus,
             onStatus = { defenderStatus = it },
+            hpMovePower = defenderHpPower,
+            hpPercent = defenderHpPercent,
+            onHpPercent = { defenderHpPercent = it },
             showScreens = true,
             reflect = opponentReflect,
             onReflect = { opponentReflect = it },
@@ -1061,6 +1076,9 @@ private fun CalculatorSideCard(
     onRequestPicker: (PickerKind) -> Unit,
     status: String = "",
     onStatus: (String) -> Unit = {},
+    hpMovePower: Int? = null,
+    hpPercent: Int = 100,
+    onHpPercent: (Int) -> Unit = {},
 ) {
     var screensExpanded by remember { mutableStateOf(false) }
     val config = state.config
@@ -1237,6 +1255,27 @@ private fun CalculatorSideCard(
                     fontWeight = FontWeight.Bold,
                 )
                 CompactStepper(boostCount, 0, 12, onBoostCount)
+            }
+
+            hpMovePower?.let { power ->
+                Text(
+                    "自身剩余 HP% → 威力 $power",
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                )
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Slider(
+                        value = hpPercent.toFloat(),
+                        onValueChange = { onHpPercent(it.roundToInt().coerceIn(1, 100)) },
+                        valueRange = 1f..100f,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Text("$hpPercent%", style = MaterialTheme.typography.labelLarge)
+                }
             }
 
             // 特性与持有物并列一行：特性在左、持有物在右
