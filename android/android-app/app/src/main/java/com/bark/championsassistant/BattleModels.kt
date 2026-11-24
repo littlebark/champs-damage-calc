@@ -1826,6 +1826,25 @@ internal fun hpDependentPower(moveId: String, hpPercent: Int): Int? {
     }
 }
 
+/**
+ * 界面提示用的接地判定，口径同引擎：
+ * 重力 / 黑色铁球一定接地；飞行系、浮游特性、气球不接地。
+ * 只影响「状态加成」的文案，实际计算仍由引擎负责。
+ */
+internal fun isGroundedForHints(
+    typeShowdownIds: List<String>,
+    abilityShowdownId: String?,
+    itemShowdownId: String?,
+    gravity: Boolean,
+): Boolean {
+    if (gravity) return true
+    val item = normalizeShowdownId(itemShowdownId.orEmpty())
+    if (item == "ironball") return true
+    if (item == "airballoon") return false
+    if (normalizeShowdownId(abilityShowdownId.orEmpty()) == "levitate") return false
+    return typeShowdownIds.none { normalizeShowdownId(it) == "flying" }
+}
+
 
 
 private val DEFENDER_DEF_MOVES = setOf("psyshock", "psystrike", "secretsword")

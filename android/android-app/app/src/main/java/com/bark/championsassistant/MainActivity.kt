@@ -584,6 +584,19 @@ private fun ManualCalculatorScreen(
     val needsSpeed = moveNeedsBothSpeeds(moveId)
     val needsBoostCount = moveUsesBoostCount(moveId)
     val needsGender = ownSelection.config.ability?.showdownId == "Rivalry"
+    // 场地加成看「谁接地」：我方接地才有 1.3 倍，对方接地才会被薄雾/青草削弱。
+    val attackerGrounded = isGroundedForHints(
+        repository.formFor(ownSelection.config.species)?.types.orEmpty(),
+        ownSelection.config.ability?.showdownId,
+        ownSelection.config.item?.showdownId,
+        gravity,
+    )
+    val defenderGrounded = isGroundedForHints(
+        repository.formFor(opponentSelection.config.species)?.types.orEmpty(),
+        opponentSelection.config.ability?.showdownId,
+        opponentSelection.config.item?.showdownId,
+        gravity,
+    )
     val otherConditionsSummary = buildList {
         if (gravity) add("重力")
         if (wonderRoom) add("奇妙空间")
@@ -614,6 +627,7 @@ private fun ManualCalculatorScreen(
     }
     val manualStateHints = buildStateHints(
         moveId = selectedMove,
+        moveType = move?.type.orEmpty(),
         weather = weather,
         terrain = terrain,
         gravity = gravity,
@@ -624,6 +638,8 @@ private fun ManualCalculatorScreen(
         ownPowerTrick = ownPowerTrick,
         opponentPowerTrick = opponentPowerTrick,
         charged = charged,
+        attackerGrounded = attackerGrounded,
+        defenderGrounded = defenderGrounded,
         helpingHand = battleType == "DOUBLE" && helpingHand,
         friendGuard = battleType == "DOUBLE" && friendGuard,
         auroraVeil = auroraVeil,
@@ -2089,6 +2105,7 @@ private fun dismissingKeyboardActions(): KeyboardActions {
  */
 private fun buildStateHints(
     moveId: String,
+    moveType: String = "",
     weather: String,
     terrain: String,
     gravity: Boolean,
@@ -2099,6 +2116,8 @@ private fun buildStateHints(
     ownPowerTrick: Boolean,
     opponentPowerTrick: Boolean,
     charged: Boolean = false,
+    attackerGrounded: Boolean = true,
+    defenderGrounded: Boolean = true,
     helpingHand: Boolean,
     friendGuard: Boolean,
     auroraVeil: Boolean,
@@ -2129,23 +2148,69 @@ private fun buildStateHints(
 
     when (terrain) {
         "Electric" -> {
-            hints += "电气场地：接地的电气系招式 1.3 倍"
-            if (has("risingvoltage")) hints += "电力上升：威力 2 倍"
-            if (has("psyblade")) hints += "精神之刃：威力 1.5 倍"
+            hints += if (attackerGrounded) {
+                "电气场地：我方接地，电气系招式 1.3 倍"
+            } else {
+                "电气场地：我方不接地（飞行系 / 浮游 / 气球），电气招式没有 1.3 倍加成"
+            }
+            if (has("risingvoltage")) {
+                hints += if (defenderGrounded) {
+                    "电力上升：对方接地，威力 2 倍"
+                } else {
+                    "电力上升：对方不接地（飞行系 / 浮游 / 气球），威力不翻倍"
+                }
+            }
+            if (has("psyblade")) hints += "精神之刃：电气场地威力 1.5 倍"
         }
         "Grassy" -> {
-            hints += "青草场地：接地的草系招式 1.3 倍，地震 / 重踏 0.5 倍"
+            hints += if (attackerGrounded) {
+                "青草场地：我方接地，草系招式 1.3 倍"
+            } else {
+                "青草场地：我方不接地，草系招式没有 1.3 倍加成"
+            }
+            if (has("earthquake", "bulldoze")) {
+                hints += if (defenderGrounded) {
+                    "青草场地：对方接地，地震 / 重踏威力减半"
+                } else {
+                    "青草场地：对方不接地，地震 / 重踏不受影响"
+                }
+            }
         }
         "Psychic" -> {
-            hints += "精神场地：接地的超能系招式 1.3 倍"
-            if (has("expandingforce")) hints += "广域战力：威力 1.5 倍，双打变范围攻击"
+            hints += if (attackerGrounded) {
+                "精神场地：我方接地，超能系招式 1.3 倍"
+            } else {
+                "精神场地：我方不接地，超能系招式没有 1.3 倍加成"
+            }
+            if (has("expandingforce")) {
+                hints += if (attackerGrounded) {
+                    "广域战力：威力 1.5 倍，双打变范围攻击"
+                } else {
+                    "广域战力：我方不接地，威力不提升"
+                }
+            }
         }
         "Misty" -> {
-            hints += "薄雾场地：龙系招式 0.5 倍"
-            if (has("mistyexplosion")) hints += "薄雾爆炸：威力 1.5 倍"
+            if (moveType.equals("Dragon", ignoreCase = true)) {
+                hints += if (defenderGrounded) {
+                    "薄雾场地：对方接地，龙系招式威力减半"
+                } else {
+                    "薄雾场地：对方不接地，龙系招式不受影响"
+                }
+            }
+            if (has("mistyexplosion")) {
+                hints += if (attackerGrounded) {
+                    "薄雾爆炸：威力 1.5 倍"
+                } else {
+                    "薄雾爆炸：我方不接地，威力不提升"
+                }
+            }
         }
     }
-    if (terrain.isNotBlank() && has("terrainpulse")) hints += "大地波动：威力 2 倍，属性跟随场地"
+    if (terrain.isNotBlank() && has("terrainpulse")) {
+        hints += if (attackerGrounded) "大地波动：威力 2 倍，属性跟随场地"
+        else "大地波动：我方不接地，威力不提升"
+    }
     if (terrain == "Psychic") hints += "精神场地下，对方接地时先制招式会失效"
 
     if (gravity) {
@@ -2378,7 +2443,7 @@ private fun OtherConditionsField(
                     )
                     CheckRow("顺风（速度×2）", ownTailwind, onOwnTailwind)
                     CheckRow("力量戏法（攻击↔防御）", ownPowerTrick, onOwnPowerTrick)
-                    CheckRow("充电 / 电磁浮游（电系招式 ×2）", charged, onCharged)
+                    CheckRow("充电 / 电力转换（电系招式 ×2）", charged, onCharged)
                     Text(
                         "对方",
                         style = MaterialTheme.typography.labelMedium,
