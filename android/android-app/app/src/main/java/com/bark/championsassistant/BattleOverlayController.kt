@@ -981,14 +981,25 @@ internal class BattleOverlayController(
                 },
                 ownConditions = if (pendingOwnStage != 0) {
                     mapOf(slot to BattlePokemonCondition(
-                        stages = BattleStatStages(atk = pendingOwnStage, spa = pendingOwnStage),
+                        // def 也一起代入：扑击按「我方防御」结算，能力等级要落在防御上；
+                        // 其余招式只读 atk / spa，多填一个 def 不影响。
+                        stages = BattleStatStages(
+                            atk = pendingOwnStage,
+                            spa = pendingOwnStage,
+                            def = pendingOwnStage,
+                        ),
                     ))
                 } else {
                     emptyMap()
                 },
                 opponentConditions = if (pendingOpponentStage != 0) {
                     mapOf(0 to BattlePokemonCondition(
-                        stages = BattleStatStages(def = pendingOpponentStage, spd = pendingOpponentStage),
+                        // atk 也一起代入：欺诈按「对方攻击」结算，其余招式不受影响。
+                        stages = BattleStatStages(
+                            def = pendingOpponentStage,
+                            spd = pendingOpponentStage,
+                            atk = pendingOpponentStage,
+                        ),
                     ))
                 } else {
                     emptyMap()

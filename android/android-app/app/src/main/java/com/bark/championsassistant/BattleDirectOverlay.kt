@@ -304,7 +304,7 @@ internal fun parseBattleDirectDamageValues(raw: String, configuredMoves: List<Mo
             .firstOrNull()
             ?: return@map ""
         if (result.optString("moveCategory") == "Status") return@map ""
-        formatTierDamage(result)
+        formatTierDamage(result, move.entity.showdownId)
     }
 }
 
@@ -312,13 +312,12 @@ internal fun parseBattleDirectDamageValues(raw: String, configuredMoves: List<Mo
  * 三档伤害压缩成一行：① HP+2 / ② HP+32 / ③ HP+32+防御项32+性格1.1（物理招取防御档、特殊招取特防档）。
  * 百分比区间取整，方便贴在招式左侧的小红框里。
  */
-internal fun formatTierDamage(moveResult: JSONObject): String {
+internal fun formatTierDamage(moveResult: JSONObject, moveId: String = ""): String {
     val ranges = moveResult.optJSONArray("profileRanges") ?: return "?｜?｜?"
     val byProfile = (0 until ranges.length()).mapNotNull { index ->
         ranges.optJSONObject(index)?.let { it.optString("defenderProfileId") to it.optJSONObject("damageRange") }
     }.toMap()
-    val isSpecial = moveResult.optString("moveCategory") == "Special"
-    val thirdId = if (isSpecial) TIER_PROFILE_SPECIAL else TIER_PROFILE_PHYSICAL
+    val thirdId = damageTierProfileId(moveId, moveResult.optString("moveCategory"))
     val tiers = listOf(TIER_PROFILE_HP2, TIER_PROFILE_HP32, thirdId).map { id ->
         byProfile[id]?.let { range ->
             val min = range.optDouble("minPercent", Double.NaN)

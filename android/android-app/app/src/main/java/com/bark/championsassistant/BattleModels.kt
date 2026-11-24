@@ -1722,3 +1722,24 @@ internal fun normalizeShowdownId(value: String): String {
     }
     return builder.toString()
 }
+
+/**
+ * 引擎招式表里会「换一项能力值来结算」的招式，App 侧要跟着换标签、换加点项、换能力等级、
+ * 以及换对手的三档档位。引擎自己已经按 override*Stat 算，所以这里只负责 UI 与输入口径。
+ */
+internal fun moveUsesAttackerDefense(moveId: String): Boolean =
+    normalizeShowdownId(moveId) == "bodypress"
+
+/** 特殊招但打对手「防御」：精神冲击 / 精神击破 / 神秘之剑。 */
+internal fun moveUsesDefenderDefense(moveId: String): Boolean =
+    normalizeShowdownId(moveId) in DEFENDER_DEF_MOVES
+
+private val DEFENDER_DEF_MOVES = setOf("psyshock", "psystrike", "secretsword")
+
+/** 对手三档包络里该取哪一档：吃防御的招取防御档，其余特殊招取特防档。 */
+internal fun damageTierProfileId(moveId: String, moveCategory: String): String = when {
+    moveUsesDefenderDefense(moveId) -> TIER_PROFILE_PHYSICAL
+    moveCategory == "Special" -> TIER_PROFILE_SPECIAL
+    else -> TIER_PROFILE_PHYSICAL
+}
+

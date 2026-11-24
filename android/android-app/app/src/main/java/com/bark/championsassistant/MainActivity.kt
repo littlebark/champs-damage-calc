@@ -511,13 +511,30 @@ private fun ManualCalculatorScreen(
 
     val move = learnableMoves.firstOrNull { it.entity.showdownId == selectedMove }
     val isSpecial = move?.category == "Special"
-    val offenseStat = if (isSpecial) "spa" else "atk"
-    val defenseStat = if (isSpecial) "spd" else "def"
+    val moveId = move?.entity?.showdownId.orEmpty()
+    // 扑击按「攻击方防御」结算，所以加点/性格/能力等级都要落到防御上。
+    val offenseStat = when {
+        moveUsesAttackerDefense(moveId) -> "def"
+        isSpecial -> "spa"
+        else -> "atk"
+    }
+    val offenseLabel = when (offenseStat) {
+        "def" -> "防御"
+        "spa" -> "特攻"
+        else -> "攻击"
+    }
+    // 精神冲击一类的特殊招打的是对手「防御」，加点/性格/等级同理跟着换。
+    val defenseStat = if (!isSpecial || moveUsesDefenderDefense(moveId)) "def" else "spd"
+    val defenseLabel = if (defenseStat == "def") "防御" else "特防"
     val needsSpeed = move?.entity?.showdownId == "ElectroBall"
     val needsGender = ownSelection.config.ability?.showdownId == "Rivalry"
 
     fun ownConfig(): PokemonConfig {
-        val points = if (isSpecial) StatFields(spa = attackerPoints.toString()) else StatFields(atk = attackerPoints.toString())
+        val points = when (offenseStat) {
+            "def" -> StatFields(def = attackerPoints.toString())
+            "spa" -> StatFields(spa = attackerPoints.toString())
+            else -> StatFields(atk = attackerPoints.toString())
+        }
         val stats = repository.statsWithNatureMultiplier(
             ownSelection.config.species,
             points,
@@ -531,10 +548,10 @@ private fun ManualCalculatorScreen(
     }
 
     fun opponentConfig(): PokemonConfig {
-        val points = if (isSpecial) {
-            StatFields(hp = defenderHpPoints.toString(), spd = defenderPoints.toString())
-        } else {
+        val points = if (defenseStat == "def") {
             StatFields(hp = defenderHpPoints.toString(), def = defenderPoints.toString())
+        } else {
+            StatFields(hp = defenderHpPoints.toString(), spd = defenderPoints.toString())
         }
         val stats = repository.statsWithNatureMultiplier(
             opponentSelection.config.species,
@@ -711,7 +728,7 @@ private fun ManualCalculatorScreen(
             learnableMoves = learnableMoves,
             selectedMove = selectedMove,
             onSelectMove = { selectedMove = it },
-            statLabel = if (isSpecial) "特攻" else "攻击",
+            statLabel = offenseLabel,
             primaryPoints = attackerPoints,
             onPrimaryPoints = { attackerPoints = it },
             stage = attackerStage,
@@ -742,7 +759,7 @@ private fun ManualCalculatorScreen(
             learnableMoves = emptyList(),
             selectedMove = "",
             onSelectMove = {},
-            statLabel = if (isSpecial) "特防" else "防御",
+            statLabel = defenseLabel,
             primaryPoints = defenderPoints,
             onPrimaryPoints = { defenderPoints = it },
             stage = defenderStage,
@@ -1920,7 +1937,7 @@ private fun parseTierCalculation(raw: String): TierCalculationUiResult {
     val moves = (0 until moveResults.length()).map { index ->
         val move = moveResults.getJSONObject(index)
         val isSpecial = move.optString("moveCategory") == "Special"
-        val thirdId = if (isSpecial) TIER_PROFILE_SPECIAL else TIER_PROFILE_PHYSICAL
+        val thirdId = damageTierProfileId(move.optString("moveId"), move.optString("moveCategory"))
         val rangesJson = move.optJSONArray("profileRanges")
         val ranges = if (rangesJson == null) emptyMap() else (0 until rangesJson.length())
             .mapNotNull { i -> rangesJson.optJSONObject(i) }
