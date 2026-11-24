@@ -527,6 +527,9 @@ private fun ManualCalculatorScreen(
     // 辅助力量 / 嚣张：威力 = 20 + 20 × 能力上升次数。
     var attackerBoostCount by rememberSaveable { mutableStateOf(0) }
     var multiHitCount by rememberSaveable { mutableStateOf(3) }
+    var attackerStatus by rememberSaveable { mutableStateOf("") }
+    var defenderStatus by rememberSaveable { mutableStateOf("") }
+    var critical by rememberSaveable { mutableStateOf(false) }
     var calculating by remember { mutableStateOf(false) }
     var result by remember { mutableStateOf<CalculationUiResult?>(null) }
     var errorMessage by remember { mutableStateOf("") }
@@ -601,6 +604,8 @@ private fun ManualCalculatorScreen(
         helpingHand = battleType == "DOUBLE" && helpingHand,
         friendGuard = battleType == "DOUBLE" && friendGuard,
         auroraVeil = auroraVeil,
+        attackerStatus = attackerStatus,
+        defenderStatus = defenderStatus,
     )
 
     fun ownConfig(): PokemonConfig {
@@ -667,7 +672,7 @@ private fun ManualCalculatorScreen(
             ownLightScreen = false,
             opponentReflect = opponentReflect,
             opponentLightScreen = opponentLightScreen,
-            critical = false,
+            critical = critical,
             spread = false,
             tierProfiles = false,
             gravity = gravity,
@@ -693,6 +698,8 @@ private fun ManualCalculatorScreen(
             // 欺诈打的是对方的攻击，能力等级落在对方的 atk 上；其余招式落在吃到的那项防御。
             defenderStages = if (usesDefenderAttack) mapOf("atk" to defenderStage) else mapOf(defenseStat to defenderStage),
             moveHits = effectiveHits,
+            attackerStatus = attackerStatus,
+            defenderStatus = defenderStatus,
         )
         val startedAt = android.os.SystemClock.elapsedRealtime()
         runtime.calculate(request) { calculation ->
@@ -721,6 +728,7 @@ private fun ManualCalculatorScreen(
         append('|').append(ownTailwind).append(ownPowerTrick).append(opponentTailwind).append(opponentPowerTrick)
         append('|').append(helpingHand).append(friendGuard).append(auroraVeil)
         append('|').append(effectiveHits)
+        append('|').append(attackerStatus).append(defenderStatus).append(critical)
     }
     LaunchedEffect(signature) {
         kotlinx.coroutines.delay(300)
@@ -861,6 +869,24 @@ private fun ManualCalculatorScreen(
             )
         }
 
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            FilterChip(
+                selected = critical,
+                onClick = { critical = !critical },
+                label = { Text("暴击（×1.5）") },
+            )
+            if (critical) {
+                Text(
+                    "无视我方降低的能力等级与对方提升的防御等级",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color(0xFF6B7278),
+                )
+            }
+        }
+
         if (selectedMultiHitRange != null) {
             val range = selectedMultiHitRange
             Row(
@@ -917,6 +943,8 @@ private fun ManualCalculatorScreen(
             boostCount = attackerBoostCount,
             onBoostCount = { attackerBoostCount = it },
             showGender = needsGender,
+            status = attackerStatus,
+            onStatus = { attackerStatus = it },
             showScreens = false,
             reflect = false,
             onReflect = {},
@@ -954,6 +982,8 @@ private fun ManualCalculatorScreen(
             speedNature = defenderSpeedNature,
             onSpeedNature = { defenderSpeedNature = it },
             showGender = false,
+            status = defenderStatus,
+            onStatus = { defenderStatus = it },
             showScreens = true,
             reflect = opponentReflect,
             onReflect = { opponentReflect = it },
@@ -1029,6 +1059,8 @@ private fun CalculatorSideCard(
     statPointsNote: String? = null,
     onStateChange: (CalculatorPokemonState) -> Unit,
     onRequestPicker: (PickerKind) -> Unit,
+    status: String = "",
+    onStatus: (String) -> Unit = {},
 ) {
     var screensExpanded by remember { mutableStateOf(false) }
     val config = state.config
@@ -1260,6 +1292,22 @@ private fun CalculatorSideCard(
                     }
                 }
             }
+
+            CompactPicker(
+                label = "状态",
+                options = listOf(
+                    "" to "无",
+                    "brn" to "灼伤",
+                    "psn" to "中毒",
+                    "tox" to "剧毒",
+                    "par" to "麻痹",
+                    "slp" to "睡眠",
+                    "frz" to "冰冻",
+                ),
+                selected = status,
+                modifier = Modifier.fillMaxWidth(),
+                onSelect = onStatus,
+            )
 
             if (showScreens) {
                 TextButton(onClick = { screensExpanded = !screensExpanded }) {
@@ -1948,6 +1996,8 @@ private fun buildStateHints(
     helpingHand: Boolean,
     friendGuard: Boolean,
     auroraVeil: Boolean,
+    attackerStatus: String = "",
+    defenderStatus: String = "",
 ): List<String> {
     val move = moveId.lowercase().filter { it.isLetterOrDigit() }
     val hints = mutableListOf<String>()
@@ -2004,6 +2054,10 @@ private fun buildStateHints(
     if (helpingHand) hints += "帮助：伤害 1.5 倍"
     if (friendGuard) hints += "友情防守：伤害 0.75 倍"
     if (auroraVeil) hints += "极光幕：伤害 0.5 倍"
+    if (attackerStatus == "brn") hints += "我方灼伤：物理招式伤害减半（毅力等特性会自动抵消）"
+    if (attackerStatus.isNotBlank() && has("facade")) hints += "硬撑：我方带异常状态时威力 2 倍"
+    if (defenderStatus in listOf("psn", "tox") && has("venoshock")) hints += "毒液冲击：目标中毒时威力 2 倍"
+    if (defenderStatus.isNotBlank() && has("hex")) hints += "祸不单行：目标带异常状态时威力 2 倍"
     return hints
 }
 
