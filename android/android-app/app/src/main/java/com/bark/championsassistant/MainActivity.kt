@@ -491,6 +491,11 @@ private fun ManualCalculatorScreen(
     var defenderStage by rememberSaveable { mutableStateOf(0) }
     var defenderNature by rememberSaveable { mutableStateOf(1.0) }
     var speedPoints by rememberSaveable { mutableStateOf(0) }
+    var attackerSpeedNature by rememberSaveable { mutableStateOf(1.0) }
+    var defenderSpeedPoints by rememberSaveable { mutableStateOf(0) }
+    var defenderSpeedNature by rememberSaveable { mutableStateOf(1.0) }
+    // 辅助力量 / 嚣张：威力 = 20 + 20 × 能力上升次数。
+    var attackerBoostCount by rememberSaveable { mutableStateOf(0) }
     var calculating by remember { mutableStateOf(false) }
     var result by remember { mutableStateOf<CalculationUiResult?>(null) }
     var errorMessage by remember { mutableStateOf("") }
@@ -531,23 +536,27 @@ private fun ManualCalculatorScreen(
     val defenseLabel = if (defenseStat == "def") "防御" else "特防"
     // 欺诈（Foul Play）用「对方攻击」结算：我方攻击一栏失效，防守方多出攻击点数与性格修正。
     val usesDefenderAttack = moveUsesDefenderAttack(moveId)
-    val needsSpeed = move?.entity?.showdownId == "ElectroBall"
+    val needsSpeed = moveNeedsBothSpeeds(moveId)
+    val needsBoostCount = moveUsesBoostCount(moveId)
     val needsGender = ownSelection.config.ability?.showdownId == "Rivalry"
 
     fun ownConfig(): PokemonConfig {
-        val points = if (usesDefenderAttack) {
+        val points = (if (usesDefenderAttack) {
             StatFields()
         } else when (offenseStat) {
             "def" -> StatFields(def = attackerPoints.toString())
             "spa" -> StatFields(spa = attackerPoints.toString())
             else -> StatFields(atk = attackerPoints.toString())
+        }).let { if (needsSpeed) it.copy(spe = speedPoints.toString()) else it }
+        val natureMap = buildMap {
+            // 欺诈不看攻击方攻击的加成，这一侧性格保持中性，免得影响别的项。
+            if (!usesDefenderAttack) put(offenseStat, attackerNature)
+            if (needsSpeed) put("spe", attackerSpeedNature)
         }
-        val stats = repository.statsWithNatureMultiplier(
+        val stats = repository.statsWithNatureMultipliers(
             ownSelection.config.species,
             points,
-            offenseStat,
-            // 欺诈不看攻击方攻击的加成，这一侧性格保持中性，免得影响别的项。
-            if (usesDefenderAttack) 1.0 else attackerNature,
+            natureMap,
         )
         // 手动计算器里用户选中的那一招就是本次要算的招式，
         // 必须写进攻击方 build 的 moves，否则引擎匹配不到 moveId，会判成 NO_ATTACKER_MOVES。
@@ -556,7 +565,7 @@ private fun ManualCalculatorScreen(
     }
 
     fun opponentConfig(): PokemonConfig {
-        val points = if (usesDefenderAttack) {
+        val points = (if (usesDefenderAttack) {
             StatFields(
                 hp = defenderHpPoints.toString(),
                 atk = defenderAttackPoints.toString(),
@@ -566,12 +575,15 @@ private fun ManualCalculatorScreen(
             StatFields(hp = defenderHpPoints.toString(), def = defenderPoints.toString())
         } else {
             StatFields(hp = defenderHpPoints.toString(), spd = defenderPoints.toString())
+        }).let { if (needsSpeed) it.copy(spe = defenderSpeedPoints.toString()) else it }
+        val natureMap = buildMap {
+            put(if (usesDefenderAttack) "atk" else defenseStat, if (usesDefenderAttack) defenderAttackNature else defenderNature)
+            if (needsSpeed) put("spe", defenderSpeedNature)
         }
-        val stats = repository.statsWithNatureMultiplier(
+        val stats = repository.statsWithNatureMultipliers(
             opponentSelection.config.species,
             points,
-            if (usesDefenderAttack) "atk" else defenseStat,
-            if (usesDefenderAttack) defenderAttackNature else defenderNature,
+            natureMap,
         )
         return opponentSelection.config.copy(statPoints = points, actualStats = stats, statAlignment = null)
     }
@@ -595,7 +607,16 @@ private fun ManualCalculatorScreen(
             critical = false,
             spread = false,
             tierProfiles = false,
-            attackerStages = if (usesDefenderAttack) emptyMap() else mapOf(offenseStat to attackerStage),
+            attackerStages = when {
+                usesDefenderAttack -> emptyMap()
+                needsBoostCount -> {
+                    // 引擎的辅助力量只认「所有上升阶数之和」，所以把次数挂在速度阶上，
+                    // 并把已经算在攻击项里的正阶数扣掉，避免同一次强化被算两遍。
+                    val counted = attackerStage.coerceAtLeast(0)
+                    mapOf(offenseStat to attackerStage, "spe" to (attackerBoostCount - counted).coerceAtLeast(0))
+                }
+                else -> mapOf(offenseStat to attackerStage)
+            },
             // 欺诈打的是对方的攻击，能力等级落在对方的 atk 上；其余招式落在吃到的那项防御。
             defenderStages = if (usesDefenderAttack) mapOf("atk" to defenderStage) else mapOf(defenseStat to defenderStage),
         )
@@ -620,7 +641,8 @@ private fun ManualCalculatorScreen(
         append('|').append(attackerPoints).append(attackerStage).append(attackerNature)
         append('|').append(defenderHpPoints).append(defenderPoints).append(defenderStage).append(defenderNature)
         append('|').append(defenderAttackPoints).append(defenderAttackNature)
-        append('|').append(speedPoints)
+        append('|').append(speedPoints).append(attackerSpeedNature).append(defenderSpeedPoints).append(defenderSpeedNature)
+        append('|').append(attackerBoostCount)
     }
     LaunchedEffect(signature) {
         kotlinx.coroutines.delay(300)
@@ -757,6 +779,11 @@ private fun ManualCalculatorScreen(
             showSpeedPoints = needsSpeed,
             speedPoints = speedPoints,
             onSpeedPoints = { speedPoints = it },
+            speedNature = attackerSpeedNature,
+            onSpeedNature = { attackerSpeedNature = it },
+            boostCountLabel = if (needsBoostCount) "能力上升次数" else null,
+            boostCount = attackerBoostCount,
+            onBoostCount = { attackerBoostCount = it },
             showGender = needsGender,
             showScreens = false,
             reflect = false,
@@ -790,8 +817,10 @@ private fun ManualCalculatorScreen(
             hpPoints = defenderHpPoints,
             onHpPoints = { defenderHpPoints = it },
             showSpeedPoints = needsSpeed,
-            speedPoints = speedPoints,
-            onSpeedPoints = { speedPoints = it },
+            speedPoints = defenderSpeedPoints,
+            onSpeedPoints = { defenderSpeedPoints = it },
+            speedNature = defenderSpeedNature,
+            onSpeedNature = { defenderSpeedNature = it },
             showGender = false,
             showScreens = true,
             reflect = opponentReflect,
@@ -842,6 +871,11 @@ private fun CalculatorSideCard(
     showSpeedPoints: Boolean,
     speedPoints: Int,
     onSpeedPoints: (Int) -> Unit,
+    speedNature: Double = 1.0,
+    onSpeedNature: (Double) -> Unit = {},
+    boostCountLabel: String? = null,
+    boostCount: Int = 0,
+    onBoostCount: (Int) -> Unit = {},
     showGender: Boolean,
     showScreens: Boolean,
     reflect: Boolean,
@@ -1010,7 +1044,34 @@ private fun CalculatorSideCard(
                 )
             }
             if (showSpeedPoints) {
-                StepperField("速度点数（电球用）", speedPoints, 0, 32, Modifier.fillMaxWidth(), onSpeedPoints)
+                StepperField("速度点数（电球／陀螺球用）", speedPoints, 0, 32, Modifier.fillMaxWidth(), onSpeedPoints)
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        "速度性格修正",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    listOf(0.9 to "×0.9", 1.0 to "×1.0", 1.1 to "×1.1").forEach { (value, chipLabel) ->
+                        CompactChoiceChip(
+                            label = chipLabel,
+                            selected = kotlin.math.abs(speedNature - value) < 0.001,
+                            onClick = { onSpeedNature(value) },
+                        )
+                    }
+                }
+            }
+
+            boostCountLabel?.let { label ->
+                Text(
+                    "$label → 威力 ${storedPowerBasePower(boostCount)}",
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                )
+                CompactStepper(boostCount, 0, 12, onBoostCount)
             }
 
             // 特性与持有物并列一行：特性在左、持有物在右

@@ -30,6 +30,22 @@ class MoveStatOverrideTest {
     }
 
     @Test
+    fun speedMovesNeedBothSpeeds() {
+        assertTrue(moveNeedsBothSpeeds("Gyro Ball"))
+        assertTrue(moveNeedsBothSpeeds("Electro Ball"))
+        assertFalse(moveNeedsBothSpeeds("Thunderbolt"))
+    }
+
+    @Test
+    fun storedPowerScalesWithBoostCount() {
+        assertTrue(moveUsesBoostCount("Stored Power"))
+        assertTrue(moveUsesBoostCount("Power Trip"))
+        assertEquals(20, storedPowerBasePower(0))
+        assertEquals(120, storedPowerBasePower(5))
+        assertEquals(20, storedPowerBasePower(-3))
+    }
+
+    @Test
     fun tierProfileFollowsRealDefensiveStat() {
         assertEquals(TIER_PROFILE_PHYSICAL, damageTierProfileId("Body Press", "Physical"))
         assertEquals(TIER_PROFILE_PHYSICAL, damageTierProfileId("Psyshock", "Special"))

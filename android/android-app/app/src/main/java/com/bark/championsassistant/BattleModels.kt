@@ -1197,8 +1197,28 @@ class OpponentPresetRepository(private val context: Context) {
         })
     }
 
-    private fun calculateStats(base: StatFields, points: StatFields, nature: EntityValue?): StatFields {
-        val bases = base.asMap()
+    /** 同时给多项能力套性格系数：陀螺球既要攻击项性格、也要速度性格。 */
+    fun statsWithNatureMultipliers(
+        species: EntityValue,
+        points: StatFields,
+        multipliers: Map<String, Double>,
+    ): StatFields {
+        val form = formBySpecies[normalizeShowdownId(species.showdownId)] ?: return StatFields()
+        val bases = form.baseStats.asMap()
+        val pointValues = sanitizedPoints(points).asMap()
+        return StatFields.fromMap(STATS.associateWith { key ->
+            val base = bases[key]?.toIntOrNull() ?: 0
+            val value = pointValues[key]?.toIntOrNull() ?: 0
+            if (key == "hp") {
+                (if (base == 1) 1 else base + value + 75).toString()
+            } else {
+                val multiplier = multipliers[key] ?: 1.0
+                kotlin.math.floor(multiplier * (base + value + 20)).toInt().toString()
+            }
+        })
+    }
+
+    private fun calculateStats(base: StatFields, points: StatFields, nature: EntityValue?): StatFields {        val bases = base.asMap()
         val pointValues = points.asMap()
         val natureOption = natures.firstOrNull {
             normalizeShowdownId(it.entity.showdownId) == normalizeShowdownId(nature?.showdownId.orEmpty())
@@ -1737,6 +1757,16 @@ internal fun moveUsesDefenderDefense(moveId: String): Boolean =
 /** 欺诈：拿对手的「攻击」当攻击力，攻击方自己的攻击加点与等级都不参与。 */
 internal fun moveUsesDefenderAttack(moveId: String): Boolean =
     normalizeShowdownId(moveId) == "foulplay"
+
+/** 威力取决于双方速度：电球 / 陀螺球，界面要把双方速度点数与速度性格都拿出来。 */
+internal fun moveNeedsBothSpeeds(moveId: String): Boolean =
+    normalizeShowdownId(moveId) in setOf("electroball", "gyroball")
+
+/** 威力按「能力上升次数」放大：辅助力量 / 嚣张。 */
+internal fun moveUsesBoostCount(moveId: String): Boolean =
+    normalizeShowdownId(moveId) in setOf("storedpower", "powertrip")
+
+internal fun storedPowerBasePower(boostCount: Int): Int = 20 + 20 * boostCount.coerceAtLeast(0)
 
 private val DEFENDER_DEF_MOVES = setOf("psyshock", "psystrike", "secretsword")
 
