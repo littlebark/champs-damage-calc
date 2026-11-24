@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -76,6 +77,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.focus.FocusRequester
@@ -439,8 +441,26 @@ private data class MoveResultUi(
     val minDamage: Int,
     val maxDamage: Int,
     val koText: String,
+    val koChance: Double = 0.0,
+    val koHits: Int = 0,
     val assumptions: List<String>,
-)
+) {
+    /** 用引擎给的 kochance（0~1）自己拼中文，比英译中更稳定。 */
+    val koLine: String
+        get() {
+            if (koHits <= 0 || koChance <= 0.0) return koText
+            val pct = if (koChance > 1.0001) koChance else koChance * 100.0
+            return if (pct >= 99.95) {
+                "确定 $koHits 击"
+            } else {
+                "乱数 $koHits 击（${"%.1f".format(pct)}%）"
+            }
+        }
+
+    /** 由伤害与百分比反推对方满血值，用来给血条标 HP。 */
+    val totalHp: Int
+        get() = if (maxPercent > 0.0) Math.round(maxDamage * 100.0 / maxPercent).toInt() else 0
+}
 
 private data class CalculatorPokemonState(
     val config: PokemonConfig,
@@ -1949,6 +1969,48 @@ private fun buildStateHints(
     return hints
 }
 
+/**
+ * 一次攻击占对方满血的比例条：深色到最低伤害，浅色到最高伤害，右端留白是剩余血量。
+ * 超过 100% 时用琥珀色，表示这一击可能直接击倒。
+ */
+@Composable
+private fun DamagePercentBar(minPercent: Double, maxPercent: Double, totalHp: Int) {
+    val lo = (minPercent / 100.0).coerceIn(0.0, 1.0).toFloat()
+    val hi = (maxPercent / 100.0).coerceIn(0.0, 1.0).toFloat()
+    val canKo = maxPercent >= 100.0
+    val strong = if (canKo) Color(0xFFE8A33D) else Color(0xFF2E9E7A)
+    val soft = if (canKo) Color(0xFFF6DCAE) else Color(0xFFA7DCC6)
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Box(
+            Modifier.weight(1f).height(30.dp)
+                .clip(RoundedCornerShape(8.dp))
+                .background(Color(0xFFE9EDF0)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Row(Modifier.fillMaxSize()) {
+                Box(Modifier.weight(hi.coerceAtLeast(0.0001f)).fillMaxHeight().background(soft))
+                Spacer(Modifier.weight((1f - hi).coerceAtLeast(0.0001f)))
+            }
+            Row(Modifier.fillMaxSize()) {
+                Box(Modifier.weight(lo.coerceAtLeast(0.0001f)).fillMaxHeight().background(strong))
+                Spacer(Modifier.weight((1f - lo).coerceAtLeast(0.0001f)))
+            }
+            Text(
+                "${formatPercent(minPercent)} – ${formatPercent(maxPercent)}",
+                fontWeight = FontWeight.Bold,
+                color = if (hi > 0.45f) Color.White else Color(0xFF3A4249),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
+        Text(
+            "HP $totalHp",
+            style = MaterialTheme.typography.bodySmall,
+            color = Color(0xFF6B7278),
+            maxLines = 1,
+        )
+    }
+}
+
 @Composable
 private fun CalculationResultCard(result: CalculationUiResult, stateHints: List<String> = emptyList()) {
     SectionCard(if (result.direction == "OWN_TO_OPPONENT") "结果：我方输出" else "结果：我方承伤") {
@@ -1957,13 +2019,13 @@ private fun CalculationResultCard(result: CalculationUiResult, stateHints: List<
             if (index > 0) HorizontalDivider()
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(move.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                DamagePercentBar(move.minPercent, move.maxPercent, move.totalHp)
+                Text("${move.minDamage} – ${move.maxDamage} 点生命值", style = MaterialTheme.typography.bodySmall)
                 Text(
-                    "${formatPercent(move.minPercent)} – ${formatPercent(move.maxPercent)}",
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.primary,
+                    move.koLine,
+                    fontWeight = FontWeight.Bold,
+                    color = if (move.maxPercent >= 100.0) Color(0xFFC8641B) else Color(0xFF2E7D63),
                 )
-                Text("${move.minDamage} – ${move.maxDamage} 点生命值")
-                Text(move.koText)
                 move.assumptions.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
             }
         }
@@ -2006,6 +2068,8 @@ private fun parseCalculation(raw: String): CalculationUiResult {
                 minDamage = range.getInt("minDamage"),
                 maxDamage = range.getInt("maxDamage"),
                 koText = localizeKoText(move.getJSONObject("koSummary").optString("text", "")),
+                koChance = move.getJSONObject("koSummary").optDouble("chance", 0.0),
+                koHits = move.getJSONObject("koSummary").optInt("hits", 0),
                 assumptions = (0 until assumptions.length())
                     .map(assumptions::getString)
                     .map(::localizeAssumption),
