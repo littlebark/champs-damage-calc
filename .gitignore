@@ -28,3 +28,19 @@ Thumbs.db
 
 # ---- QA 数据备份（含真机私有数据，不入库） ----
 docs/qa-*/app-data-backup/
+
+# ---- 自用文档（只留在本地，不入库、不进历史） ----
+docs/qa-*/
+android/docs/assets/
+android/docs/release_1.1.*
+android/docs/android_1.0.1_*
+android/docs/android_1.1.[0-9]*
+android/docs/android_*_own_team_ocr_*
+android/docs/android_own_team_ocr_*
+android/docs/catalog_audit_*
+android/docs/move_catalog_audit_*
+android/docs/phone_acceptance_ps_catalogs_*
+android/docs/mumu_team_code_capture_*
+android/docs/game_resource_update_*
+android/docs/game_items_fix_*
+android/docs/pokemon_icon_season_update_*
