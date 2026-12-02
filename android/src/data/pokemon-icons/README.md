@@ -35,3 +35,22 @@ node tools/pokemon-icons/sync-pokemon-icons.mjs --download
 ```
 
 Downloaded PNG files are ignored by git under `src/data/pokemon-icons/assets/`. Review asset licensing and distribution policy before packaging these images in a public app.
+
+## Official client sprites
+
+The team-preview sprites in `champions-menu-sprites/` can be regenerated directly from the
+official client asset pack, without scraping fan wikis:
+
+```sh
+python tools/pokemon-icons/import-official-icons.py --apk path/to/UnityDataAssetPack.apk
+```
+
+The script reads `split_UnityDataAssetPack.apk` -> `assets/AssetAssistant/syn/{AC,B3}`, exports
+sprites with AssetStudioModCLI, resolves `(dex, form)` through `champions-entity-map.v18.json`,
+and overwrites the exact file names listed in `sprite-index.json`. See
+`docs/official-icon-import.md` for the full pipeline and update procedure.
+
+Replacing these sprites invalidates the recognition feature corpus. After any icon refresh you must
+also re-run `tools/pokemon-icons/materialize-catalog-references.py` and
+`tools/android/refresh-catalog-features.py` — this is manual, `npm run android:assets` does not
+rebuild features. Details in the same doc.

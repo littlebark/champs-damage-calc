@@ -1,0 +1,8693 @@
+{
+ "schemaVersion": 1,
+ "masterDataVersion": 20,
+ "clientVersion": "1.3.0",
+ "source": "Client MdHandler md table `waza` (decrypted, AES-256-CBC)",
+ "sourceSha256": {
+  "waza.json": "5f4a56717f0127103754fcffdf9e22e4fca26c45df514d4dcb454c8647e4bf94"
+ },
+ "encoding": {
+  "type": "official numeric index (0=Normal … 17=Fairy, verified against 6 species)",
+  "category": "0=Physical 1=Special 2=Status",
+  "target": "official numeric index; accuracy 101 means always hits; power 1 means rule-defined power",
+  "flags": "classification_a/b + direct bit mapped to Showdown flag names"
+ },
+ "moves": {
+  "1": {
+   "showdownId": "Pound",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": 40,
+   "variablePower": false,
+   "rawPower": 40,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "7": {
+   "showdownId": "Fire Punch",
+   "type": "Fire",
+   "category": "Physical",
+   "basePower": 75,
+   "variablePower": false,
+   "rawPower": 75,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "punch"
+   ]
+  },
+  "8": {
+   "showdownId": "Ice Punch",
+   "type": "Ice",
+   "category": "Physical",
+   "basePower": 75,
+   "variablePower": false,
+   "rawPower": 75,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "punch"
+   ]
+  },
+  "9": {
+   "showdownId": "Thunder Punch",
+   "type": "Electric",
+   "category": "Physical",
+   "basePower": 75,
+   "variablePower": false,
+   "rawPower": 75,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "punch"
+   ]
+  },
+  "12": {
+   "showdownId": "Guillotine",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": null,
+   "variablePower": true,
+   "rawPower": 1,
+   "accuracy": 30,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "14": {
+   "showdownId": "Swords Dance",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect",
+    "dance"
+   ]
+  },
+  "18": {
+   "showdownId": "Whirlwind",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": -6,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "wind"
+   ]
+  },
+  "19": {
+   "showdownId": "Fly",
+   "type": "Flying",
+   "category": "Physical",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 95,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "20": {
+   "showdownId": "Bind",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": 15,
+   "variablePower": false,
+   "rawPower": 15,
+   "accuracy": 85,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "25": {
+   "showdownId": "Mega Kick",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 75,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "32": {
+   "showdownId": "Horn Drill",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": null,
+   "variablePower": true,
+   "rawPower": 1,
+   "accuracy": 30,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "34": {
+   "showdownId": "Body Slam",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": 85,
+   "variablePower": false,
+   "rawPower": 85,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "35": {
+   "showdownId": "Wrap",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": 15,
+   "variablePower": false,
+   "rawPower": 15,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "37": {
+   "showdownId": "Thrash",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "randomNormal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "38": {
+   "showdownId": "Double-Edge",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "42": {
+   "showdownId": "Pin Missile",
+   "type": "Bug",
+   "category": "Physical",
+   "basePower": 25,
+   "variablePower": false,
+   "rawPower": 25,
+   "accuracy": 95,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "44": {
+   "showdownId": "Bite",
+   "type": "Dark",
+   "category": "Physical",
+   "basePower": 60,
+   "variablePower": false,
+   "rawPower": 60,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "bite"
+   ]
+  },
+  "46": {
+   "showdownId": "Roar",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": -6,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "sound"
+   ]
+  },
+  "47": {
+   "showdownId": "Sing",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 55,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "sound"
+   ]
+  },
+  "50": {
+   "showdownId": "Disable",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "mental"
+   ]
+  },
+  "53": {
+   "showdownId": "Flamethrower",
+   "type": "Fire",
+   "category": "Special",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "56": {
+   "showdownId": "Hydro Pump",
+   "type": "Water",
+   "category": "Special",
+   "basePower": 110,
+   "variablePower": false,
+   "rawPower": 110,
+   "accuracy": 80,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "57": {
+   "showdownId": "Surf",
+   "type": "Water",
+   "category": "Special",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "allAdjacent",
+   "flags": [
+    "protect"
+   ]
+  },
+  "58": {
+   "showdownId": "Ice Beam",
+   "type": "Ice",
+   "category": "Special",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "59": {
+   "showdownId": "Blizzard",
+   "type": "Ice",
+   "category": "Special",
+   "basePower": 110,
+   "variablePower": false,
+   "rawPower": 110,
+   "accuracy": 70,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": [
+    "protect",
+    "wind"
+   ]
+  },
+  "63": {
+   "showdownId": "Hyper Beam",
+   "type": "Normal",
+   "category": "Special",
+   "basePower": 150,
+   "variablePower": false,
+   "rawPower": 150,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "65": {
+   "showdownId": "Drill Peck",
+   "type": "Flying",
+   "category": "Physical",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "67": {
+   "showdownId": "Low Kick",
+   "type": "Fighting",
+   "category": "Physical",
+   "basePower": null,
+   "variablePower": true,
+   "rawPower": 1,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "68": {
+   "showdownId": "Counter",
+   "type": "Fighting",
+   "category": "Physical",
+   "basePower": null,
+   "variablePower": true,
+   "rawPower": 1,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": -5,
+   "target": "self",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "69": {
+   "showdownId": "Seismic Toss",
+   "type": "Fighting",
+   "category": "Physical",
+   "basePower": null,
+   "variablePower": true,
+   "rawPower": 1,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "73": {
+   "showdownId": "Leech Seed",
+   "type": "Grass",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "74": {
+   "showdownId": "Growth",
+   "type": "Grass",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "76": {
+   "showdownId": "Solar Beam",
+   "type": "Grass",
+   "category": "Special",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "77": {
+   "showdownId": "Poison Powder",
+   "type": "Poison",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 75,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "powder"
+   ]
+  },
+  "78": {
+   "showdownId": "Stun Spore",
+   "type": "Grass",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 75,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "powder"
+   ]
+  },
+  "79": {
+   "showdownId": "Sleep Powder",
+   "type": "Grass",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 75,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "powder"
+   ]
+  },
+  "80": {
+   "showdownId": "Petal Dance",
+   "type": "Grass",
+   "category": "Special",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "randomNormal",
+   "flags": [
+    "protect",
+    "contact",
+    "dance"
+   ]
+  },
+  "81": {
+   "showdownId": "String Shot",
+   "type": "Bug",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 95,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": [
+    "protect"
+   ]
+  },
+  "83": {
+   "showdownId": "Fire Spin",
+   "type": "Fire",
+   "category": "Special",
+   "basePower": 35,
+   "variablePower": false,
+   "rawPower": 35,
+   "accuracy": 85,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "85": {
+   "showdownId": "Thunderbolt",
+   "type": "Electric",
+   "category": "Special",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "86": {
+   "showdownId": "Thunder Wave",
+   "type": "Electric",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "87": {
+   "showdownId": "Thunder",
+   "type": "Electric",
+   "category": "Special",
+   "basePower": 110,
+   "variablePower": false,
+   "rawPower": 110,
+   "accuracy": 70,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "89": {
+   "showdownId": "Earthquake",
+   "type": "Ground",
+   "category": "Physical",
+   "basePower": 100,
+   "variablePower": false,
+   "rawPower": 100,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "allAdjacent",
+   "flags": [
+    "protect"
+   ]
+  },
+  "90": {
+   "showdownId": "Fissure",
+   "type": "Ground",
+   "category": "Physical",
+   "basePower": null,
+   "variablePower": true,
+   "rawPower": 1,
+   "accuracy": 30,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "91": {
+   "showdownId": "Dig",
+   "type": "Ground",
+   "category": "Physical",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "92": {
+   "showdownId": "Toxic",
+   "type": "Poison",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "94": {
+   "showdownId": "Psychic",
+   "type": "Psychic",
+   "category": "Special",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "95": {
+   "showdownId": "Hypnosis",
+   "type": "Psychic",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 60,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "97": {
+   "showdownId": "Agility",
+   "type": "Psychic",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "98": {
+   "showdownId": "Quick Attack",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": 40,
+   "variablePower": false,
+   "rawPower": 40,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 1,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "101": {
+   "showdownId": "Night Shade",
+   "type": "Ghost",
+   "category": "Special",
+   "basePower": null,
+   "variablePower": true,
+   "rawPower": 1,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "103": {
+   "showdownId": "Screech",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "sound"
+   ]
+  },
+  "104": {
+   "showdownId": "Double Team",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 16,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "105": {
+   "showdownId": "Recover",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 8,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect",
+    "heal"
+   ]
+  },
+  "107": {
+   "showdownId": "Minimize",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "109": {
+   "showdownId": "Confuse Ray",
+   "type": "Ghost",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "113": {
+   "showdownId": "Light Screen",
+   "type": "Psychic",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "allySide",
+   "flags": [
+    "protect"
+   ]
+  },
+  "114": {
+   "showdownId": "Haze",
+   "type": "Ice",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "all",
+   "flags": [
+    "protect"
+   ]
+  },
+  "115": {
+   "showdownId": "Reflect",
+   "type": "Psychic",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "allySide",
+   "flags": [
+    "protect"
+   ]
+  },
+  "116": {
+   "showdownId": "Focus Energy",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "120": {
+   "showdownId": "Self-Destruct",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": 200,
+   "variablePower": false,
+   "rawPower": 200,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "allAdjacent",
+   "flags": [
+    "protect",
+    "explosive"
+   ]
+  },
+  "126": {
+   "showdownId": "Fire Blast",
+   "type": "Fire",
+   "category": "Special",
+   "basePower": 110,
+   "variablePower": false,
+   "rawPower": 110,
+   "accuracy": 85,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "127": {
+   "showdownId": "Waterfall",
+   "type": "Water",
+   "category": "Physical",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "133": {
+   "showdownId": "Amnesia",
+   "type": "Psychic",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "136": {
+   "showdownId": "High Jump Kick",
+   "type": "Fighting",
+   "category": "Physical",
+   "basePower": 130,
+   "variablePower": false,
+   "rawPower": 130,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "137": {
+   "showdownId": "Glare",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "141": {
+   "showdownId": "Leech Life",
+   "type": "Bug",
+   "category": "Physical",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "heal"
+   ]
+  },
+  "143": {
+   "showdownId": "Sky Attack",
+   "type": "Flying",
+   "category": "Physical",
+   "basePower": 140,
+   "variablePower": false,
+   "rawPower": 140,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "144": {
+   "showdownId": "Transform",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "151": {
+   "showdownId": "Acid Armor",
+   "type": "Poison",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "152": {
+   "showdownId": "Crabhammer",
+   "type": "Water",
+   "category": "Physical",
+   "basePower": 100,
+   "variablePower": false,
+   "rawPower": 100,
+   "accuracy": 95,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "153": {
+   "showdownId": "Explosion",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": 250,
+   "variablePower": false,
+   "rawPower": 250,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "allAdjacent",
+   "flags": [
+    "protect",
+    "explosive"
+   ]
+  },
+  "156": {
+   "showdownId": "Rest",
+   "type": "Psychic",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 8,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect",
+    "heal"
+   ]
+  },
+  "157": {
+   "showdownId": "Rock Slide",
+   "type": "Rock",
+   "category": "Physical",
+   "basePower": 75,
+   "variablePower": false,
+   "rawPower": 75,
+   "accuracy": 95,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": [
+    "protect"
+   ]
+  },
+  "160": {
+   "showdownId": "Conversion",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "161": {
+   "showdownId": "Tri Attack",
+   "type": "Normal",
+   "category": "Special",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "162": {
+   "showdownId": "Super Fang",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": null,
+   "variablePower": true,
+   "rawPower": 1,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "163": {
+   "showdownId": "Slash",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "slicing"
+   ]
+  },
+  "164": {
+   "showdownId": "Substitute",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "165": {
+   "showdownId": "Struggle",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": 50,
+   "variablePower": false,
+   "rawPower": 50,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 1,
+   "priority": 0,
+   "target": "randomNormal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "168": {
+   "showdownId": "Thief",
+   "type": "Dark",
+   "category": "Physical",
+   "basePower": 60,
+   "variablePower": false,
+   "rawPower": 60,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "173": {
+   "showdownId": "Snore",
+   "type": "Normal",
+   "category": "Special",
+   "basePower": 50,
+   "variablePower": false,
+   "rawPower": 50,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "sound"
+   ]
+  },
+  "174": {
+   "showdownId": "Curse",
+   "type": "Ghost",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "175": {
+   "showdownId": "Flail",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": null,
+   "variablePower": true,
+   "rawPower": 1,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "176": {
+   "showdownId": "Conversion 2",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "178": {
+   "showdownId": "Cotton Spore",
+   "type": "Grass",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": [
+    "protect",
+    "powder"
+   ]
+  },
+  "179": {
+   "showdownId": "Reversal",
+   "type": "Fighting",
+   "category": "Physical",
+   "basePower": null,
+   "variablePower": true,
+   "rawPower": 1,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "180": {
+   "showdownId": "Spite",
+   "type": "Ghost",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "182": {
+   "showdownId": "Protect",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 8,
+   "priority": 4,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "183": {
+   "showdownId": "Mach Punch",
+   "type": "Fighting",
+   "category": "Physical",
+   "basePower": 40,
+   "variablePower": false,
+   "rawPower": 40,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 1,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "punch"
+   ]
+  },
+  "184": {
+   "showdownId": "Scary Face",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "186": {
+   "showdownId": "Sweet Kiss",
+   "type": "Fairy",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 75,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "187": {
+   "showdownId": "Belly Drum",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "188": {
+   "showdownId": "Sludge Bomb",
+   "type": "Poison",
+   "category": "Special",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "bullet"
+   ]
+  },
+  "189": {
+   "showdownId": "Mud-Slap",
+   "type": "Ground",
+   "category": "Special",
+   "basePower": 20,
+   "variablePower": false,
+   "rawPower": 20,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "191": {
+   "showdownId": "Spikes",
+   "type": "Ground",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "foeSide",
+   "flags": [
+    "protect"
+   ]
+  },
+  "192": {
+   "showdownId": "Zap Cannon",
+   "type": "Electric",
+   "category": "Special",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 50,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "bullet"
+   ]
+  },
+  "194": {
+   "showdownId": "Destiny Bond",
+   "type": "Ghost",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 8,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "195": {
+   "showdownId": "Perish Song",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 8,
+   "priority": 0,
+   "target": "all",
+   "flags": [
+    "protect",
+    "sound"
+   ]
+  },
+  "196": {
+   "showdownId": "Icy Wind",
+   "type": "Ice",
+   "category": "Special",
+   "basePower": 55,
+   "variablePower": false,
+   "rawPower": 55,
+   "accuracy": 95,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": [
+    "protect",
+    "wind"
+   ]
+  },
+  "197": {
+   "showdownId": "Detect",
+   "type": "Fighting",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 8,
+   "priority": 4,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "198": {
+   "showdownId": "Bone Rush",
+   "type": "Ground",
+   "category": "Physical",
+   "basePower": 30,
+   "variablePower": false,
+   "rawPower": 30,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "199": {
+   "showdownId": "Lock-On",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "200": {
+   "showdownId": "Outrage",
+   "type": "Dragon",
+   "category": "Physical",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "randomNormal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "201": {
+   "showdownId": "Sandstorm",
+   "type": "Rock",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 8,
+   "priority": 0,
+   "target": "all",
+   "flags": [
+    "protect",
+    "wind"
+   ]
+  },
+  "202": {
+   "showdownId": "Giga Drain",
+   "type": "Grass",
+   "category": "Special",
+   "basePower": 75,
+   "variablePower": false,
+   "rawPower": 75,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "heal"
+   ]
+  },
+  "203": {
+   "showdownId": "Endure",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 4,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "204": {
+   "showdownId": "Charm",
+   "type": "Fairy",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "207": {
+   "showdownId": "Swagger",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 85,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "208": {
+   "showdownId": "Milk Drink",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 8,
+   "priority": 0,
+   "target": "adjacentAllyOrSelf",
+   "flags": [
+    "protect",
+    "heal"
+   ]
+  },
+  "211": {
+   "showdownId": "Steel Wing",
+   "type": "Steel",
+   "category": "Physical",
+   "basePower": 70,
+   "variablePower": false,
+   "rawPower": 70,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "212": {
+   "showdownId": "Mean Look",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "213": {
+   "showdownId": "Attract",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "mental"
+   ]
+  },
+  "214": {
+   "showdownId": "Sleep Talk",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "215": {
+   "showdownId": "Heal Bell",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 8,
+   "priority": 0,
+   "target": "allyTeam",
+   "flags": [
+    "protect",
+    "sound"
+   ]
+  },
+  "219": {
+   "showdownId": "Safeguard",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "allySide",
+   "flags": [
+    "protect"
+   ]
+  },
+  "220": {
+   "showdownId": "Pain Split",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "223": {
+   "showdownId": "Dynamic Punch",
+   "type": "Fighting",
+   "category": "Physical",
+   "basePower": 100,
+   "variablePower": false,
+   "rawPower": 100,
+   "accuracy": 50,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "punch"
+   ]
+  },
+  "224": {
+   "showdownId": "Megahorn",
+   "type": "Bug",
+   "category": "Physical",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 85,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "226": {
+   "showdownId": "Baton Pass",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "227": {
+   "showdownId": "Encore",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "mental"
+   ]
+  },
+  "229": {
+   "showdownId": "Rapid Spin",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": 50,
+   "variablePower": false,
+   "rawPower": 50,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "230": {
+   "showdownId": "Sweet Scent",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": [
+    "protect"
+   ]
+  },
+  "231": {
+   "showdownId": "Iron Tail",
+   "type": "Steel",
+   "category": "Physical",
+   "basePower": 100,
+   "variablePower": false,
+   "rawPower": 100,
+   "accuracy": 75,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "234": {
+   "showdownId": "Morning Sun",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 8,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect",
+    "heal"
+   ]
+  },
+  "235": {
+   "showdownId": "Synthesis",
+   "type": "Grass",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 8,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect",
+    "heal"
+   ]
+  },
+  "236": {
+   "showdownId": "Moonlight",
+   "type": "Fairy",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 8,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect",
+    "heal"
+   ]
+  },
+  "238": {
+   "showdownId": "Cross Chop",
+   "type": "Fighting",
+   "category": "Physical",
+   "basePower": 100,
+   "variablePower": false,
+   "rawPower": 100,
+   "accuracy": 80,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "240": {
+   "showdownId": "Rain Dance",
+   "type": "Water",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 8,
+   "priority": 0,
+   "target": "all",
+   "flags": [
+    "protect"
+   ]
+  },
+  "241": {
+   "showdownId": "Sunny Day",
+   "type": "Fire",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 8,
+   "priority": 0,
+   "target": "all",
+   "flags": [
+    "protect"
+   ]
+  },
+  "242": {
+   "showdownId": "Crunch",
+   "type": "Dark",
+   "category": "Physical",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "bite"
+   ]
+  },
+  "243": {
+   "showdownId": "Mirror Coat",
+   "type": "Psychic",
+   "category": "Special",
+   "basePower": null,
+   "variablePower": true,
+   "rawPower": 1,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": -5,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "244": {
+   "showdownId": "Psych Up",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "245": {
+   "showdownId": "Extreme Speed",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 2,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "246": {
+   "showdownId": "Ancient Power",
+   "type": "Rock",
+   "category": "Special",
+   "basePower": 60,
+   "variablePower": false,
+   "rawPower": 60,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "247": {
+   "showdownId": "Shadow Ball",
+   "type": "Ghost",
+   "category": "Special",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "bullet"
+   ]
+  },
+  "248": {
+   "showdownId": "Future Sight",
+   "type": "Psychic",
+   "category": "Special",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "250": {
+   "showdownId": "Whirlpool",
+   "type": "Water",
+   "category": "Special",
+   "basePower": 35,
+   "variablePower": false,
+   "rawPower": 35,
+   "accuracy": 85,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "251": {
+   "showdownId": "Beat Up",
+   "type": "Dark",
+   "category": "Physical",
+   "basePower": null,
+   "variablePower": true,
+   "rawPower": 1,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "252": {
+   "showdownId": "Fake Out",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": 40,
+   "variablePower": false,
+   "rawPower": 40,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 3,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "253": {
+   "showdownId": "Uproar",
+   "type": "Normal",
+   "category": "Special",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "randomNormal",
+   "flags": [
+    "protect",
+    "sound"
+   ]
+  },
+  "254": {
+   "showdownId": "Stockpile",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "255": {
+   "showdownId": "Spit Up",
+   "type": "Normal",
+   "category": "Special",
+   "basePower": null,
+   "variablePower": true,
+   "rawPower": 1,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "256": {
+   "showdownId": "Swallow",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect",
+    "heal"
+   ]
+  },
+  "257": {
+   "showdownId": "Heat Wave",
+   "type": "Fire",
+   "category": "Special",
+   "basePower": 95,
+   "variablePower": false,
+   "rawPower": 95,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": [
+    "protect",
+    "wind"
+   ]
+  },
+  "259": {
+   "showdownId": "Torment",
+   "type": "Dark",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "mental"
+   ]
+  },
+  "260": {
+   "showdownId": "Flatter",
+   "type": "Dark",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "261": {
+   "showdownId": "Will-O-Wisp",
+   "type": "Fire",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 85,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "262": {
+   "showdownId": "Memento",
+   "type": "Dark",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "263": {
+   "showdownId": "Facade",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": 70,
+   "variablePower": false,
+   "rawPower": 70,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "264": {
+   "showdownId": "Focus Punch",
+   "type": "Fighting",
+   "category": "Physical",
+   "basePower": 150,
+   "variablePower": false,
+   "rawPower": 150,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": -3,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "punch"
+   ]
+  },
+  "266": {
+   "showdownId": "Follow Me",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 2,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "268": {
+   "showdownId": "Charge",
+   "type": "Electric",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "269": {
+   "showdownId": "Taunt",
+   "type": "Dark",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "mental"
+   ]
+  },
+  "270": {
+   "showdownId": "Helping Hand",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 5,
+   "target": "adjacentAlly",
+   "flags": [
+    "protect"
+   ]
+  },
+  "271": {
+   "showdownId": "Trick",
+   "type": "Psychic",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "272": {
+   "showdownId": "Role Play",
+   "type": "Psychic",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "273": {
+   "showdownId": "Wish",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 8,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect",
+    "heal"
+   ]
+  },
+  "275": {
+   "showdownId": "Ingrain",
+   "type": "Grass",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "276": {
+   "showdownId": "Superpower",
+   "type": "Fighting",
+   "category": "Physical",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "278": {
+   "showdownId": "Recycle",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "280": {
+   "showdownId": "Brick Break",
+   "type": "Fighting",
+   "category": "Physical",
+   "basePower": 75,
+   "variablePower": false,
+   "rawPower": 75,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "281": {
+   "showdownId": "Yawn",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "282": {
+   "showdownId": "Knock Off",
+   "type": "Dark",
+   "category": "Physical",
+   "basePower": 65,
+   "variablePower": false,
+   "rawPower": 65,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "283": {
+   "showdownId": "Endeavor",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": null,
+   "variablePower": true,
+   "rawPower": 1,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "284": {
+   "showdownId": "Eruption",
+   "type": "Fire",
+   "category": "Special",
+   "basePower": 150,
+   "variablePower": false,
+   "rawPower": 150,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": [
+    "protect"
+   ]
+  },
+  "285": {
+   "showdownId": "Skill Swap",
+   "type": "Psychic",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "286": {
+   "showdownId": "Imprison",
+   "type": "Psychic",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "291": {
+   "showdownId": "Dive",
+   "type": "Water",
+   "category": "Physical",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "295": {
+   "showdownId": "Luster Purge",
+   "type": "Psychic",
+   "category": "Special",
+   "basePower": 95,
+   "variablePower": false,
+   "rawPower": 95,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "296": {
+   "showdownId": "Mist Ball",
+   "type": "Psychic",
+   "category": "Special",
+   "basePower": 95,
+   "variablePower": false,
+   "rawPower": 95,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "bullet"
+   ]
+  },
+  "297": {
+   "showdownId": "Feather Dance",
+   "type": "Flying",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "dance"
+   ]
+  },
+  "298": {
+   "showdownId": "Teeter Dance",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "allAdjacent",
+   "flags": [
+    "protect",
+    "dance"
+   ]
+  },
+  "299": {
+   "showdownId": "Blaze Kick",
+   "type": "Fire",
+   "category": "Physical",
+   "basePower": 85,
+   "variablePower": false,
+   "rawPower": 85,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "303": {
+   "showdownId": "Slack Off",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 8,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect",
+    "heal"
+   ]
+  },
+  "304": {
+   "showdownId": "Hyper Voice",
+   "type": "Normal",
+   "category": "Special",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": [
+    "protect",
+    "sound"
+   ]
+  },
+  "305": {
+   "showdownId": "Poison Fang",
+   "type": "Poison",
+   "category": "Physical",
+   "basePower": 50,
+   "variablePower": false,
+   "rawPower": 50,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "bite"
+   ]
+  },
+  "306": {
+   "showdownId": "Crush Claw",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": 75,
+   "variablePower": false,
+   "rawPower": 75,
+   "accuracy": 95,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "slicing"
+   ]
+  },
+  "307": {
+   "showdownId": "Blast Burn",
+   "type": "Fire",
+   "category": "Special",
+   "basePower": 150,
+   "variablePower": false,
+   "rawPower": 150,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "308": {
+   "showdownId": "Hydro Cannon",
+   "type": "Water",
+   "category": "Special",
+   "basePower": 150,
+   "variablePower": false,
+   "rawPower": 150,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "309": {
+   "showdownId": "Meteor Mash",
+   "type": "Steel",
+   "category": "Physical",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "punch"
+   ]
+  },
+  "311": {
+   "showdownId": "Weather Ball",
+   "type": "Normal",
+   "category": "Special",
+   "basePower": 50,
+   "variablePower": false,
+   "rawPower": 50,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "bullet"
+   ]
+  },
+  "313": {
+   "showdownId": "Fake Tears",
+   "type": "Dark",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "314": {
+   "showdownId": "Air Cutter",
+   "type": "Flying",
+   "category": "Special",
+   "basePower": 60,
+   "variablePower": false,
+   "rawPower": 60,
+   "accuracy": 95,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": [
+    "protect",
+    "slicing",
+    "wind"
+   ]
+  },
+  "315": {
+   "showdownId": "Overheat",
+   "type": "Fire",
+   "category": "Special",
+   "basePower": 130,
+   "variablePower": false,
+   "rawPower": 130,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "317": {
+   "showdownId": "Rock Tomb",
+   "type": "Rock",
+   "category": "Physical",
+   "basePower": 60,
+   "variablePower": false,
+   "rawPower": 60,
+   "accuracy": 95,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "319": {
+   "showdownId": "Metal Sound",
+   "type": "Steel",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "sound"
+   ]
+  },
+  "321": {
+   "showdownId": "Tickle",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "322": {
+   "showdownId": "Cosmic Power",
+   "type": "Psychic",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "323": {
+   "showdownId": "Water Spout",
+   "type": "Water",
+   "category": "Special",
+   "basePower": 150,
+   "variablePower": false,
+   "rawPower": 150,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": [
+    "protect"
+   ]
+  },
+  "325": {
+   "showdownId": "Shadow Punch",
+   "type": "Ghost",
+   "category": "Physical",
+   "basePower": 60,
+   "variablePower": false,
+   "rawPower": 60,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "punch"
+   ]
+  },
+  "326": {
+   "showdownId": "Extrasensory",
+   "type": "Psychic",
+   "category": "Special",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "328": {
+   "showdownId": "Sand Tomb",
+   "type": "Ground",
+   "category": "Physical",
+   "basePower": 35,
+   "variablePower": false,
+   "rawPower": 35,
+   "accuracy": 85,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "329": {
+   "showdownId": "Sheer Cold",
+   "type": "Ice",
+   "category": "Special",
+   "basePower": null,
+   "variablePower": true,
+   "rawPower": 1,
+   "accuracy": 30,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "330": {
+   "showdownId": "Muddy Water",
+   "type": "Water",
+   "category": "Special",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 85,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": [
+    "protect"
+   ]
+  },
+  "331": {
+   "showdownId": "Bullet Seed",
+   "type": "Grass",
+   "category": "Physical",
+   "basePower": 25,
+   "variablePower": false,
+   "rawPower": 25,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "bullet"
+   ]
+  },
+  "332": {
+   "showdownId": "Aerial Ace",
+   "type": "Flying",
+   "category": "Physical",
+   "basePower": 60,
+   "variablePower": false,
+   "rawPower": 60,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "slicing"
+   ]
+  },
+  "333": {
+   "showdownId": "Icicle Spear",
+   "type": "Ice",
+   "category": "Physical",
+   "basePower": 25,
+   "variablePower": false,
+   "rawPower": 25,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "334": {
+   "showdownId": "Iron Defense",
+   "type": "Steel",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 16,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "335": {
+   "showdownId": "Block",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "336": {
+   "showdownId": "Howl",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "allyTeam",
+   "flags": [
+    "protect",
+    "sound"
+   ]
+  },
+  "337": {
+   "showdownId": "Dragon Claw",
+   "type": "Dragon",
+   "category": "Physical",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "slicing"
+   ]
+  },
+  "338": {
+   "showdownId": "Frenzy Plant",
+   "type": "Grass",
+   "category": "Special",
+   "basePower": 150,
+   "variablePower": false,
+   "rawPower": 150,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "339": {
+   "showdownId": "Bulk Up",
+   "type": "Fighting",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "340": {
+   "showdownId": "Bounce",
+   "type": "Flying",
+   "category": "Physical",
+   "basePower": 85,
+   "variablePower": false,
+   "rawPower": 85,
+   "accuracy": 85,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "341": {
+   "showdownId": "Mud Shot",
+   "type": "Ground",
+   "category": "Special",
+   "basePower": 55,
+   "variablePower": false,
+   "rawPower": 55,
+   "accuracy": 95,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "343": {
+   "showdownId": "Covet",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": 60,
+   "variablePower": false,
+   "rawPower": 60,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "344": {
+   "showdownId": "Volt Tackle",
+   "type": "Electric",
+   "category": "Physical",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "347": {
+   "showdownId": "Calm Mind",
+   "type": "Psychic",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "348": {
+   "showdownId": "Leaf Blade",
+   "type": "Grass",
+   "category": "Physical",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "slicing"
+   ]
+  },
+  "349": {
+   "showdownId": "Dragon Dance",
+   "type": "Dragon",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect",
+    "dance"
+   ]
+  },
+  "350": {
+   "showdownId": "Rock Blast",
+   "type": "Rock",
+   "category": "Physical",
+   "basePower": 25,
+   "variablePower": false,
+   "rawPower": 25,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "bullet"
+   ]
+  },
+  "352": {
+   "showdownId": "Water Pulse",
+   "type": "Water",
+   "category": "Special",
+   "basePower": 60,
+   "variablePower": false,
+   "rawPower": 60,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "pulse"
+   ]
+  },
+  "355": {
+   "showdownId": "Roost",
+   "type": "Flying",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 8,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect",
+    "heal"
+   ]
+  },
+  "356": {
+   "showdownId": "Gravity",
+   "type": "Psychic",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 8,
+   "priority": 0,
+   "target": "all",
+   "flags": [
+    "protect"
+   ]
+  },
+  "359": {
+   "showdownId": "Hammer Arm",
+   "type": "Fighting",
+   "category": "Physical",
+   "basePower": 100,
+   "variablePower": false,
+   "rawPower": 100,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "punch"
+   ]
+  },
+  "360": {
+   "showdownId": "Gyro Ball",
+   "type": "Steel",
+   "category": "Physical",
+   "basePower": null,
+   "variablePower": true,
+   "rawPower": 1,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "bullet"
+   ]
+  },
+  "361": {
+   "showdownId": "Healing Wish",
+   "type": "Psychic",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect",
+    "heal"
+   ]
+  },
+  "364": {
+   "showdownId": "Feint",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": 30,
+   "variablePower": false,
+   "rawPower": 30,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 2,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "365": {
+   "showdownId": "Pluck",
+   "type": "Flying",
+   "category": "Physical",
+   "basePower": 60,
+   "variablePower": false,
+   "rawPower": 60,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "366": {
+   "showdownId": "Tailwind",
+   "type": "Flying",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 16,
+   "priority": 0,
+   "target": "allySide",
+   "flags": [
+    "protect",
+    "wind"
+   ]
+  },
+  "367": {
+   "showdownId": "Acupressure",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "adjacentAllyOrSelf",
+   "flags": [
+    "protect"
+   ]
+  },
+  "368": {
+   "showdownId": "Metal Burst",
+   "type": "Steel",
+   "category": "Physical",
+   "basePower": null,
+   "variablePower": true,
+   "rawPower": 1,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "369": {
+   "showdownId": "U-turn",
+   "type": "Bug",
+   "category": "Physical",
+   "basePower": 70,
+   "variablePower": false,
+   "rawPower": 70,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "370": {
+   "showdownId": "Close Combat",
+   "type": "Fighting",
+   "category": "Physical",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "371": {
+   "showdownId": "Payback",
+   "type": "Dark",
+   "category": "Physical",
+   "basePower": 50,
+   "variablePower": false,
+   "rawPower": 50,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "372": {
+   "showdownId": "Assurance",
+   "type": "Dark",
+   "category": "Physical",
+   "basePower": 60,
+   "variablePower": false,
+   "rawPower": 60,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "374": {
+   "showdownId": "Fling",
+   "type": "Dark",
+   "category": "Physical",
+   "basePower": null,
+   "variablePower": true,
+   "rawPower": 1,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "379": {
+   "showdownId": "Power Trick",
+   "type": "Psychic",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "380": {
+   "showdownId": "Gastro Acid",
+   "type": "Poison",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "383": {
+   "showdownId": "Copycat",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "384": {
+   "showdownId": "Power Swap",
+   "type": "Psychic",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "385": {
+   "showdownId": "Guard Swap",
+   "type": "Psychic",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "387": {
+   "showdownId": "Last Resort",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": 140,
+   "variablePower": false,
+   "rawPower": 140,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "388": {
+   "showdownId": "Worry Seed",
+   "type": "Grass",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "389": {
+   "showdownId": "Sucker Punch",
+   "type": "Dark",
+   "category": "Physical",
+   "basePower": 70,
+   "variablePower": false,
+   "rawPower": 70,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 1,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "390": {
+   "showdownId": "Toxic Spikes",
+   "type": "Poison",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "foeSide",
+   "flags": [
+    "protect"
+   ]
+  },
+  "392": {
+   "showdownId": "Aqua Ring",
+   "type": "Water",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "393": {
+   "showdownId": "Magnet Rise",
+   "type": "Electric",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "394": {
+   "showdownId": "Flare Blitz",
+   "type": "Fire",
+   "category": "Physical",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "396": {
+   "showdownId": "Aura Sphere",
+   "type": "Fighting",
+   "category": "Special",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "bullet",
+    "pulse"
+   ]
+  },
+  "397": {
+   "showdownId": "Rock Polish",
+   "type": "Rock",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "398": {
+   "showdownId": "Poison Jab",
+   "type": "Poison",
+   "category": "Physical",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "399": {
+   "showdownId": "Dark Pulse",
+   "type": "Dark",
+   "category": "Special",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "pulse"
+   ]
+  },
+  "400": {
+   "showdownId": "Night Slash",
+   "type": "Dark",
+   "category": "Physical",
+   "basePower": 70,
+   "variablePower": false,
+   "rawPower": 70,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "slicing"
+   ]
+  },
+  "401": {
+   "showdownId": "Aqua Tail",
+   "type": "Water",
+   "category": "Physical",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "402": {
+   "showdownId": "Seed Bomb",
+   "type": "Grass",
+   "category": "Physical",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "bullet"
+   ]
+  },
+  "403": {
+   "showdownId": "Air Slash",
+   "type": "Flying",
+   "category": "Special",
+   "basePower": 75,
+   "variablePower": false,
+   "rawPower": 75,
+   "accuracy": 95,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "slicing"
+   ]
+  },
+  "404": {
+   "showdownId": "X-Scissor",
+   "type": "Bug",
+   "category": "Physical",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "slicing"
+   ]
+  },
+  "405": {
+   "showdownId": "Bug Buzz",
+   "type": "Bug",
+   "category": "Special",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "sound"
+   ]
+  },
+  "406": {
+   "showdownId": "Dragon Pulse",
+   "type": "Dragon",
+   "category": "Special",
+   "basePower": 85,
+   "variablePower": false,
+   "rawPower": 85,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "pulse"
+   ]
+  },
+  "407": {
+   "showdownId": "Dragon Rush",
+   "type": "Dragon",
+   "category": "Physical",
+   "basePower": 100,
+   "variablePower": false,
+   "rawPower": 100,
+   "accuracy": 75,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "408": {
+   "showdownId": "Power Gem",
+   "type": "Rock",
+   "category": "Special",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "409": {
+   "showdownId": "Drain Punch",
+   "type": "Fighting",
+   "category": "Physical",
+   "basePower": 75,
+   "variablePower": false,
+   "rawPower": 75,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "punch",
+    "heal"
+   ]
+  },
+  "410": {
+   "showdownId": "Vacuum Wave",
+   "type": "Fighting",
+   "category": "Special",
+   "basePower": 40,
+   "variablePower": false,
+   "rawPower": 40,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 1,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "411": {
+   "showdownId": "Focus Blast",
+   "type": "Fighting",
+   "category": "Special",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 70,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "bullet"
+   ]
+  },
+  "412": {
+   "showdownId": "Energy Ball",
+   "type": "Grass",
+   "category": "Special",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "bullet"
+   ]
+  },
+  "413": {
+   "showdownId": "Brave Bird",
+   "type": "Flying",
+   "category": "Physical",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "414": {
+   "showdownId": "Earth Power",
+   "type": "Ground",
+   "category": "Special",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "415": {
+   "showdownId": "Switcheroo",
+   "type": "Dark",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "416": {
+   "showdownId": "Giga Impact",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": 150,
+   "variablePower": false,
+   "rawPower": 150,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "417": {
+   "showdownId": "Nasty Plot",
+   "type": "Dark",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "418": {
+   "showdownId": "Bullet Punch",
+   "type": "Steel",
+   "category": "Physical",
+   "basePower": 40,
+   "variablePower": false,
+   "rawPower": 40,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 1,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "punch"
+   ]
+  },
+  "419": {
+   "showdownId": "Avalanche",
+   "type": "Ice",
+   "category": "Physical",
+   "basePower": 60,
+   "variablePower": false,
+   "rawPower": 60,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": -4,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "420": {
+   "showdownId": "Ice Shard",
+   "type": "Ice",
+   "category": "Physical",
+   "basePower": 40,
+   "variablePower": false,
+   "rawPower": 40,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 1,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "421": {
+   "showdownId": "Shadow Claw",
+   "type": "Ghost",
+   "category": "Physical",
+   "basePower": 70,
+   "variablePower": false,
+   "rawPower": 70,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "slicing"
+   ]
+  },
+  "422": {
+   "showdownId": "Thunder Fang",
+   "type": "Electric",
+   "category": "Physical",
+   "basePower": 65,
+   "variablePower": false,
+   "rawPower": 65,
+   "accuracy": 95,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "bite"
+   ]
+  },
+  "423": {
+   "showdownId": "Ice Fang",
+   "type": "Ice",
+   "category": "Physical",
+   "basePower": 65,
+   "variablePower": false,
+   "rawPower": 65,
+   "accuracy": 95,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "bite"
+   ]
+  },
+  "424": {
+   "showdownId": "Fire Fang",
+   "type": "Fire",
+   "category": "Physical",
+   "basePower": 65,
+   "variablePower": false,
+   "rawPower": 65,
+   "accuracy": 95,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "bite"
+   ]
+  },
+  "425": {
+   "showdownId": "Shadow Sneak",
+   "type": "Ghost",
+   "category": "Physical",
+   "basePower": 40,
+   "variablePower": false,
+   "rawPower": 40,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 1,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "427": {
+   "showdownId": "Psycho Cut",
+   "type": "Psychic",
+   "category": "Physical",
+   "basePower": 70,
+   "variablePower": false,
+   "rawPower": 70,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "slicing"
+   ]
+  },
+  "428": {
+   "showdownId": "Zen Headbutt",
+   "type": "Psychic",
+   "category": "Physical",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "430": {
+   "showdownId": "Flash Cannon",
+   "type": "Steel",
+   "category": "Special",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "432": {
+   "showdownId": "Defog",
+   "type": "Flying",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "433": {
+   "showdownId": "Trick Room",
+   "type": "Psychic",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 8,
+   "priority": -7,
+   "target": "all",
+   "flags": [
+    "protect"
+   ]
+  },
+  "434": {
+   "showdownId": "Draco Meteor",
+   "type": "Dragon",
+   "category": "Special",
+   "basePower": 130,
+   "variablePower": false,
+   "rawPower": 130,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "435": {
+   "showdownId": "Discharge",
+   "type": "Electric",
+   "category": "Special",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "allAdjacent",
+   "flags": [
+    "protect"
+   ]
+  },
+  "436": {
+   "showdownId": "Lava Plume",
+   "type": "Fire",
+   "category": "Special",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "allAdjacent",
+   "flags": [
+    "protect"
+   ]
+  },
+  "437": {
+   "showdownId": "Leaf Storm",
+   "type": "Grass",
+   "category": "Special",
+   "basePower": 130,
+   "variablePower": false,
+   "rawPower": 130,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "438": {
+   "showdownId": "Power Whip",
+   "type": "Grass",
+   "category": "Physical",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 85,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "439": {
+   "showdownId": "Rock Wrecker",
+   "type": "Rock",
+   "category": "Physical",
+   "basePower": 150,
+   "variablePower": false,
+   "rawPower": 150,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "bullet"
+   ]
+  },
+  "440": {
+   "showdownId": "Cross Poison",
+   "type": "Poison",
+   "category": "Physical",
+   "basePower": 70,
+   "variablePower": false,
+   "rawPower": 70,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "slicing"
+   ]
+  },
+  "441": {
+   "showdownId": "Gunk Shot",
+   "type": "Poison",
+   "category": "Physical",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 80,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "442": {
+   "showdownId": "Iron Head",
+   "type": "Steel",
+   "category": "Physical",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "444": {
+   "showdownId": "Stone Edge",
+   "type": "Rock",
+   "category": "Physical",
+   "basePower": 100,
+   "variablePower": false,
+   "rawPower": 100,
+   "accuracy": 80,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "446": {
+   "showdownId": "Stealth Rock",
+   "type": "Rock",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "foeSide",
+   "flags": [
+    "protect"
+   ]
+  },
+  "447": {
+   "showdownId": "Grass Knot",
+   "type": "Grass",
+   "category": "Special",
+   "basePower": null,
+   "variablePower": true,
+   "rawPower": 1,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "450": {
+   "showdownId": "Bug Bite",
+   "type": "Bug",
+   "category": "Physical",
+   "basePower": 60,
+   "variablePower": false,
+   "rawPower": 60,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "451": {
+   "showdownId": "Charge Beam",
+   "type": "Electric",
+   "category": "Special",
+   "basePower": 50,
+   "variablePower": false,
+   "rawPower": 50,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "452": {
+   "showdownId": "Wood Hammer",
+   "type": "Grass",
+   "category": "Physical",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "453": {
+   "showdownId": "Aqua Jet",
+   "type": "Water",
+   "category": "Physical",
+   "basePower": 40,
+   "variablePower": false,
+   "rawPower": 40,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 1,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "457": {
+   "showdownId": "Head Smash",
+   "type": "Rock",
+   "category": "Physical",
+   "basePower": 150,
+   "variablePower": false,
+   "rawPower": 150,
+   "accuracy": 80,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "458": {
+   "showdownId": "Double Hit",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": 35,
+   "variablePower": false,
+   "rawPower": 35,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "462": {
+   "showdownId": "Crush Grip",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": null,
+   "variablePower": true,
+   "rawPower": 120,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "463": {
+   "showdownId": "Magma Storm",
+   "type": "Fire",
+   "category": "Special",
+   "basePower": 100,
+   "variablePower": false,
+   "rawPower": 100,
+   "accuracy": 75,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "469": {
+   "showdownId": "Wide Guard",
+   "type": "Rock",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 3,
+   "target": "allySide",
+   "flags": [
+    "protect"
+   ]
+  },
+  "470": {
+   "showdownId": "Guard Split",
+   "type": "Psychic",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "471": {
+   "showdownId": "Power Split",
+   "type": "Psychic",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "472": {
+   "showdownId": "Wonder Room",
+   "type": "Psychic",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "all",
+   "flags": [
+    "protect"
+   ]
+  },
+  "473": {
+   "showdownId": "Psyshock",
+   "type": "Psychic",
+   "category": "Special",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "474": {
+   "showdownId": "Venoshock",
+   "type": "Poison",
+   "category": "Special",
+   "basePower": 65,
+   "variablePower": false,
+   "rawPower": 65,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "476": {
+   "showdownId": "Rage Powder",
+   "type": "Bug",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 2,
+   "target": "self",
+   "flags": [
+    "protect",
+    "powder"
+   ]
+  },
+  "478": {
+   "showdownId": "Magic Room",
+   "type": "Psychic",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "all",
+   "flags": [
+    "protect"
+   ]
+  },
+  "479": {
+   "showdownId": "Smack Down",
+   "type": "Rock",
+   "category": "Physical",
+   "basePower": 50,
+   "variablePower": false,
+   "rawPower": 50,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "480": {
+   "showdownId": "Storm Throw",
+   "type": "Fighting",
+   "category": "Physical",
+   "basePower": 60,
+   "variablePower": false,
+   "rawPower": 60,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "482": {
+   "showdownId": "Sludge Wave",
+   "type": "Poison",
+   "category": "Special",
+   "basePower": 95,
+   "variablePower": false,
+   "rawPower": 95,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "allAdjacent",
+   "flags": [
+    "protect"
+   ]
+  },
+  "483": {
+   "showdownId": "Quiver Dance",
+   "type": "Bug",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect",
+    "dance"
+   ]
+  },
+  "484": {
+   "showdownId": "Heavy Slam",
+   "type": "Steel",
+   "category": "Physical",
+   "basePower": null,
+   "variablePower": true,
+   "rawPower": 1,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "486": {
+   "showdownId": "Electro Ball",
+   "type": "Electric",
+   "category": "Special",
+   "basePower": null,
+   "variablePower": true,
+   "rawPower": 1,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "bullet"
+   ]
+  },
+  "487": {
+   "showdownId": "Soak",
+   "type": "Water",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "488": {
+   "showdownId": "Flame Charge",
+   "type": "Fire",
+   "category": "Physical",
+   "basePower": 50,
+   "variablePower": false,
+   "rawPower": 50,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "489": {
+   "showdownId": "Coil",
+   "type": "Poison",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "490": {
+   "showdownId": "Low Sweep",
+   "type": "Fighting",
+   "category": "Physical",
+   "basePower": 65,
+   "variablePower": false,
+   "rawPower": 65,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "491": {
+   "showdownId": "Acid Spray",
+   "type": "Poison",
+   "category": "Special",
+   "basePower": 40,
+   "variablePower": false,
+   "rawPower": 40,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "bullet"
+   ]
+  },
+  "492": {
+   "showdownId": "Foul Play",
+   "type": "Dark",
+   "category": "Physical",
+   "basePower": 95,
+   "variablePower": false,
+   "rawPower": 95,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "493": {
+   "showdownId": "Simple Beam",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "494": {
+   "showdownId": "Entrainment",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "495": {
+   "showdownId": "After You",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "496": {
+   "showdownId": "Round",
+   "type": "Normal",
+   "category": "Special",
+   "basePower": 60,
+   "variablePower": false,
+   "rawPower": 60,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "sound"
+   ]
+  },
+  "499": {
+   "showdownId": "Clear Smog",
+   "type": "Poison",
+   "category": "Special",
+   "basePower": 50,
+   "variablePower": false,
+   "rawPower": 50,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "500": {
+   "showdownId": "Stored Power",
+   "type": "Psychic",
+   "category": "Special",
+   "basePower": 20,
+   "variablePower": false,
+   "rawPower": 20,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "501": {
+   "showdownId": "Quick Guard",
+   "type": "Fighting",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 16,
+   "priority": 3,
+   "target": "allySide",
+   "flags": [
+    "protect"
+   ]
+  },
+  "502": {
+   "showdownId": "Ally Switch",
+   "type": "Psychic",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 16,
+   "priority": 2,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "503": {
+   "showdownId": "Scald",
+   "type": "Water",
+   "category": "Special",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "504": {
+   "showdownId": "Shell Smash",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 16,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "505": {
+   "showdownId": "Heal Pulse",
+   "type": "Psychic",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "pulse",
+    "heal"
+   ]
+  },
+  "506": {
+   "showdownId": "Hex",
+   "type": "Ghost",
+   "category": "Special",
+   "basePower": 65,
+   "variablePower": false,
+   "rawPower": 65,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "508": {
+   "showdownId": "Shift Gear",
+   "type": "Steel",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "509": {
+   "showdownId": "Circle Throw",
+   "type": "Fighting",
+   "category": "Physical",
+   "basePower": 60,
+   "variablePower": false,
+   "rawPower": 60,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": -6,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "511": {
+   "showdownId": "Quash",
+   "type": "Dark",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "512": {
+   "showdownId": "Acrobatics",
+   "type": "Flying",
+   "category": "Physical",
+   "basePower": 55,
+   "variablePower": false,
+   "rawPower": 55,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "513": {
+   "showdownId": "Reflect Type",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "515": {
+   "showdownId": "Final Gambit",
+   "type": "Fighting",
+   "category": "Special",
+   "basePower": null,
+   "variablePower": true,
+   "rawPower": 1,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "517": {
+   "showdownId": "Inferno",
+   "type": "Fire",
+   "category": "Special",
+   "basePower": 100,
+   "variablePower": false,
+   "rawPower": 100,
+   "accuracy": 50,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "521": {
+   "showdownId": "Volt Switch",
+   "type": "Electric",
+   "category": "Special",
+   "basePower": 70,
+   "variablePower": false,
+   "rawPower": 70,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "522": {
+   "showdownId": "Struggle Bug",
+   "type": "Bug",
+   "category": "Special",
+   "basePower": 50,
+   "variablePower": false,
+   "rawPower": 50,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": [
+    "protect"
+   ]
+  },
+  "523": {
+   "showdownId": "Bulldoze",
+   "type": "Ground",
+   "category": "Physical",
+   "basePower": 60,
+   "variablePower": false,
+   "rawPower": 60,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "allAdjacent",
+   "flags": [
+    "protect"
+   ]
+  },
+  "524": {
+   "showdownId": "Frost Breath",
+   "type": "Ice",
+   "category": "Special",
+   "basePower": 60,
+   "variablePower": false,
+   "rawPower": 60,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "525": {
+   "showdownId": "Dragon Tail",
+   "type": "Dragon",
+   "category": "Physical",
+   "basePower": 60,
+   "variablePower": false,
+   "rawPower": 60,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": -6,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "527": {
+   "showdownId": "Electroweb",
+   "type": "Electric",
+   "category": "Special",
+   "basePower": 55,
+   "variablePower": false,
+   "rawPower": 55,
+   "accuracy": 95,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": [
+    "protect"
+   ]
+  },
+  "528": {
+   "showdownId": "Wild Charge",
+   "type": "Electric",
+   "category": "Physical",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "529": {
+   "showdownId": "Drill Run",
+   "type": "Ground",
+   "category": "Physical",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 95,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "532": {
+   "showdownId": "Horn Leech",
+   "type": "Grass",
+   "category": "Physical",
+   "basePower": 75,
+   "variablePower": false,
+   "rawPower": 75,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "heal"
+   ]
+  },
+  "533": {
+   "showdownId": "Sacred Sword",
+   "type": "Fighting",
+   "category": "Physical",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "slicing"
+   ]
+  },
+  "534": {
+   "showdownId": "Razor Shell",
+   "type": "Water",
+   "category": "Physical",
+   "basePower": 75,
+   "variablePower": false,
+   "rawPower": 75,
+   "accuracy": 95,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "slicing"
+   ]
+  },
+  "535": {
+   "showdownId": "Heat Crash",
+   "type": "Fire",
+   "category": "Physical",
+   "basePower": null,
+   "variablePower": true,
+   "rawPower": 1,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "538": {
+   "showdownId": "Cotton Guard",
+   "type": "Grass",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "539": {
+   "showdownId": "Night Daze",
+   "type": "Dark",
+   "category": "Special",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 95,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "541": {
+   "showdownId": "Tail Slap",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": 25,
+   "variablePower": false,
+   "rawPower": 25,
+   "accuracy": 85,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "542": {
+   "showdownId": "Hurricane",
+   "type": "Flying",
+   "category": "Special",
+   "basePower": 110,
+   "variablePower": false,
+   "rawPower": 110,
+   "accuracy": 70,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "wind"
+   ]
+  },
+  "552": {
+   "showdownId": "Fiery Dance",
+   "type": "Fire",
+   "category": "Special",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "dance"
+   ]
+  },
+  "555": {
+   "showdownId": "Snarl",
+   "type": "Dark",
+   "category": "Special",
+   "basePower": 55,
+   "variablePower": false,
+   "rawPower": 55,
+   "accuracy": 95,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": [
+    "protect",
+    "sound"
+   ]
+  },
+  "556": {
+   "showdownId": "Icicle Crash",
+   "type": "Ice",
+   "category": "Physical",
+   "basePower": 85,
+   "variablePower": false,
+   "rawPower": 85,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "560": {
+   "showdownId": "Flying Press",
+   "type": "Fighting",
+   "category": "Physical",
+   "basePower": 100,
+   "variablePower": false,
+   "rawPower": 100,
+   "accuracy": 95,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "562": {
+   "showdownId": "Belch",
+   "type": "Poison",
+   "category": "Special",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "564": {
+   "showdownId": "Sticky Web",
+   "type": "Bug",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "foeSide",
+   "flags": [
+    "protect"
+   ]
+  },
+  "565": {
+   "showdownId": "Fell Stinger",
+   "type": "Bug",
+   "category": "Physical",
+   "basePower": 50,
+   "variablePower": false,
+   "rawPower": 50,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "566": {
+   "showdownId": "Phantom Force",
+   "type": "Ghost",
+   "category": "Physical",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "567": {
+   "showdownId": "Trick-or-Treat",
+   "type": "Ghost",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "568": {
+   "showdownId": "Noble Roar",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "sound"
+   ]
+  },
+  "570": {
+   "showdownId": "Parabolic Charge",
+   "type": "Electric",
+   "category": "Special",
+   "basePower": 65,
+   "variablePower": false,
+   "rawPower": 65,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "allAdjacent",
+   "flags": [
+    "protect",
+    "heal"
+   ]
+  },
+  "571": {
+   "showdownId": "Forest's Curse",
+   "type": "Grass",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "572": {
+   "showdownId": "Petal Blizzard",
+   "type": "Grass",
+   "category": "Physical",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "allAdjacent",
+   "flags": [
+    "protect",
+    "wind"
+   ]
+  },
+  "573": {
+   "showdownId": "Freeze-Dry",
+   "type": "Ice",
+   "category": "Special",
+   "basePower": 70,
+   "variablePower": false,
+   "rawPower": 70,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "575": {
+   "showdownId": "Parting Shot",
+   "type": "Dark",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "sound"
+   ]
+  },
+  "576": {
+   "showdownId": "Topsy-Turvy",
+   "type": "Dark",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "577": {
+   "showdownId": "Draining Kiss",
+   "type": "Fairy",
+   "category": "Special",
+   "basePower": 50,
+   "variablePower": false,
+   "rawPower": 50,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "heal"
+   ]
+  },
+  "580": {
+   "showdownId": "Grassy Terrain",
+   "type": "Grass",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "all",
+   "flags": [
+    "protect"
+   ]
+  },
+  "581": {
+   "showdownId": "Misty Terrain",
+   "type": "Fairy",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "all",
+   "flags": [
+    "protect"
+   ]
+  },
+  "582": {
+   "showdownId": "Electrify",
+   "type": "Electric",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "583": {
+   "showdownId": "Play Rough",
+   "type": "Fairy",
+   "category": "Physical",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "585": {
+   "showdownId": "Moonblast",
+   "type": "Fairy",
+   "category": "Special",
+   "basePower": 95,
+   "variablePower": false,
+   "rawPower": 95,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "586": {
+   "showdownId": "Boomburst",
+   "type": "Normal",
+   "category": "Special",
+   "basePower": 140,
+   "variablePower": false,
+   "rawPower": 140,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "allAdjacent",
+   "flags": [
+    "protect",
+    "sound"
+   ]
+  },
+  "587": {
+   "showdownId": "Fairy Lock",
+   "type": "Fairy",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "all",
+   "flags": [
+    "protect"
+   ]
+  },
+  "588": {
+   "showdownId": "King's Shield",
+   "type": "Steel",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 8,
+   "priority": 4,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "594": {
+   "showdownId": "Water Shuriken",
+   "type": "Water",
+   "category": "Special",
+   "basePower": 15,
+   "variablePower": false,
+   "rawPower": 15,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 1,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "595": {
+   "showdownId": "Mystical Fire",
+   "type": "Fire",
+   "category": "Special",
+   "basePower": 75,
+   "variablePower": false,
+   "rawPower": 75,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "596": {
+   "showdownId": "Spiky Shield",
+   "type": "Grass",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 8,
+   "priority": 4,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "597": {
+   "showdownId": "Aromatic Mist",
+   "type": "Fairy",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "adjacentAlly",
+   "flags": [
+    "protect"
+   ]
+  },
+  "598": {
+   "showdownId": "Eerie Impulse",
+   "type": "Electric",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "602": {
+   "showdownId": "Magnetic Flux",
+   "type": "Electric",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "allyTeam",
+   "flags": [
+    "protect"
+   ]
+  },
+  "604": {
+   "showdownId": "Electric Terrain",
+   "type": "Electric",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "all",
+   "flags": [
+    "protect"
+   ]
+  },
+  "605": {
+   "showdownId": "Dazzling Gleam",
+   "type": "Fairy",
+   "category": "Special",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": [
+    "protect"
+   ]
+  },
+  "608": {
+   "showdownId": "Baby-Doll Eyes",
+   "type": "Fairy",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 1,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "609": {
+   "showdownId": "Nuzzle",
+   "type": "Electric",
+   "category": "Physical",
+   "basePower": 20,
+   "variablePower": false,
+   "rawPower": 20,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "611": {
+   "showdownId": "Infestation",
+   "type": "Bug",
+   "category": "Special",
+   "basePower": 20,
+   "variablePower": false,
+   "rawPower": 20,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "617": {
+   "showdownId": "Light of Ruin",
+   "type": "Fairy",
+   "category": "Special",
+   "basePower": 140,
+   "variablePower": false,
+   "rawPower": 140,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "660": {
+   "showdownId": "First Impression",
+   "type": "Bug",
+   "category": "Physical",
+   "basePower": 100,
+   "variablePower": false,
+   "rawPower": 100,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 2,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "661": {
+   "showdownId": "Baneful Bunker",
+   "type": "Poison",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 8,
+   "priority": 4,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "662": {
+   "showdownId": "Spirit Shackle",
+   "type": "Ghost",
+   "category": "Physical",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "663": {
+   "showdownId": "Darkest Lariat",
+   "type": "Dark",
+   "category": "Physical",
+   "basePower": 85,
+   "variablePower": false,
+   "rawPower": 85,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "664": {
+   "showdownId": "Sparkling Aria",
+   "type": "Water",
+   "category": "Special",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "allAdjacent",
+   "flags": [
+    "protect",
+    "sound"
+   ]
+  },
+  "665": {
+   "showdownId": "Ice Hammer",
+   "type": "Ice",
+   "category": "Physical",
+   "basePower": 100,
+   "variablePower": false,
+   "rawPower": 100,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "punch"
+   ]
+  },
+  "667": {
+   "showdownId": "High Horsepower",
+   "type": "Ground",
+   "category": "Physical",
+   "basePower": 95,
+   "variablePower": false,
+   "rawPower": 95,
+   "accuracy": 95,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "668": {
+   "showdownId": "Strength Sap",
+   "type": "Grass",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "heal"
+   ]
+  },
+  "669": {
+   "showdownId": "Solar Blade",
+   "type": "Grass",
+   "category": "Physical",
+   "basePower": 125,
+   "variablePower": false,
+   "rawPower": 125,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "slicing"
+   ]
+  },
+  "672": {
+   "showdownId": "Toxic Thread",
+   "type": "Poison",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "675": {
+   "showdownId": "Throat Chop",
+   "type": "Dark",
+   "category": "Physical",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "676": {
+   "showdownId": "Pollen Puff",
+   "type": "Bug",
+   "category": "Special",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "bullet",
+    "heal"
+   ]
+  },
+  "678": {
+   "showdownId": "Psychic Terrain",
+   "type": "Psychic",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "all",
+   "flags": [
+    "protect"
+   ]
+  },
+  "679": {
+   "showdownId": "Lunge",
+   "type": "Bug",
+   "category": "Physical",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "680": {
+   "showdownId": "Fire Lash",
+   "type": "Fire",
+   "category": "Physical",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "681": {
+   "showdownId": "Power Trip",
+   "type": "Dark",
+   "category": "Physical",
+   "basePower": 20,
+   "variablePower": false,
+   "rawPower": 20,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "682": {
+   "showdownId": "Burn Up",
+   "type": "Fire",
+   "category": "Special",
+   "basePower": 130,
+   "variablePower": false,
+   "rawPower": 130,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "683": {
+   "showdownId": "Speed Swap",
+   "type": "Psychic",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "684": {
+   "showdownId": "Smart Strike",
+   "type": "Steel",
+   "category": "Physical",
+   "basePower": 70,
+   "variablePower": false,
+   "rawPower": 70,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "688": {
+   "showdownId": "Trop Kick",
+   "type": "Grass",
+   "category": "Physical",
+   "basePower": 85,
+   "variablePower": false,
+   "rawPower": 85,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "689": {
+   "showdownId": "Instruct",
+   "type": "Psychic",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "690": {
+   "showdownId": "Beak Blast",
+   "type": "Flying",
+   "category": "Physical",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": -3,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "bullet"
+   ]
+  },
+  "691": {
+   "showdownId": "Clanging Scales",
+   "type": "Dragon",
+   "category": "Special",
+   "basePower": 110,
+   "variablePower": false,
+   "rawPower": 110,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": [
+    "protect",
+    "sound"
+   ]
+  },
+  "693": {
+   "showdownId": "Brutal Swing",
+   "type": "Dark",
+   "category": "Physical",
+   "basePower": 60,
+   "variablePower": false,
+   "rawPower": 60,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "allAdjacent",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "694": {
+   "showdownId": "Aurora Veil",
+   "type": "Ice",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "allySide",
+   "flags": [
+    "protect"
+   ]
+  },
+  "706": {
+   "showdownId": "Psychic Fangs",
+   "type": "Psychic",
+   "category": "Physical",
+   "basePower": 85,
+   "variablePower": false,
+   "rawPower": 85,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "bite"
+   ]
+  },
+  "707": {
+   "showdownId": "Stomping Tantrum",
+   "type": "Ground",
+   "category": "Physical",
+   "basePower": 75,
+   "variablePower": false,
+   "rawPower": 75,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "709": {
+   "showdownId": "Accelerock",
+   "type": "Rock",
+   "category": "Physical",
+   "basePower": 40,
+   "variablePower": false,
+   "rawPower": 40,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 1,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "710": {
+   "showdownId": "Liquidation",
+   "type": "Water",
+   "category": "Physical",
+   "basePower": 85,
+   "variablePower": false,
+   "rawPower": 85,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "715": {
+   "showdownId": "Tearful Look",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "716": {
+   "showdownId": "Zing Zap",
+   "type": "Electric",
+   "category": "Physical",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "745": {
+   "showdownId": "Snipe Shot",
+   "type": "Water",
+   "category": "Special",
+   "basePower": 85,
+   "variablePower": false,
+   "rawPower": 85,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "746": {
+   "showdownId": "Jaw Lock",
+   "type": "Dark",
+   "category": "Physical",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "bite"
+   ]
+  },
+  "747": {
+   "showdownId": "Stuff Cheeks",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "748": {
+   "showdownId": "No Retreat",
+   "type": "Fighting",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 8,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "750": {
+   "showdownId": "Magic Powder",
+   "type": "Psychic",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "powder"
+   ]
+  },
+  "751": {
+   "showdownId": "Dragon Darts",
+   "type": "Dragon",
+   "category": "Physical",
+   "basePower": 50,
+   "variablePower": false,
+   "rawPower": 50,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "752": {
+   "showdownId": "Teatime",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "all",
+   "flags": [
+    "protect"
+   ]
+  },
+  "753": {
+   "showdownId": "Octolock",
+   "type": "Fighting",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "756": {
+   "showdownId": "Court Change",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "all",
+   "flags": [
+    "protect"
+   ]
+  },
+  "775": {
+   "showdownId": "Clangorous Soul",
+   "type": "Dragon",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 8,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect",
+    "sound",
+    "dance"
+   ]
+  },
+  "776": {
+   "showdownId": "Body Press",
+   "type": "Fighting",
+   "category": "Physical",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "777": {
+   "showdownId": "Decorate",
+   "type": "Fairy",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "778": {
+   "showdownId": "Drum Beating",
+   "type": "Grass",
+   "category": "Physical",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "779": {
+   "showdownId": "Snap Trap",
+   "type": "Steel",
+   "category": "Physical",
+   "basePower": 35,
+   "variablePower": false,
+   "rawPower": 35,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "780": {
+   "showdownId": "Pyro Ball",
+   "type": "Fire",
+   "category": "Physical",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "bullet"
+   ]
+  },
+  "783": {
+   "showdownId": "Aura Wheel",
+   "type": "Electric",
+   "category": "Physical",
+   "basePower": 110,
+   "variablePower": false,
+   "rawPower": 110,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "784": {
+   "showdownId": "Breaking Swipe",
+   "type": "Dragon",
+   "category": "Physical",
+   "basePower": 60,
+   "variablePower": false,
+   "rawPower": 60,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "786": {
+   "showdownId": "Overdrive",
+   "type": "Electric",
+   "category": "Special",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": [
+    "protect",
+    "sound"
+   ]
+  },
+  "787": {
+   "showdownId": "Apple Acid",
+   "type": "Grass",
+   "category": "Special",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "788": {
+   "showdownId": "Grav Apple",
+   "type": "Grass",
+   "category": "Physical",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "789": {
+   "showdownId": "Spirit Break",
+   "type": "Fairy",
+   "category": "Physical",
+   "basePower": 75,
+   "variablePower": false,
+   "rawPower": 75,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "791": {
+   "showdownId": "Life Dew",
+   "type": "Water",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "allyTeam",
+   "flags": [
+    "protect",
+    "heal"
+   ]
+  },
+  "794": {
+   "showdownId": "Meteor Assault",
+   "type": "Fighting",
+   "category": "Physical",
+   "basePower": 170,
+   "variablePower": false,
+   "rawPower": 170,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "796": {
+   "showdownId": "Steel Beam",
+   "type": "Steel",
+   "category": "Special",
+   "basePower": 140,
+   "variablePower": false,
+   "rawPower": 140,
+   "accuracy": 95,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "797": {
+   "showdownId": "Expanding Force",
+   "type": "Psychic",
+   "category": "Special",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "798": {
+   "showdownId": "Steel Roller",
+   "type": "Steel",
+   "category": "Physical",
+   "basePower": 130,
+   "variablePower": false,
+   "rawPower": 130,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "799": {
+   "showdownId": "Scale Shot",
+   "type": "Dragon",
+   "category": "Physical",
+   "basePower": 25,
+   "variablePower": false,
+   "rawPower": 25,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "800": {
+   "showdownId": "Meteor Beam",
+   "type": "Rock",
+   "category": "Special",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "801": {
+   "showdownId": "Shell Side Arm",
+   "type": "Poison",
+   "category": "Special",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "802": {
+   "showdownId": "Misty Explosion",
+   "type": "Fairy",
+   "category": "Special",
+   "basePower": 100,
+   "variablePower": false,
+   "rawPower": 100,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "allAdjacent",
+   "flags": [
+    "protect",
+    "explosive"
+   ]
+  },
+  "803": {
+   "showdownId": "Grassy Glide",
+   "type": "Grass",
+   "category": "Physical",
+   "basePower": 55,
+   "variablePower": false,
+   "rawPower": 55,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "804": {
+   "showdownId": "Rising Voltage",
+   "type": "Electric",
+   "category": "Special",
+   "basePower": 70,
+   "variablePower": false,
+   "rawPower": 70,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "805": {
+   "showdownId": "Terrain Pulse",
+   "type": "Normal",
+   "category": "Special",
+   "basePower": 50,
+   "variablePower": false,
+   "rawPower": 50,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "pulse"
+   ]
+  },
+  "806": {
+   "showdownId": "Skitter Smack",
+   "type": "Bug",
+   "category": "Physical",
+   "basePower": 70,
+   "variablePower": false,
+   "rawPower": 70,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "807": {
+   "showdownId": "Burning Jealousy",
+   "type": "Fire",
+   "category": "Special",
+   "basePower": 70,
+   "variablePower": false,
+   "rawPower": 70,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": [
+    "protect"
+   ]
+  },
+  "808": {
+   "showdownId": "Lash Out",
+   "type": "Dark",
+   "category": "Physical",
+   "basePower": 75,
+   "variablePower": false,
+   "rawPower": 75,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "809": {
+   "showdownId": "Poltergeist",
+   "type": "Ghost",
+   "category": "Physical",
+   "basePower": 110,
+   "variablePower": false,
+   "rawPower": 110,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "810": {
+   "showdownId": "Corrosive Gas",
+   "type": "Poison",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "allAdjacent",
+   "flags": [
+    "protect"
+   ]
+  },
+  "811": {
+   "showdownId": "Coaching",
+   "type": "Fighting",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "adjacentAlly",
+   "flags": [
+    "protect"
+   ]
+  },
+  "812": {
+   "showdownId": "Flip Turn",
+   "type": "Water",
+   "category": "Physical",
+   "basePower": 60,
+   "variablePower": false,
+   "rawPower": 60,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "813": {
+   "showdownId": "Triple Axel",
+   "type": "Ice",
+   "category": "Physical",
+   "basePower": 20,
+   "variablePower": false,
+   "rawPower": 20,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "814": {
+   "showdownId": "Dual Wingbeat",
+   "type": "Flying",
+   "category": "Physical",
+   "basePower": 40,
+   "variablePower": false,
+   "rawPower": 40,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "815": {
+   "showdownId": "Scorching Sands",
+   "type": "Ground",
+   "category": "Special",
+   "basePower": 70,
+   "variablePower": false,
+   "rawPower": 70,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "819": {
+   "showdownId": "Thunder Cage",
+   "type": "Electric",
+   "category": "Special",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "820": {
+   "showdownId": "Dragon Energy",
+   "type": "Dragon",
+   "category": "Special",
+   "basePower": 150,
+   "variablePower": false,
+   "rawPower": 150,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": [
+    "protect"
+   ]
+  },
+  "826": {
+   "showdownId": "Eerie Spell",
+   "type": "Psychic",
+   "category": "Special",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "sound"
+   ]
+  },
+  "827": {
+   "showdownId": "Dire Claw",
+   "type": "Poison",
+   "category": "Physical",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "slicing"
+   ]
+  },
+  "828": {
+   "showdownId": "Psyshield Bash",
+   "type": "Psychic",
+   "category": "Physical",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "830": {
+   "showdownId": "Stone Axe",
+   "type": "Rock",
+   "category": "Physical",
+   "basePower": 65,
+   "variablePower": false,
+   "rawPower": 65,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "slicing"
+   ]
+  },
+  "833": {
+   "showdownId": "Raging Fury",
+   "type": "Fire",
+   "category": "Physical",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "randomNormal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "834": {
+   "showdownId": "Wave Crash",
+   "type": "Water",
+   "category": "Physical",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "836": {
+   "showdownId": "Mountain Gale",
+   "type": "Ice",
+   "category": "Physical",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 85,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "838": {
+   "showdownId": "Headlong Rush",
+   "type": "Ground",
+   "category": "Physical",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "punch"
+   ]
+  },
+  "839": {
+   "showdownId": "Barb Barrage",
+   "type": "Poison",
+   "category": "Physical",
+   "basePower": 60,
+   "variablePower": false,
+   "rawPower": 60,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "841": {
+   "showdownId": "Bitter Malice",
+   "type": "Ghost",
+   "category": "Special",
+   "basePower": 75,
+   "variablePower": false,
+   "rawPower": 75,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "842": {
+   "showdownId": "Shelter",
+   "type": "Steel",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "843": {
+   "showdownId": "Triple Arrows",
+   "type": "Fighting",
+   "category": "Physical",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "844": {
+   "showdownId": "Infernal Parade",
+   "type": "Ghost",
+   "category": "Special",
+   "basePower": 65,
+   "variablePower": false,
+   "rawPower": 65,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "845": {
+   "showdownId": "Ceaseless Edge",
+   "type": "Dark",
+   "category": "Physical",
+   "basePower": 65,
+   "variablePower": false,
+   "rawPower": 65,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "slicing"
+   ]
+  },
+  "853": {
+   "showdownId": "Axe Kick",
+   "type": "Fighting",
+   "category": "Physical",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "854": {
+   "showdownId": "Last Respects",
+   "type": "Ghost",
+   "category": "Physical",
+   "basePower": 50,
+   "variablePower": false,
+   "rawPower": 50,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "855": {
+   "showdownId": "Lumina Crash",
+   "type": "Psychic",
+   "category": "Special",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "856": {
+   "showdownId": "Order Up",
+   "type": "Dragon",
+   "category": "Physical",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "857": {
+   "showdownId": "Jet Punch",
+   "type": "Water",
+   "category": "Physical",
+   "basePower": 60,
+   "variablePower": false,
+   "rawPower": 60,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 1,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "punch"
+   ]
+  },
+  "858": {
+   "showdownId": "Spicy Extract",
+   "type": "Grass",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "860": {
+   "showdownId": "Population Bomb",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": 20,
+   "variablePower": false,
+   "rawPower": 20,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "slicing"
+   ]
+  },
+  "861": {
+   "showdownId": "Ice Spinner",
+   "type": "Ice",
+   "category": "Physical",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "862": {
+   "showdownId": "Glaive Rush",
+   "type": "Dragon",
+   "category": "Physical",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "863": {
+   "showdownId": "Revival Blessing",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 1,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect",
+    "heal"
+   ]
+  },
+  "864": {
+   "showdownId": "Salt Cure",
+   "type": "Rock",
+   "category": "Physical",
+   "basePower": 40,
+   "variablePower": false,
+   "rawPower": 40,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "866": {
+   "showdownId": "Mortal Spin",
+   "type": "Poison",
+   "category": "Physical",
+   "basePower": 30,
+   "variablePower": false,
+   "rawPower": 30,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "867": {
+   "showdownId": "Doodle",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "unknown",
+   "flags": [
+    "protect"
+   ]
+  },
+  "869": {
+   "showdownId": "Kowtow Cleave",
+   "type": "Dark",
+   "category": "Physical",
+   "basePower": 85,
+   "variablePower": false,
+   "rawPower": 85,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "slicing"
+   ]
+  },
+  "870": {
+   "showdownId": "Flower Trick",
+   "type": "Grass",
+   "category": "Physical",
+   "basePower": 70,
+   "variablePower": false,
+   "rawPower": 70,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "871": {
+   "showdownId": "Torch Song",
+   "type": "Fire",
+   "category": "Special",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "sound"
+   ]
+  },
+  "872": {
+   "showdownId": "Aqua Step",
+   "type": "Water",
+   "category": "Physical",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "dance"
+   ]
+  },
+  "873": {
+   "showdownId": "Raging Bull",
+   "type": "Normal",
+   "category": "Physical",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "874": {
+   "showdownId": "Make It Rain",
+   "type": "Steel",
+   "category": "Special",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 95,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": [
+    "protect"
+   ]
+  },
+  "880": {
+   "showdownId": "Shed Tail",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "881": {
+   "showdownId": "Chilly Reception",
+   "type": "Ice",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "all",
+   "flags": [
+    "protect"
+   ]
+  },
+  "882": {
+   "showdownId": "Tidy Up",
+   "type": "Normal",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 12,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect"
+   ]
+  },
+  "883": {
+   "showdownId": "Snowscape",
+   "type": "Ice",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 8,
+   "priority": 0,
+   "target": "all",
+   "flags": [
+    "protect"
+   ]
+  },
+  "884": {
+   "showdownId": "Pounce",
+   "type": "Bug",
+   "category": "Physical",
+   "basePower": 50,
+   "variablePower": false,
+   "rawPower": 50,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "885": {
+   "showdownId": "Trailblaze",
+   "type": "Grass",
+   "category": "Physical",
+   "basePower": 50,
+   "variablePower": false,
+   "rawPower": 50,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "886": {
+   "showdownId": "Chilling Water",
+   "type": "Water",
+   "category": "Special",
+   "basePower": 50,
+   "variablePower": false,
+   "rawPower": 50,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "888": {
+   "showdownId": "Twin Beam",
+   "type": "Psychic",
+   "category": "Special",
+   "basePower": 40,
+   "variablePower": false,
+   "rawPower": 40,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "889": {
+   "showdownId": "Rage Fist",
+   "type": "Ghost",
+   "category": "Physical",
+   "basePower": 50,
+   "variablePower": false,
+   "rawPower": 50,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "punch"
+   ]
+  },
+  "890": {
+   "showdownId": "Armor Cannon",
+   "type": "Fire",
+   "category": "Special",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "891": {
+   "showdownId": "Bitter Blade",
+   "type": "Fire",
+   "category": "Physical",
+   "basePower": 90,
+   "variablePower": false,
+   "rawPower": 90,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "slicing",
+    "heal"
+   ]
+  },
+  "892": {
+   "showdownId": "Double Shock",
+   "type": "Electric",
+   "category": "Physical",
+   "basePower": 120,
+   "variablePower": false,
+   "rawPower": 120,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact",
+    "punch"
+   ]
+  },
+  "893": {
+   "showdownId": "Gigaton Hammer",
+   "type": "Steel",
+   "category": "Physical",
+   "basePower": 160,
+   "variablePower": false,
+   "rawPower": 160,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "894": {
+   "showdownId": "Comeuppance",
+   "type": "Dark",
+   "category": "Physical",
+   "basePower": null,
+   "variablePower": true,
+   "rawPower": 1,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "self",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "895": {
+   "showdownId": "Aqua Cutter",
+   "type": "Water",
+   "category": "Physical",
+   "basePower": 70,
+   "variablePower": false,
+   "rawPower": 70,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 20,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "slicing"
+   ]
+  },
+  "902": {
+   "showdownId": "Matcha Gotcha",
+   "type": "Grass",
+   "category": "Special",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "allAdjacentFoes",
+   "flags": [
+    "protect",
+    "heal"
+   ]
+  },
+  "903": {
+   "showdownId": "Syrup Bomb",
+   "type": "Grass",
+   "category": "Special",
+   "basePower": 60,
+   "variablePower": false,
+   "rawPower": 60,
+   "accuracy": 90,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "bullet"
+   ]
+  },
+  "905": {
+   "showdownId": "Electro Shot",
+   "type": "Electric",
+   "category": "Special",
+   "basePower": 130,
+   "variablePower": false,
+   "rawPower": 130,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "907": {
+   "showdownId": "Fickle Beam",
+   "type": "Dragon",
+   "category": "Special",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 8,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect"
+   ]
+  },
+  "912": {
+   "showdownId": "Hard Press",
+   "type": "Steel",
+   "category": "Physical",
+   "basePower": null,
+   "variablePower": true,
+   "rawPower": 100,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "913": {
+   "showdownId": "Dragon Cheer",
+   "type": "Dragon",
+   "category": "Status",
+   "basePower": 0,
+   "variablePower": false,
+   "rawPower": 0,
+   "accuracy": null,
+   "alwaysHits": true,
+   "pp": 16,
+   "priority": 0,
+   "target": "adjacentAlly",
+   "flags": [
+    "protect",
+    "sound"
+   ]
+  },
+  "914": {
+   "showdownId": "Alluring Voice",
+   "type": "Fairy",
+   "category": "Special",
+   "basePower": 80,
+   "variablePower": false,
+   "rawPower": 80,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "sound"
+   ]
+  },
+  "915": {
+   "showdownId": "Temper Flare",
+   "type": "Fire",
+   "category": "Physical",
+   "basePower": 75,
+   "variablePower": false,
+   "rawPower": 75,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "916": {
+   "showdownId": "Supercell Slam",
+   "type": "Electric",
+   "category": "Physical",
+   "basePower": 100,
+   "variablePower": false,
+   "rawPower": 100,
+   "accuracy": 95,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  },
+  "917": {
+   "showdownId": "Psychic Noise",
+   "type": "Psychic",
+   "category": "Special",
+   "basePower": 75,
+   "variablePower": false,
+   "rawPower": 75,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 12,
+   "priority": 0,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "sound"
+   ]
+  },
+  "918": {
+   "showdownId": "Upper Hand",
+   "type": "Fighting",
+   "category": "Physical",
+   "basePower": 65,
+   "variablePower": false,
+   "rawPower": 65,
+   "accuracy": 100,
+   "alwaysHits": false,
+   "pp": 16,
+   "priority": 3,
+   "target": "normal",
+   "flags": [
+    "protect",
+    "contact"
+   ]
+  }
+ }
+}

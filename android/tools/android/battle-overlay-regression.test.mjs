@@ -29,9 +29,9 @@ function selectedProfile(profile) {
 test('Champions preset asset is complete enough for the battle overlay', async () => {
   const presets = await readJson('src', 'data', 'damage', 'champions-presets.json');
   assert.equal(presets.schemaVersion, 6);
-  assert.equal(presets.learnsetSource, 'Champions client Master Data v18 waza_learn + waza.available');
-  assert.equal(presets.learnsetVersion, 'c004f8dda04407d4e641a5f881120174cdfa69b659af658bbb5f50a5d5218bea');
-  assert.equal(presets.learnsetRulesetVersion, 'client-v18-c004f8dda044');
+  assert.equal(presets.learnsetSource, 'Champions client Master Data v20 waza_learn + waza.available');
+  assert.equal(presets.learnsetVersion, 'ab2126ede79595ec9b5a4c0b508b39f408fb9ce1aa3696182cf1d9000e16d30d');
+  assert.equal(presets.learnsetRulesetVersion, 'client-v20-ab2126ede795');
   assert.equal(presets.learnsetPoolSource, 'CHAMPIONS_SNAPSHOT');
   assert.equal(presets.learnsetDataDate, '2026-09-09');
   assert.ok(presets.speciesCount >= 160);

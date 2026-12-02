@@ -47,12 +47,13 @@ export function validateMoveCoverage({official, generation, localization, preset
 
 export function loadMoveCoverageInputs() {
   const read = file => JSON.parse(fs.readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8'));
+  const version = Number(process.env.CHAMPIONS_MASTER_VERSION || 20);
   return {
-    official: read('src/data/damage/champions-moves.v18.json'),
+    official: read(`src/data/damage/champions-moves.v${version}.json`),
     generation: require('../../external/smogon-damage-calc/calc/dist').Generations.get(0),
     localization: read('src/data/localization/zh-Hans.json'),
     presets: read('src/data/damage/champions-presets.json'),
-    numericMap: read('tools/team-code-resolver/data/champions-entity-map.v18.json'),
+    numericMap: read(`tools/team-code-resolver/data/champions-entity-map.v${version}.json`),
   };
 }
 

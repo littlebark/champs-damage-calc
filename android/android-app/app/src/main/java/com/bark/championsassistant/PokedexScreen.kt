@@ -357,11 +357,8 @@ private fun PokemonDetailScreen(
     var detailMove by remember { mutableStateOf<MoveValue?>(null) }
     var detailAbility by remember { mutableStateOf<Pair<EntityValue, AbilityCodex?>?>(null) }
     val moves = remember(form) {
-        form.learnableMoves.sortedWith(
-            compareBy<MoveValue> { categoryOrder(repository.moveCategoryFor(it)) }
-                .thenByDescending { it.basePower ?: 0 }
-                .thenBy { it.entity.displayName },
-        )
+        // 与计算器选招一致：本系优先 → 同属性相邻 → 威力降序 → 名称
+        sortMovesForPicker(form.learnableMoves, form.types, repository::moveTypeFor)
     }
     val filteredMoves = remember(moves, moveFilter) {
         if (moveFilter == "全部") moves else moves.filter {
@@ -536,6 +533,7 @@ private fun MoveRow(
     onClick: () -> Unit,
 ) {
     val category = repository.moveCategoryFor(move)
+    val entry = codex.moveFor(move.entity.showdownId)
     Card(
             Modifier.fillMaxWidth().clickable(onClick = onClick),
             colors = CardDefaults.cardColors(containerColor = Color(0xFFFFFFFF)),
@@ -547,6 +545,7 @@ private fun MoveRow(
             TypeBadge(repository.moveTypeFor(move) ?: "Normal", modifier = Modifier.width(52.dp).height(22.dp))
             Spacer(Modifier.width(8.dp))
             Text(move.entity.displayName, Modifier.weight(1f), fontWeight = FontWeight.Medium)
+            entry?.changeTag?.takeIf { it.isNotBlank() }?.let { ChangeTagBadge(it) }
             Text(categoryLabel(category), style = MaterialTheme.typography.bodySmall)
             if (category != "Status") {
                 Spacer(Modifier.width(10.dp))
@@ -584,11 +583,23 @@ private fun MoveDetailDialog(
                 DetailLine("威力", if (power != null) "$power" else "—")
                 DetailLine("命中", codex?.accuracy?.let { if (it > 0) "$it" else "—" } ?: "—")
                 DetailLine("PP", codex?.pp?.let { if (it > 0) "$it" else "—" } ?: "—")
-                if (!codex?.target.isNullOrBlank()) DetailLine("对象", codex!!.target)
-                if (!codex?.flags.isNullOrEmpty()) DetailLine("性质", codex!!.flags.joinToString("、"))
+                codex?.target?.takeIf { it.isNotBlank() }?.let { DetailLine("对象", it) }
+                val priority = codex?.priority ?: 0
+                if (priority != 0) DetailLine("优先度", if (priority > 0) "+$priority" else "$priority")
+                val traits = codex?.let { entry ->
+                    (listOf("接触").takeIf { entry.contact }.orEmpty() + entry.tags)
+                        .filter { it.isNotBlank() }
+                        .distinct()
+                        .joinToString("、")
+                }.orEmpty()
+                if (traits.isNotBlank()) DetailLine("分类", traits)
+                val changeLine = codex?.let { entry ->
+                    listOf(entry.changeTag, entry.changeNote).filter { it.isNotBlank() }.joinToString(" · ")
+                }.orEmpty()
+                if (changeLine.isNotBlank()) DetailLine("版本", changeLine)
                 HorizontalDivider()
                 Text(
-                    codex?.description?.takeIf { it.isNotBlank() } ?: "冠军资料站暂未收录该招式说明。",
+                    codex?.description?.takeIf { it.isNotBlank() } ?: "官方客户端未提供该招式说明。",
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
@@ -608,11 +619,23 @@ private fun AbilityDetailDialog(
         title = { Text(ability.displayName, fontWeight = FontWeight.Bold) },
         text = {
             Text(
-                codex?.description?.takeIf { it.isNotBlank() } ?: "冠军资料站暂未收录该特性说明。",
+                codex?.description?.takeIf { it.isNotBlank() } ?: "官方客户端未提供该特性说明。",
                 style = MaterialTheme.typography.bodyMedium,
             )
         },
     )
+}
+
+@Composable
+private fun ChangeTagBadge(tag: String) {
+    val color = if (tag == "新") Color(0xFFE8710A) else Color(0xFF1A73E8)
+    Box(
+        Modifier
+            .background(color.copy(alpha = 0.12f), RoundedCornerShape(4.dp))
+            .padding(horizontal = 5.dp, vertical = 1.dp),
+    ) {
+        Text(tag, color = color, style = MaterialTheme.typography.labelSmall)
+    }
 }
 
 @Composable

@@ -3,7 +3,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
-import {championsDex as learnsetDex, snapshot, officialMoves, clientMoveIds, clientSpeciesData} from '../champions-data.mjs';
+import {championsDex as learnsetDex, snapshot, officialMoves, clientMoveIds, clientSpeciesData, MASTER_DATA_VERSION} from '../champions-data.mjs';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(scriptDir, '..', '..');
@@ -39,7 +39,7 @@ if (
 ) {
   throw new Error('@pkmn/dex and @pkmn/mods must be pinned to the same exact version');
 }
-const learnsetRulesetVersion = `client-v18-${officialMoves.sourceSha256['waza_learn.json'].slice(0, 12)}`;
+const learnsetRulesetVersion = `client-v${MASTER_DATA_VERSION}-${officialMoves.sourceSha256['waza_learn.json'].slice(0, 12)}`;
 const learnsetDataDate = snapshot.dataDate || {
   '0.10.11': '2026-06-18',
 }[pkmnModsVersion];
@@ -244,8 +244,8 @@ const species = Object.entries(setDex).map(([upstreamSpeciesName, profiles]) => 
 const output = {
   schemaVersion: 6,
   source: 'external/smogon-damage-calc/src/js/data/sets/champions.js',
-  learnsetSource: 'Champions client Master Data v18 waza_learn + waza.available',
-  learnsetClientCatalog: {masterDataVersion: 18, availableMoves: officialMoves.entries.length, forms: officialMoves.forms.length, sourceSha256: officialMoves.sourceSha256},
+  learnsetSource: `Champions client Master Data v${MASTER_DATA_VERSION} waza_learn + waza.available`,
+  learnsetClientCatalog: {masterDataVersion: MASTER_DATA_VERSION, availableMoves: officialMoves.entries.length, forms: officialMoves.forms.length, sourceSha256: officialMoves.sourceSha256},
   learnsetVersion: officialMoves.sourceSha256['waza_learn.json'],
   learnsetBasePackageVersion: pkmnModsVersion,
   learnsetRulesetVersion,

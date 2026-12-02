@@ -2774,31 +2774,6 @@ private fun PlaceholderScreen(title: String, message: String) {
 /** 延迟生效的伤害招（本回合不结算），不设为默认选中招式（已归一化 id）。 */
 private val DELAYED_DAMAGE_MOVES = setOf("futuresight", "doomdesire")
 
-/**
- * 选招式列表的排序规则：
- * 1) 本系招式（属性与宝可梦自身属性相同）排在最前，并按其属性在宝可梦属性中的顺序排列；
- * 2) 其余招式按属性分组，属性顺序按类型名固定排序，保证同属性相邻；
- * 3) 同一属性内按招式威力从高到低，威力相同再按名称。
- */
-private fun sortMovesForPicker(
-    moves: List<MoveValue>,
-    speciesTypes: List<String>,
-    typeOf: (MoveValue) -> String?,
-): List<MoveValue> {
-    val normalizedSpeciesTypes = speciesTypes.map { normalizeShowdownId(it) }
-    fun typeKey(move: MoveValue) = normalizeShowdownId(typeOf(move).orEmpty())
-    fun stabRank(move: MoveValue): Int {
-        val index = normalizedSpeciesTypes.indexOf(typeKey(move))
-        return if (index >= 0) index else normalizedSpeciesTypes.size.coerceAtLeast(1)
-    }
-    return moves.sortedWith(
-        compareBy<MoveValue> { stabRank(it) }
-            .thenBy { typeKey(it) }
-            .thenByDescending { it.basePower ?: -1 }
-            .thenBy { it.entity.displayName },
-    )
-}
-
 private fun weatherLabel(value: String) = when (value) {
     "NONE" -> "无天气"
     "Sun" -> "晴天"

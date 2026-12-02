@@ -144,7 +144,10 @@ internal fun ItemListScreen(codex: CodexRepository) {
                             item.tags.forEach { TagPill(it) }
                         }
                     }
-                    Text(item.description, style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                    item.description.ifBlank { "官方客户端未提供该道具说明。" },
+                    style = MaterialTheme.typography.bodyMedium,
+                )
                 }
             },
         )

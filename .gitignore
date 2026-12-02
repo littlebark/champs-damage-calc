@@ -20,6 +20,8 @@ local.properties
 
 # ---- Third-party reference clones (do not commit; see docs/HANDOFF.md for source URLs) ----
 reference/
+# smogon damage-calc 上游源码，构建期使用，见 android/docs/smogon-damage-calc-vendoring.md
+android/external/
 
 # ---- Runtime / scratch ----
 *.log
@@ -44,3 +46,7 @@ android/docs/mumu_team_code_capture_*
 android/docs/game_resource_update_*
 android/docs/game_items_fix_*
 android/docs/pokemon_icon_season_update_*
+
+# ---- 本地备份快照（.bak / .bak-vNN）不入库 ----
+*.bak
+*.bak-*

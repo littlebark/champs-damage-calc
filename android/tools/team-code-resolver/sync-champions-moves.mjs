@@ -6,19 +6,20 @@ import {createRequire} from 'node:module';
 const require = createRequire(import.meta.url);
 const {Dex} = require('@pkmn/dex');
 const root = new URL('../../', import.meta.url);
-const provenanceUrl = new URL('tools/team-code-resolver/data/champions-master-data.v18.provenance.json', root);
-const mapUrl = new URL('tools/team-code-resolver/data/champions-entity-map.v18.json', root);
+const version = Number(process.argv[3] || 18);
+const provenanceUrl = new URL(`tools/team-code-resolver/data/champions-master-data.v${version}.provenance.json`, root);
+const mapUrl = new URL(`tools/team-code-resolver/data/champions-entity-map.v${version}.json`, root);
 const provenance = JSON.parse(fs.readFileSync(provenanceUrl, 'utf8'));
 const map = JSON.parse(fs.readFileSync(mapUrl, 'utf8'));
-const forms = require('./data/champions-species-forms.v18.json');
-if ([provenance, map, forms].some(data => data.masterDataVersion !== 18)) {
-  throw new Error('Move, form and provenance catalogs must all use verified Master Data v18.');
+const forms = require(`./data/champions-species-forms.v${version}.json`);
+if ([provenance, map, forms].some(data => data.masterDataVersion !== version)) {
+  throw new Error(`Move, form and provenance catalogs must all use verified Master Data v${version}.`);
 }
-if (!process.argv[2]) throw new Error('Pass the verified client v18 master-data directory.');
+if (!process.argv[2]) throw new Error(`Pass the verified client v${version} master-data directory.`);
 function verifiedTable(name) {
   const bytes = fs.readFileSync(path.join(process.argv[2], name));
   if (createHash('sha256').update(bytes).digest('hex') !== provenance.sha256[name]) {
-    throw new Error(`Client ${name} hash does not match v18 provenance.`);
+    throw new Error(`Client ${name} hash does not match v${version} provenance.`);
   }
   return JSON.parse(bytes);
 }
@@ -60,12 +61,12 @@ for (const {number, showdownId} of entries) {
   map.moves[number] = showdownId;
 }
 const asset = {
-  schemaVersion: 1, masterDataVersion: 18, clientVersion: provenance.clientVersion,
+  schemaVersion: 1, masterDataVersion: version, clientVersion: provenance.clientVersion,
   sourceSha256: Object.fromEntries(['waza.json', 'waza_learn.json', 'personal.json'].map(name => [name, provenance.sha256[name]])),
   availabilityPolicy: 'waza.available=1; per-form waza_learn intersected with available move IDs.',
   entries, forms: formEntries,
 };
-fs.writeFileSync(new URL('src/data/damage/champions-moves.v18.json', root), `${JSON.stringify(asset, null, 2)}\n`);
+fs.writeFileSync(new URL(`src/data/damage/champions-moves.v${version}.json`, root), `${JSON.stringify(asset, null, 2)}\n`);
 fs.writeFileSync(mapUrl, `${JSON.stringify(map)}\n`);
 provenance.coverage.moves = Object.keys(map.moves).length;
 provenance.coverage.availableMoves = entries.length;

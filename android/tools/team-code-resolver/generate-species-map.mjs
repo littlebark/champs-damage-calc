@@ -5,16 +5,17 @@ import { championsDex as Dex } from "../champions-data.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const personalPath = process.argv[2];
+const masterDataVersion = Number(process.argv[4] || 18);
 const outputPath = process.argv[3] || path.join(
   root,
   "tools",
   "team-code-resolver",
   "data",
-  "champions-species-forms.v18.json",
+  `champions-species-forms.v${masterDataVersion}.json`,
 );
 
 if (!personalPath) {
-  throw new Error("Usage: node generate-species-map.mjs <decrypted-personal.json> [output.json]");
+  throw new Error("Usage: node generate-species-map.mjs <decrypted-personal.json> [output.json] [masterDataVersion]");
 }
 
 const TYPE_NAMES = [
@@ -60,6 +61,20 @@ const IDENTICAL_FORM_OVERRIDES = {
   "877:1": "Morpeko-Hangry",
   "1013:0": "Sinistcha",
   "1013:1": "Sinistcha-Masterpiece",
+  // v20: 米立龙三种姿势及其超级进化共享种族值与属性，只能按客户端的
+  // form 顺序（0/1/2 = 上弓/下垂/平挺；3/4/5 = 对应的超级形态）落名。
+  "978:0": "Tatsugiri",
+  "978:1": "Tatsugiri-Droopy",
+  "978:2": "Tatsugiri-Stretchy",
+  "978:3": "Tatsugiri-Curly-Mega",
+  "978:4": "Tatsugiri-Droopy-Mega",
+  "978:5": "Tatsugiri-Stretchy-Mega",
+  // v20 官方给超级席多蓝恩的「遇水凝固」(195) 与 Showdown 基础数据不一致，
+  // 属性/种族值仍唯一对应，按官方形态落名。
+  "485:1": "Heatran-Mega",
+  // v20 的 658 第二形态是羁绊变身（特性 Battle Bond / 210），与普通甲贺忍蛙
+  // 种族值相同，客户端 form 顺序即 Showdown 的 Bond 形态。
+  "658:1": "Greninja-Bond",
 };
 
 const localization = JSON.parse(fs.readFileSync(
@@ -96,10 +111,10 @@ const duplicateKeys = entries.filter((entry, index) =>
   ) !== index
 );
 if (duplicateKeys.length) throw new Error(`Duplicate game form keys: ${JSON.stringify(duplicateKeys)}`);
-if (entries.length !== 396) throw new Error(`Expected 396 Champions form rows, found ${entries.length}`);
+if (entries.length !== personalRows.length) throw new Error(`Expected ${personalRows.length} Champions form rows, found ${entries.length}`);
 
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-fs.writeFileSync(outputPath, `${JSON.stringify({ schemaVersion: 1, masterDataVersion: 18, entries }, null, 2)}\n`);
+fs.writeFileSync(outputPath, `${JSON.stringify({ schemaVersion: 1, masterDataVersion, entries }, null, 2)}\n`);
 process.stdout.write(`Wrote ${entries.length} form mappings to ${outputPath}\n`);
 
 function findMatches(row, candidates) {

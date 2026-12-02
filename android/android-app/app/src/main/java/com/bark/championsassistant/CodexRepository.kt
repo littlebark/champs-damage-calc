@@ -19,6 +19,12 @@ internal data class MoveCodex(
     val flags: List<String>,
     val target: String,
     val description: String,
+    val changeTag: String = "",
+    val changeNote: String = "",
+    val priority: Int = 0,
+    val contact: Boolean = false,
+    val tags: List<String> = emptyList(),
+    val available: Boolean = true,
 )
 
 internal data class AbilityCodex(
@@ -56,6 +62,12 @@ internal class CodexRepository(context: Context) {
                 flags = entry.optJSONArray("flags").toStringList(),
                 target = entry.optString("target"),
                 description = entry.optString("description"),
+                changeTag = entry.optString("changeTag"),
+                changeNote = entry.optString("changeNote"),
+                priority = entry.optInt("priority", 0),
+                contact = entry.optBoolean("contact", false),
+                tags = entry.optJSONArray("tags").toStringList(),
+                available = entry.optBoolean("available", true),
             )
         }
         result
@@ -104,10 +116,18 @@ internal class CodexRepository(context: Context) {
     fun itemFor(showdownId: String): ItemCodex? = itemsById[normalizeShowdownId(showdownId)]
 
     private fun load(): JSONObject? = rootCache.getOrPut(ASSET_PATH) {
-        runCatching {
-            val text = appContext.assets.open(ASSET_PATH).bufferedReader().use { it.readText() }
-            JSONObject(text)
-        }.getOrNull()
+        runCatching { JSONObject(readAssetText()) }.getOrNull()
+    }
+
+    /** 官方 Master Data + 客户端文本表优先；缺失时回退到旧的 gamewith 图鉴。 */
+    private fun readAssetText(): String {
+        for (path in ASSET_PATHS) {
+            val text = runCatching {
+                appContext.assets.open(path).bufferedReader().use { it.readText() }
+            }.getOrNull()
+            if (!text.isNullOrBlank()) return text
+        }
+        throw IllegalStateException("codex asset missing")
     }
 
     private fun itemOrder(tags: List<String>): Int = when {
@@ -118,6 +138,7 @@ internal class CodexRepository(context: Context) {
 
     private companion object {
         const val ASSET_PATH = "codex/champions-codex.zh-Hans.json"
+        val ASSET_PATHS = listOf("codex/champions-codex.official.json", ASSET_PATH)
         val rootCache = ConcurrentHashMap<String, JSONObject?>()
     }
 }

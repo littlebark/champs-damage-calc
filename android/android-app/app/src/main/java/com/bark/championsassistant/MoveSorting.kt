@@ -40,6 +40,31 @@ fun sortMoves(
     return moves.sortedWith(comparator)
 }
 
+/**
+ * 图鉴与计算器共用的招式排序规则：
+ * 1) 本系招式（属性与宝可梦自身属性相同）排在最前，并按其属性在宝可梦属性中的顺序排列；
+ * 2) 其余招式按属性分组，同属性相邻；
+ * 3) 同一属性内按招式威力从高到低，威力相同再按名称。
+ */
+internal fun sortMovesForPicker(
+    moves: List<MoveValue>,
+    speciesTypes: List<String>,
+    typeOf: (MoveValue) -> String? = MoveValue::type,
+): List<MoveValue> {
+    val normalizedSpeciesTypes = speciesTypes.map { normalizeShowdownId(it) }
+    fun typeKey(move: MoveValue) = normalizeShowdownId(typeOf(move).orEmpty())
+    fun stabRank(move: MoveValue): Int {
+        val index = normalizedSpeciesTypes.indexOf(typeKey(move))
+        return if (index >= 0) index else normalizedSpeciesTypes.size.coerceAtLeast(1)
+    }
+    return moves.sortedWith(
+        compareBy<MoveValue> { stabRank(it) }
+            .thenBy { typeKey(it) }
+            .thenByDescending { it.basePower ?: -1 }
+            .thenBy { it.entity.displayName },
+    )
+}
+
 internal fun normalizeSearchText(value: String): String = Normalizer
     .normalize(value, Normalizer.Form.NFKC)
     .lowercase(Locale.ROOT)

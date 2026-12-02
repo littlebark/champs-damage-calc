@@ -102,6 +102,10 @@ export function validateCatalogCoverage(input) {
     if (!forms.has(normalize(row.showdownId))) errors.push(`Missing selectable species: ${row.showdownId}`);
   }
   for (const template of templates) {
+    // User-labeled screenshot records are historical annotations kept byte-for-byte;
+    // their display names can lag behind localization renames. Only the regenerated
+    // catalog features must track the current localization.
+    if (template.source !== 'CATALOG_REFERENCE') continue;
     const label = index.get(`species:${normalize(template.showdownId)}`)?.localizedNames?.['zh-Hans']?.[0];
     if (template.displayName !== label) errors.push(`Stale recognition label: ${template.showdownId}`);
   }
@@ -115,10 +119,11 @@ export function validateCatalogCoverage(input) {
 export function loadCatalogCoverageInputs() {
   const read = file => JSON.parse(fs.readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8'));
   const metadata = read('src/data/recognition/android/team-preview-templates-v2.json');
+  const version = Number(process.env.CHAMPIONS_MASTER_VERSION || 20);
   return {
     ...loadMoveCoverageInputs(),
-    roster: read('src/data/damage/champions-roster.v18.json'),
-    items: read('src/data/damage/champions-items.v18.json'),
+    roster: read(`src/data/damage/champions-roster.v${version}.json`),
+    items: read(`src/data/damage/champions-items.v${version}.json`),
     icons: read('src/data/pokemon-icons/catalog.pokeapi-composite.json'),
     templates: readTemplateCatalog(fs.readFileSync(new URL('../../src/data/recognition/android/team-preview-templates-v2.bin', import.meta.url)), metadata),
   };

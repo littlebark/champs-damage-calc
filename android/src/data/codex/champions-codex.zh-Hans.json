@@ -7409,6 +7409,148 @@
    "target": "全场",
    "description": "在5回合内,会让整个场地变为奇妙空间状态。在奇妙空间状态下再次使用,则奇妙空间状态会结束。",
    "gamewithId": 503
+  },
+  "conversion": {
+   "showdownId": "Conversion",
+   "name": "纹理",
+   "type": "Normal",
+   "category": "Status",
+   "power": 0,
+   "accuracy": 0,
+   "pp": 20,
+   "flags": [],
+   "target": "自己",
+   "description": "将自己的属性变为与自身已学会的某个招式相同的属性。",
+   "changeTag": "新",
+   "changeNote": "2026-12-02（v20）新增可用招式"
+  },
+  "conversion2": {
+   "showdownId": "Conversion 2",
+   "name": "纹理２",
+   "type": "Normal",
+   "category": "Status",
+   "power": 0,
+   "accuracy": 0,
+   "pp": 20,
+   "flags": [],
+   "target": "对方1只",
+   "description": "将自己的属性变为对对手最后使用的招式有抗性的属性。",
+   "changeTag": "新",
+   "changeNote": "2026-12-02（v20）新增可用招式"
+  },
+  "lusterpurge": {
+   "showdownId": "Luster Purge",
+   "name": "洁净光芒",
+   "type": "Psychic",
+   "category": "Special",
+   "power": 95,
+   "accuracy": 100,
+   "pp": 8,
+   "flags": [],
+   "target": "对方1只",
+   "description": "放出洁净的光芒攻击，有时会降低对手的特防。",
+   "changeTag": "新",
+   "changeNote": "2026-12-02（v20）新增可用招式"
+  },
+  "mistball": {
+   "showdownId": "Mist Ball",
+   "name": "薄雾球",
+   "type": "Psychic",
+   "category": "Special",
+   "power": 95,
+   "accuracy": 100,
+   "pp": 8,
+   "flags": [],
+   "target": "对方1只",
+   "description": "用雾气球攻击，有时会降低对手的特攻。",
+   "changeTag": "新",
+   "changeNote": "2026-12-02（v20）新增可用招式"
+  },
+  "crushgrip": {
+   "showdownId": "Crush Grip",
+   "name": "捏碎",
+   "type": "Normal",
+   "category": "Physical",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 8,
+   "flags": [
+    "接触"
+   ],
+   "target": "对方1只",
+   "description": "对手的剩余HP越多，威力就会越大（威力为1~100）。",
+   "changeTag": "新",
+   "changeNote": "2026-12-02（v20）新增可用招式"
+  },
+  "magmastorm": {
+   "showdownId": "Magma Storm",
+   "name": "岩浆风暴",
+   "type": "Fire",
+   "category": "Special",
+   "power": 100,
+   "accuracy": 75,
+   "pp": 8,
+   "flags": [],
+   "target": "对方1只",
+   "description": "将对手困在岩浆中，在4~5回合内持续造成伤害。",
+   "changeTag": "新",
+   "changeNote": "2026-12-02（v20）新增可用招式"
+  },
+  "thundercage": {
+   "showdownId": "Thunder Cage",
+   "name": "雷电囚笼",
+   "type": "Electric",
+   "category": "Special",
+   "power": 80,
+   "accuracy": 90,
+   "pp": 16,
+   "flags": [],
+   "target": "对方1只",
+   "description": "用电流困住对手，在4~5回合内持续造成伤害。",
+   "changeTag": "新",
+   "changeNote": "2026-12-02（v20）新增可用招式"
+  },
+  "dragonenergy": {
+   "showdownId": "Dragon Energy",
+   "name": "巨龙威能",
+   "type": "Dragon",
+   "category": "Special",
+   "power": 150,
+   "accuracy": 100,
+   "pp": 8,
+   "flags": [],
+   "target": "对方1只",
+   "description": "自身剩余HP越多，威力就会越大（威力为1~150）。",
+   "changeTag": "新",
+   "changeNote": "2026-12-02（v20）新增可用招式"
+  },
+  "orderup": {
+   "showdownId": "Order Up",
+   "name": "上菜",
+   "type": "Dragon",
+   "category": "Physical",
+   "power": 80,
+   "accuracy": 100,
+   "pp": 12,
+   "flags": [],
+   "target": "对方1只",
+   "description": "用寿司攻击，并根据己方米立龙的姿势提高对应的能力。",
+   "changeTag": "新",
+   "changeNote": "2026-12-02（v20）新增可用招式"
+  },
+  "doodle": {
+   "showdownId": "Doodle",
+   "name": "描绘",
+   "type": "Normal",
+   "category": "Status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 12,
+   "flags": [],
+   "target": "对方1只",
+   "description": "描绘对手，使双方的特性变为相同。",
+   "changeTag": "新",
+   "changeNote": "2026-12-02（v20）新增可用招式"
   }
  },
  "abilities": {
@@ -18369,5 +18511,23 @@
     }
    ]
   }
- ]
+ ],
+ "masterDataVersion": 20,
+ "changes": {
+  "masterDataVersion": 20,
+  "clientVersion": "1.3.0",
+  "capturedOn": "2026-12-02",
+  "newMoves": [
+   "Conversion",
+   "Conversion 2",
+   "Luster Purge",
+   "Mist Ball",
+   "Crush Grip",
+   "Magma Storm",
+   "Thunder Cage",
+   "Dragon Energy",
+   "Order Up",
+   "Doodle"
+  ]
+ }
 }

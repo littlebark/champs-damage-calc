@@ -9,8 +9,13 @@ const input = process.argv[2];
 if (!input) throw new Error("Usage: node import-master-data.mjs <decrypted-master-data-directory>");
 const read = name => JSON.parse(fs.readFileSync(path.join(input, name), "utf8"));
 const meta = read("MdListMeta");
-if (meta.ver !== 18) throw new Error("This importer has been verified against Master Data v18 only");
-const forms = JSON.parse(fs.readFileSync(path.join(root, "tools/team-code-resolver/data/champions-species-forms.v18.json")));
+const version = Number(meta.ver);
+const dataDir = path.join(root, "tools/team-code-resolver/data");
+const readVersioned = (stem, fallback) => {
+  const own = path.join(dataDir, `${stem}.v${version}.json`);
+  return JSON.parse(fs.readFileSync(fs.existsSync(own) ? own : path.join(dataDir, `${stem}.v${fallback}.json`)));
+};
+const forms = readVersioned("champions-species-forms", 18);
 const localization = JSON.parse(fs.readFileSync(path.join(root, "src/data/localization/zh-Hans.json")));
 function numeric(kind, table, dex) {
   const rows = read(`${table}.json`);
@@ -19,7 +24,9 @@ function numeric(kind, table, dex) {
   for (const entry of localization.filter(entry => entry.entityType === kind)) {
     const entity = dex.get(entry.showdownId);
     if (kind === "move" && entity.id === "nomove") continue;
-    if (!entity.exists || !official.has(entity.num)) throw new Error(`Missing official ${kind}: ${entry.showdownId}`);
+    // 本地化目录可能比 Showdown / 当前客户端更全（未实装或未收录的历史条目），
+    // 这些条目跳过；客户端实际启用/被引用的实体仍由下方 required 强校验。
+    if (!entity.exists || !official.has(entity.num)) continue;
     if (result[entity.num] && result[entity.num] !== entry.showdownId) throw new Error(`Duplicate ${kind} ID ${entity.num}`);
     result[entity.num] = entry.showdownId;
   }
@@ -33,10 +40,10 @@ function numeric(kind, table, dex) {
   if (missing.length) throw new Error(`Client ${kind} missing from application catalog: ${missing.map(row => row.id).join(', ')}`);
   return result;
 }
-const previous = JSON.parse(fs.readFileSync(path.join(root, "tools/team-code-resolver/data/champions-entity-map.v17.json")));
-const corrections = JSON.parse(fs.readFileSync(path.join(root, "tools/team-code-resolver/data/champions-form-corrections.v18.json")));
+const previous = readVersioned("champions-entity-map", 17);
+const corrections = JSON.parse(fs.readFileSync(path.join(dataDir, "champions-form-corrections.v18.json")));
 const asset = {
-  schemaVersion: 1, masterDataVersion: 18,
+  schemaVersion: 1, masterDataVersion: version,
   species: Object.fromEntries(forms.entries.map(row => [`${row.pokemonNumber}:${row.formNumber}`, row.speciesId])),
   moves: numeric("move", "waza", Dex.moves),
   abilities: numeric("ability", "tokusei", Dex.abilities),
@@ -54,10 +61,12 @@ for (const kind of ["species", "moves", "abilities", "items"]) {
 const hashes = Object.fromEntries(["MdListMeta", "personal.json", "waza.json", "tokusei.json", "item.json", "waza_learn.json"].map(name =>
   [name, crypto.createHash("sha256").update(fs.readFileSync(path.join(input, name))).digest("hex")],
 ));
-const out = path.join(root, "tools/team-code-resolver/data");
-fs.writeFileSync(path.join(out, "champions-entity-map.v18.json"), `${JSON.stringify(asset)}\n`);
-fs.writeFileSync(path.join(out, "champions-master-data.v18.provenance.json"), `${JSON.stringify({
-  masterDataVersion: 18, clientVersion: "1.2.0", capturedOn: "2026-09-09", sha256: hashes,
+const out = dataDir;
+fs.writeFileSync(path.join(out, `champions-entity-map.v${version}.json`), `${JSON.stringify(asset)}\n`);
+const clientVersion = process.argv[3] || "1.3.0";
+const capturedOn = process.argv[4] || new Date().toISOString().slice(0, 10);
+fs.writeFileSync(path.join(out, `champions-master-data.v${version}.provenance.json`), `${JSON.stringify({
+  masterDataVersion: version, clientVersion, capturedOn, sha256: hashes,
   coverage: {
     ...Object.fromEntries(["species", "moves", "abilities", "items"].map(kind => [kind, Object.keys(asset[kind]).length])),
     availableMoves: read('waza.json').filter(row => row.available === '1').length,
@@ -66,4 +75,4 @@ fs.writeFileSync(path.join(out, "champions-master-data.v18.provenance.json"), `$
   scope: "All official form rows and available moves; compatible historical numeric IDs retained. Unknown IDs are rejected.",
   onlineLookupVerified: false,
 }, null, 2)}\n`);
-console.log("Imported v18", Object.fromEntries(["species", "moves", "abilities", "items"].map(kind => [kind, Object.keys(asset[kind]).length])));
+console.log(`Imported v${version}`, Object.fromEntries(["species", "moves", "abilities", "items"].map(kind => [kind, Object.keys(asset[kind]).length])));
