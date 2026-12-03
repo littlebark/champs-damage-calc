@@ -61,11 +61,30 @@ const pickText = (table, label) => ({
 
 const clean = (value) => String(value ?? "").replace(/\r/g, "").trim();
 
-// v18 里已经可用的招式；差集就是 v20 新解锁的招式。
-const v18Path = path.join(dataDir, "champions-moves.v18.json");
-const v18Numbers = fs.existsSync(v18Path)
-  ? new Set(readJson(v18Path).entries.map((entry) => String(entry.number)))
+// 基线：取 data/damage 里「版本号小于当前」的 champions-moves.v*.json 中最大的那个，
+// 差集就是本版本相对上一版本新解锁的招式。
+// 现在会选到 v18（v20 的上一版）；升到 v21 时自动选 v20，v18 即可删除。
+const MASTER_VERSION = Number(
+  JSON.parse(fs.readFileSync(path.join(dataDir, "champions-roster.v20.json"), "utf8")).masterDataVersion ?? 20,
+);
+const baselineVersion = fs
+  .readdirSync(dataDir)
+  .map((name) => /^champions-moves\.v(\d+)\.json$/.exec(name))
+  .filter(Boolean)
+  .map((match) => Number(match[1]))
+  .filter((version) => version < MASTER_VERSION)
+  .sort((a, b) => b - a)[0];
+const baselinePath = baselineVersion
+  ? path.join(dataDir, `champions-moves.v${baselineVersion}.json`)
   : null;
+const baselineNumbers = baselinePath && fs.existsSync(baselinePath)
+  ? new Set(readJson(baselinePath).entries.map((entry) => String(entry.number)))
+  : null;
+console.log(
+  baselinePath
+    ? `new-move baseline: v${baselineVersion}`
+    : "new-move baseline: none（不打「新」标签）",
+);
 
 const moves = {};
 for (const entry of moveEntries) {
@@ -109,7 +128,7 @@ for (const entry of moveEntries) {
     descriptionEn: clean(info.en),
     available: row.available === "1",
   };
-  if (v18Numbers && !v18Numbers.has(String(entry.number))) record.changeTag = "新";
+  if (baselineNumbers && !baselineNumbers.has(String(entry.number))) record.changeTag = "新";
   moves[key] = record;
 }
 
