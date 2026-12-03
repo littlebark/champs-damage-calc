@@ -130,6 +130,17 @@ npm.cmd run recognition:android:templates             # 重建队伍预览特征
 
 图标源：`ui_PokeIcon_{01|02}_{dex4}_{form2}_{variant}[_S]`，`_S` 为闪光。新形态的 showdownId 必须能在 `champions-entity-map.vNN.json` 里解析到 dex/form，否则导入脚本会跳过（不猜文件名）。
 
+其他 UI 图标（都在 `assets/AssetAssistant/syn` 里，用 AssetStudio `--filter-by-name` 过滤后导出）：
+
+| 用途 | 资源名 | 数量 | 说明 |
+| --- | --- | --- | --- |
+| 道具图标 | `ui_ItemIcon_01_<道具编号4位>` | 178 | 48×48，编号 = item.json 的 id；导入脚本 `tools/item-icons/import_official_item_icons.py` |
+| 属性图标 | `ui_TypeIcon_01_<NN>_<英文属性>` | 18 | 64×64 白色蒙版，运行时按属性色 tint |
+| 招式分类 | `ui_WazaCategoryIcon_01_01/02/03` | 3 | 物理/特殊/变化，白色蒙版 |
+| 属性名文字 | `ui_TypeName_<NN>_<属性>_<语言>` | 18×10 | 语言含 `sch` 简中，112×36 白色字图 |
+
+官方**没有**单招专属图标，也没有特性图标，只有上面这几类。
+
 ## 6. 构建、安装、验证
 
 ```powershell
@@ -177,6 +188,7 @@ node --test tools/android/damage-engine-regression.test.mjs tools/android/battle
 ## 8. 数据口径约定（别弄丢）
 
 - 数值以官方为准；机制沿用上游 smogon，Smogon 侧更新滞后时等它自己跟。
+- **数据、文案、图标一律先找官方客户端**，官方缺失时才回退到旧图鉴/第三方，并在代码注释里写明回退原因。旧图鉴（`champions-codex.zh-Hans.json`）只收 164 个道具且编号口径不同，只能当兜底。
 - 官方变量威力招式（捏碎 / 绞紧 / 硬压）**不要写死威力**：`RULE_DEFINED_POWER` 里保留 `basePower=null` + `variablePower=true`，上限只记进 `rawPower`。官方文案：捏碎 1～120，绞紧、硬压 1～100。
 - 图鉴与计算器的招式排序共用 `MoveSorting.kt` 的 `sortMovesForPicker`：本系优先 → 同属性相邻 → 威力降序 → 名称。改动只改这一处。
 - 本地化中文名以客户端官方文本为准（例：Specialty 官方「特级」，不是「特上」）。

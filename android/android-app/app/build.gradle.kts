@@ -205,7 +205,11 @@ val validateRecognitionFeaturePack by tasks.registering {
 syncRecognitionAssets.configure { dependsOn(validateRecognitionFeaturePack) }
 
 val syncDamageAssets by tasks.registering(Sync::class) {
-    from(rootProject.file("../src/data/damage/champions-presets.json"))
+    from(rootProject.file("../src/data/damage")) {
+        include("champions-presets.json")
+        include("champions-typechart.json")
+        include("champions-ability-defense.json")
+    }
     into(layout.buildDirectory.dir("generated/recognitionAssets/damage"))
 }
 
@@ -214,6 +218,8 @@ val syncCodexAssets by tasks.registering(Sync::class) {
     from(rootProject.file("../src/data/codex")) {
         include("*.json")
         include("item-icons/*.png")
+        include("type-icons/*.png")
+        include("move-class/*.png")
     }
     into(layout.buildDirectory.dir("generated/recognitionAssets/codex"))
 }

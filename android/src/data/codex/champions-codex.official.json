@@ -14989,7 +14989,7 @@
    "description": "对手的能力提高时，\n自己也会同样地提高能力。\n使用1次后就会在该次对战中消失。",
    "descriptionEn": "When an opponent’s stats are boosted, this item allows\nthe holder to boost its own stats in the exact same way.\nDisappears for the duration of the battle after a single use.",
    "tags": [],
-   "icon": ""
+   "icon": "i_item1883.png"
   },
   "choiceband": {
    "number": 220,
@@ -14999,7 +14999,7 @@
    "description": "攻击会变为1.5倍，\n但一旦使出招式，直到替换为止\n就会变得只能使出该招式。",
    "descriptionEn": "Boosts the holder’s Attack stat by 50%. However, once\nthe holder uses a move, it becomes unable to use any\nother move but that one until it switches out of battle.",
    "tags": [],
-   "icon": ""
+   "icon": "i_item220.png"
   },
   "choicespecs": {
    "number": 297,
@@ -15009,7 +15009,7 @@
    "description": "特攻会变为1.5倍，\n但一旦使出招式，直到替换为止\n就会变得只能使出该招式。",
    "descriptionEn": "Boosts the holder’s Sp. Atk stat by 50%. However, once\nthe holder uses a move, it becomes unable to use any\nother move but that one until it switches out of battle.",
    "tags": [],
-   "icon": ""
+   "icon": "i_item297.png"
   },
   "choicescarf": {
    "number": 287,
@@ -15031,7 +15031,7 @@
    "description": "受到威吓影响时，\n速度会提高1阶。\n使用1次后就会在该次对战中消失。",
    "descriptionEn": "Boosts the holder’s Speed stat by 1 stage when the\nholder is on the receiving end of Intimidate. Disappears\nfor the duration of the battle after a single use.",
    "tags": [],
-   "icon": ""
+   "icon": "i_item846.png"
   },
   "weaknesspolicy": {
    "number": 639,
@@ -15041,7 +15041,7 @@
    "description": "受到效果绝佳的招式影响时，\n攻击、特攻会提高2阶。\n使用1次后就会在该次对战中消失。",
    "descriptionEn": "Boosts the holder’s Attack and Sp. Atk stats by 2\nstages when the holder is hit with a supereffective\nmove. Disappears for the duration of the battle after\na single use.",
    "tags": [],
-   "icon": ""
+   "icon": "i_item639.png"
   },
   "assaultvest": {
    "number": 640,
@@ -15051,7 +15051,7 @@
    "description": "特防会变为1.5倍，\n但会变得无法使出变化招式。",
    "descriptionEn": "Boosts the holder’s Sp. Def stat by 50%. However,\nthe holder also becomes unable to use status moves.",
    "tags": [],
-   "icon": ""
+   "icon": "i_item640.png"
   },
   "electricseed": {
    "number": 881,
@@ -15961,7 +15961,7 @@
    "description": "回合结束时，会陷入剧毒状态。",
    "descriptionEn": "Badly poisons the holder at the end of the turn.",
    "tags": [],
-   "icon": ""
+   "icon": "i_item272.png"
   },
   "flameorb": {
    "number": 273,
@@ -15971,7 +15971,7 @@
    "description": "回合结束时，会陷入灼伤状态。",
    "descriptionEn": "Burns the holder at the end of the turn.",
    "tags": [],
-   "icon": ""
+   "icon": "i_item273.png"
   },
   "ironball": {
    "number": 278,
@@ -16065,7 +16065,7 @@
    "description": "能让喷火龙进行超级进化的持有物。\n（超级喷火龙Ｘ）",
    "descriptionEn": "A held item that allows Charizard to Mega Evolve into\nMega Charizard X.",
    "tags": [],
-   "icon": ""
+   "icon": "i_item660.png"
   },
   "charizarditey": {
    "number": 678,
@@ -16075,7 +16075,7 @@
    "description": "能让喷火龙进行超级进化的持有物。\n（超级喷火龙Ｙ）",
    "descriptionEn": "A held item that allows Charizard to Mega Evolve into\nMega Charizard Y.",
    "tags": [],
-   "icon": ""
+   "icon": "i_item678.png"
   },
   "blastoisinite": {
    "number": 661,
@@ -16648,7 +16648,7 @@
    "description": "能让拉帝亚斯进行超级进化的持有物。",
    "descriptionEn": "A held item that allows Latias to Mega Evolve.",
    "tags": [],
-   "icon": ""
+   "icon": "i_item684.png"
   },
   "latiosite": {
    "number": 685,
@@ -16658,7 +16658,7 @@
    "description": "能让拉帝欧斯进行超级进化的持有物。",
    "descriptionEn": "A held item that allows Latios to Mega Evolve.",
    "tags": [],
-   "icon": ""
+   "icon": "i_item685.png"
   },
   "staraptite": {
    "number": 2639,
@@ -16776,7 +16776,7 @@
    "description": "能让席多蓝恩进行超级进化的持有物。",
    "descriptionEn": "A held item that allows Heatran to Mega Evolve.",
    "tags": [],
-   "icon": ""
+   "icon": "i_item2567.png"
   },
   "emboarite": {
    "number": 2569,
@@ -17079,7 +17079,7 @@
    "description": "能让米立龙进行超级进化的持有物。",
    "descriptionEn": "A held item that allows Tatsugiri to Mega Evolve.",
    "tags": [],
-   "icon": ""
+   "icon": "i_item2649.png"
   },
   "baxcalibrite": {
    "number": 2648,

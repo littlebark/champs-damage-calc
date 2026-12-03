@@ -15,6 +15,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
+import androidx.core.view.WindowCompat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -114,6 +115,12 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // targetSdk 36 起系统强制 edge-to-edge，状态栏透明叠在白底页面之上。
+        // 不显式声明「浅色背景用深色图标」时，系统会按浅色图标绘制，时间和信号在白底上就看不见了（只剩彩色电量）。
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = true
+            isAppearanceLightNavigationBars = true
+        }
         LegacyRecognitionStorageMigration.runInBackground(this)
         engineRuntime = DamageEngineRuntime(this)
         setContent { ChampionsDamageApp(engineRuntime, this, intent?.getStringExtra("tab")) }
@@ -319,6 +326,11 @@ private fun OwnTeamCaptureScreen(
         OwnTeamImportRepository(activity).hasCorrectionDraft()
     }
     val overlayAllowed = Settings.canDrawOverlays(activity)
+    var teamBuilderOpen by remember { mutableStateOf(false) }
+    if (teamBuilderOpen) {
+        TeamBuilderScreen(repository = presetRepository, onBack = { teamBuilderOpen = false })
+        return
+    }
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -329,14 +341,9 @@ private fun OwnTeamCaptureScreen(
         }
         var detail by remember { mutableStateOf<PokemonConfig?>(null) }
         SectionCard("启动伤害助手") {
-            Text("只需要两项系统授权：悬浮窗权限（长期有效）和“共享屏幕”（每次启动时由系统确认一次）。")
             Text(if (overlayAllowed) "悬浮窗权限：已授予" else "悬浮窗权限：尚未授予")
             if (!overlayAllowed) {
                 Button(onClick = activity::requestOverlayPermission) { Text("授予悬浮窗权限") }
-                Text(
-                    "系统列表按拼音排序，本应用叫「宝冠军伤害助手」，排在 B 区；找不到就往下滚。",
-                    style = MaterialTheme.typography.bodySmall,
-                )
             }
             Button(onClick = { activity.startOwnTeamCapture() }, enabled = !running) {
                 Text(if (running) "伤害助手运行中" else "启动伤害助手")
@@ -344,7 +351,9 @@ private fun OwnTeamCaptureScreen(
             OutlinedButton(onClick = { OverlayCaptureService.stop(activity) }, enabled = running) {
                 Text("结束伤害助手")
             }
-            Text("启动后常驻十字菜单：上=计算伤害／下=关闭伤害／左=识别队伍／右=识别当前；中心球可拖动。")
+        }
+        SectionCard("组队测试") {
+            Button(onClick = { teamBuilderOpen = true }) { Text("打开组队测试") }
         }
         SectionCard("我的宝可梦（${myPokemon.size} 只）") {
             if (myPokemon.isEmpty()) {
@@ -1238,7 +1247,7 @@ private fun CalculatorSideCard(
                             modifier = Modifier.fillMaxWidth(),
                         ) {
                             selectedMoveType?.let { type ->
-                                TypeBadge(type, modifier = Modifier.width(46.dp).height(20.dp))
+                                TypeBadge(type, compact = true, modifier = Modifier.widthIn(min = 46.dp).height(20.dp))
                                 Spacer(Modifier.width(8.dp))
                             }
                             Text("招式：$selectedMoveName", modifier = Modifier.weight(1f))
@@ -1525,6 +1534,20 @@ private fun StepperField(
         keyboard?.hide()
     }
 
+    /**
+     * 步进／一键落位。
+     *
+     * 输入框正在编辑时，手指按到按钮会先让输入框失焦，失焦回调会把 draft 提交回去；
+     * 如果按钮直接基于旧的 value 加减，就会被这次提交覆盖掉（表现为「点加减号没反应」）。
+     * 所以编辑中先以 draft 为准结算，再基于结算结果步进，并退出编辑态。
+     */
+    fun step(transform: (Int) -> Int) {
+        val base = if (editing) (draft.toIntOrNull() ?: value).coerceIn(min, max) else value
+        onChange(transform(base).coerceIn(min, max))
+        editing = false
+        keyboard?.hide()
+    }
+
     LaunchedEffect(editing) {
         if (editing) focusRequester.requestFocus()
     }
@@ -1541,8 +1564,8 @@ private fun StepperField(
             color = if (enabled) Color.Unspecified else Color(0xFF9AA0A6),
         )
         // 两端提供「最小 / 最大」一键落位，中间数字可直接点进去输入
-        CompactTextButton("最小", enabled = enabled && value > min) { onChange(min) }
-        CompactRoundButton("−", enabled = enabled && value > min) { onChange((value - 1).coerceAtLeast(min)) }
+        CompactTextButton("最小", enabled = enabled && value > min) { step { min } }
+        CompactRoundButton("−", enabled = enabled && value > min) { step { it - 1 } }
         NumericValueBox(
             value = value,
             editing = editing,
@@ -1558,8 +1581,8 @@ private fun StepperField(
             focusRequester = focusRequester,
             enabled = enabled,
         )
-        CompactRoundButton("+", enabled = enabled && value < max) { onChange((value + 1).coerceAtMost(max)) }
-        CompactTextButton("最大", enabled = enabled && value < max) { onChange(max) }
+        CompactRoundButton("+", enabled = enabled && value < max) { step { it + 1 } }
+        CompactTextButton("最大", enabled = enabled && value < max) { step { max } }
     }
 }
 
@@ -1968,7 +1991,7 @@ private fun PickerRow(entry: PickerEntry, onSelect: (String) -> Unit) {
                     size = 40.dp,
                 )
                 entry.itemIcon != null -> ItemAvatar(entry.itemIcon, entry.label, size = 36.dp)
-                entry.type != null -> TypeBadge(entry.type, modifier = Modifier.width(52.dp).height(22.dp))
+                entry.type != null -> TypeBadge(entry.type, compact = true, modifier = Modifier.widthIn(min = 52.dp).height(22.dp))
                 else -> Unit
             }
             Spacer(Modifier.width(10.dp))

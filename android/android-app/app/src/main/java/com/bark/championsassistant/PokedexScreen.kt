@@ -13,14 +13,18 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -38,6 +42,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -127,6 +132,10 @@ private fun baseFormOf(group: List<SpeciesFormOption>): SpeciesFormOption {
 @Composable
 internal fun PokedexScreen(repository: OpponentPresetRepository, codex: CodexRepository) {
     var query by rememberSaveable { mutableStateOf("") }
+    var moveQuery by rememberSaveable { mutableStateOf("") }
+    var moveMenuOpen by remember { mutableStateOf(false) }
+    var typeMenuOpen by remember { mutableStateOf(false) }
+    val keyboard = LocalSoftwareKeyboardController.current
     var selectedShowdownId by rememberSaveable { mutableStateOf("") }
     var filterOpen by rememberSaveable { mutableStateOf(false) }
     var filter by remember { mutableStateOf(DexFilter()) }
@@ -137,6 +146,9 @@ internal fun PokedexScreen(repository: OpponentPresetRepository, codex: CodexRep
     val entries = snapshot.entries
     val moveOptions = snapshot.moveOptions
     val abilityOptions = snapshot.abilityOptions
+    val moveCandidates = remember(moveQuery, moveOptions) {
+        if (moveQuery.isBlank()) emptyList() else moveOptions.filter { it.matches(moveQuery) }.take(8)
+    }
     val selected = forms.firstOrNull { it.species.showdownId == selectedShowdownId }
     val selectedFamily = remember(selected, forms) {
         selected?.let { repository.formsFor(it.species) }.orEmpty()
@@ -144,7 +156,83 @@ internal fun PokedexScreen(repository: OpponentPresetRepository, codex: CodexRep
     }
 
     // 系统返回键在详情页要回图鉴列表，而不是直接退出 app。
-    BackHandler(enabled = selected != null) { selectedShowdownId = "" }
+    // 列表滚动位置提到这一层持有：进详情时列表子树会被移除，状态若留在列表内部就会归零。
+    val listState = rememberLazyListState()
+    // 反查：招式/特性 → 拥有它的宝可梦（"move" / "ability"）
+    var lookupKind by rememberSaveable { mutableStateOf("") }
+    var lookupId by rememberSaveable { mutableStateOf("") }
+    var lookupLabel by rememberSaveable { mutableStateOf("") }
+    // 从反查列表点进某只宝可梦后，返回要回到那张反查列表，而不是图鉴首屏
+    var fromLookup by rememberSaveable { mutableStateOf(false) }
+    var lastLookupKind by rememberSaveable { mutableStateOf("") }
+    var lastLookupId by rememberSaveable { mutableStateOf("") }
+    var lastLookupLabel by rememberSaveable { mutableStateOf("") }
+    // 搭档 / 对策：从详情页进入，返回时回到详情
+    var synergyKind by rememberSaveable { mutableStateOf("") }
+    var synergyTargetId by rememberSaveable { mutableStateOf("") }
+    // 从搭档/对策列表点进某只宝可梦后，详情页返回要回到那张列表
+    var fromSynergy by rememberSaveable { mutableStateOf(false) }
+    var lastSynergyKind by rememberSaveable { mutableStateOf("") }
+    var lastSynergyTargetId by rememberSaveable { mutableStateOf("") }
+    val backFromDetail = {
+        selectedShowdownId = ""
+        when {
+            fromSynergy && lastSynergyKind.isNotEmpty() -> {
+                synergyKind = lastSynergyKind
+                synergyTargetId = lastSynergyTargetId
+            }
+            fromLookup && lastLookupKind.isNotEmpty() -> {
+                lookupKind = lastLookupKind
+                lookupId = lastLookupId
+                lookupLabel = lastLookupLabel
+            }
+        }
+        fromSynergy = false
+    }
+    BackHandler(enabled = lookupKind.isNotEmpty() || synergyKind.isNotEmpty() || selected != null) {
+        when {
+            lookupKind.isNotEmpty() -> lookupKind = ""
+            synergyKind.isNotEmpty() -> synergyKind = ""
+            else -> backFromDetail()
+        }
+    }
+
+    if (lookupKind.isNotEmpty()) {
+        CrossLookupScreen(
+            kind = lookupKind,
+            id = lookupId,
+            label = lookupLabel,
+            repository = repository,
+            onBack = { lookupKind = "" },
+            onOpenForm = { id ->
+                lastLookupKind = lookupKind
+                lastLookupId = lookupId
+                lastLookupLabel = lookupLabel
+                fromLookup = true
+                lookupKind = ""
+                selectedShowdownId = id
+            },
+        )
+        return
+    }
+
+    val synergyTarget = forms.firstOrNull { it.species.showdownId == synergyTargetId }
+    if (synergyKind.isNotEmpty() && synergyTarget != null) {
+        SynergyScreen(
+            kind = synergyKind,
+            target = synergyTarget,
+            forms = forms,
+            onBack = { synergyKind = "" },
+            onOpenForm = { id ->
+                lastSynergyKind = synergyKind
+                lastSynergyTargetId = synergyTargetId
+                fromSynergy = true
+                synergyKind = ""
+                selectedShowdownId = id
+            },
+        )
+        return
+    }
 
     if (selected != null) {
         PokemonDetailScreen(
@@ -152,7 +240,23 @@ internal fun PokedexScreen(repository: OpponentPresetRepository, codex: CodexRep
             family = selectedFamily,
             repository = repository,
             codex = codex,
-            onBack = { selectedShowdownId = "" },
+            backLabel = when {
+                fromSynergy -> "‹ 返回搭档列表"
+                fromLookup -> "‹ 返回列表"
+                else -> "‹ 返回图鉴"
+            },
+            onBack = backFromDetail,
+            onLookup = { kind, id, label ->
+                lookupKind = kind
+                lookupId = id
+                lookupLabel = label
+            },
+            onSynergy = { kind, id ->
+                lastSynergyKind = kind
+                lastSynergyTargetId = id
+                synergyTargetId = id
+                synergyKind = kind
+            },
         )
         return
     }
@@ -176,17 +280,34 @@ internal fun PokedexScreen(repository: OpponentPresetRepository, codex: CodexRep
 
     // 按属性搜时，同一家族里每个命中的形态各占一行（帕底亚肯泰罗三个形态都是格斗，要都列出来）；
     // 只按招式/特性搜时同家族形态的学会表基本一致，一个家族只列一行，免得刷屏。
-    // 排序：纯属性在前，其余按图鉴编号。
-    val rows = remember(matched, filter.types, filter.isEmpty) {
+    // 排序：属性筛选用「纯属性在前」；有种族值条件时按第一条条件的方向排（≥ 从高到低，≤ 从低到高），
+    // 相同时再看图鉴编号。
+    val rows = remember(matched, filter.types, filter.isEmpty, filter.stats) {
         val expanded = matched.flatMap { (entry, hits) ->
             val chosen = if (filter.types.isEmpty() && !filter.isEmpty) hits.take(1) else hits
             chosen.map { hit -> Triple(entry, hit.form, hit.typeCount) }
         }
-        if (filter.types.isEmpty()) {
+        val statCondition = filter.stats.firstOrNull()
+        if (filter.types.isEmpty() && statCondition == null) {
             expanded
         } else {
+            val typeFirst = filter.types.isNotEmpty()
+            val statKey = statCondition?.stat?.key
+            val descending = statCondition?.op != StatOp.LE
             expanded.sortedWith(
-                compareBy({ it.third }, { it.first.dex ?: Int.MAX_VALUE }),
+                Comparator<Triple<DexEntry, SpeciesFormOption, Int>> { a, b ->
+                    var result = 0
+                    if (typeFirst) result = a.third.compareTo(b.third)
+                    if (result == 0 && statKey != null) {
+                        val aValue = a.second.baseStats.asMap()[statKey]?.toIntOrNull() ?: 0
+                        val bValue = b.second.baseStats.asMap()[statKey]?.toIntOrNull() ?: 0
+                        result = if (descending) bValue.compareTo(aValue) else aValue.compareTo(bValue)
+                    }
+                    if (result == 0) {
+                        result = (a.first.dex ?: Int.MAX_VALUE).compareTo(b.first.dex ?: Int.MAX_VALUE)
+                    }
+                    result
+                },
             )
         }
     }
@@ -209,6 +330,9 @@ internal fun PokedexScreen(repository: OpponentPresetRepository, codex: CodexRep
                 }
                 add("特性 " + names.joinToString(" 且 "))
             }
+            if (filter.stats.isNotEmpty()) {
+                add("种族值 " + filter.stats.joinToString("、") { it.summary })
+            }
         }.joinToString(" · ")
     }
 
@@ -225,14 +349,11 @@ internal fun PokedexScreen(repository: OpponentPresetRepository, codex: CodexRep
     }
 
     Column(Modifier.fillMaxSize()) {
-        Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
-            Text("宝可梦图鉴", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-            Text(
-                "收录 ${entries.size} 种宝可梦（${forms.size} 个形态），点击查看属性、种族值与可学招式。",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(Modifier.height(10.dp))
+        Column(
+            Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            // 第一行：名字 + 招式（招式是单选，选中即筛）
             Row(
                 Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -243,13 +364,109 @@ internal fun PokedexScreen(repository: OpponentPresetRepository, codex: CodexRep
                     onValueChange = { query = it },
                     modifier = Modifier.weight(1f),
                     singleLine = true,
-                    label = { Text("搜索名字（中文 / 英文）") },
+                    placeholder = { Text("宝可梦名字") },
                 )
-                OutlinedButton(
-                    onClick = { filterOpen = true },
-                    shape = RoundedCornerShape(10.dp),
-                ) {
-                    Text(if (filter.activeCount == 0) "筛选" else "筛选 ${filter.activeCount}")
+                Box(Modifier.weight(1f)) {
+                    val selectedMoveLabel = filter.moves.firstOrNull()?.let { id ->
+                        val name = moveOptions.firstOrNull { it.showdownId == id }?.label ?: id
+                        if (filter.moves.size > 1) "$name 等 ${filter.moves.size} 招" else name
+                    }.orEmpty()
+                    OutlinedTextField(
+                        value = if (filter.moves.isEmpty()) moveQuery else selectedMoveLabel,
+                        onValueChange = { input ->
+                            moveQuery = input
+                            moveMenuOpen = true
+                            // 手动输入视为重新选，先清掉已选招式（含高级搜索里选的多招）
+                            if (filter.moves.isNotEmpty()) filter = filter.copy(moves = emptyList())
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true,
+                        placeholder = { Text("招式") },
+                        trailingIcon = if (filter.moves.isNotEmpty()) {
+                            {
+                                TextButton(onClick = {
+                                    filter = filter.copy(moves = emptyList())
+                                    moveQuery = ""
+                                }) { Text("×") }
+                            }
+                        } else {
+                            null
+                        },
+                    )
+                    DropdownMenu(
+                        expanded = moveMenuOpen && moveCandidates.isNotEmpty(),
+                        onDismissRequest = { moveMenuOpen = false },
+                    ) {
+                        moveCandidates.forEach { option ->
+                            DropdownMenuItem(
+                                text = { Text(option.label) },
+                                onClick = {
+                                    filter = filter.copy(moves = listOf(option.showdownId))
+                                    moveQuery = ""
+                                    moveMenuOpen = false
+                                    keyboard?.hide()
+                                },
+                            )
+                        }
+                    }
+                }
+            }
+            // 第二行：属性下拉（多选，最多 2 个）+ 高级搜索靠右
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box {
+                    OutlinedButton(
+                        onClick = { typeMenuOpen = true },
+                        shape = RoundedCornerShape(10.dp),
+                    ) {
+                        Text(
+                            if (filter.types.isEmpty()) {
+                                "属性 ▾"
+                            } else {
+                                "属性 " + filter.types.joinToString("/") { TYPE_NAMES_CN[it] ?: it } + " ▾"
+                            },
+                        )
+                    }
+                    DropdownMenu(
+                        expanded = typeMenuOpen,
+                        onDismissRequest = { typeMenuOpen = false },
+                    ) {
+                        Column(
+                            Modifier.padding(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            TYPE_NAMES_CN.keys.chunked(3).forEach { rowTypes ->
+                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    rowTypes.forEach { type ->
+                                        val selected = type in filter.types
+                                        TypeChip(
+                                            type = type,
+                                            selected = selected,
+                                            modifier = Modifier.width(74.dp),
+                                            onClick = {
+                                                val next = if (selected) {
+                                                    filter.types - type
+                                                } else if (filter.types.size >= 2) {
+                                                    filter.types
+                                                } else {
+                                                    filter.types + type
+                                                }
+                                                filter = filter.copy(types = next)
+                                            },
+                                        )
+                                    }
+                                    repeat(3 - rowTypes.size) { Spacer(Modifier.width(74.dp)) }
+                                }
+                            }
+                        }
+                    }
+                }
+                Spacer(Modifier.weight(1f))
+                TextButton(onClick = { filterOpen = true }, shape = RoundedCornerShape(10.dp)) {
+                    Text(if (filter.activeCount == 0) "高级搜索" else "高级搜索 ${filter.activeCount}")
                 }
             }
             if (!filter.isEmpty) {
@@ -265,11 +482,15 @@ internal fun PokedexScreen(repository: OpponentPresetRepository, codex: CodexRep
         HorizontalDivider()
         LazyColumn(
             Modifier.fillMaxSize(),
+            state = listState,
             contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             items(rows, key = { it.first.base.species.showdownId + "|" + it.second.species.showdownId }) { (_, form, _) ->
-                PokedexRow(form) { selectedShowdownId = form.species.showdownId }
+                PokedexRow(form) {
+                    fromLookup = false
+                    selectedShowdownId = form.species.showdownId
+                }
             }
             item {
                 Text(
@@ -315,7 +536,7 @@ private fun PokedexRow(form: SpeciesFormOption, onClick: () -> Unit) {
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     form.types.forEach { type ->
-                        TypeBadge(type, modifier = Modifier.width(64.dp).height(26.dp))
+                        TypeBadge(type, compact = true, modifier = Modifier.widthIn(min = 64.dp).height(26.dp))
                     }
                 }
                 Text(
@@ -346,7 +567,10 @@ private fun PokemonDetailScreen(
     family: List<SpeciesFormOption>,
     repository: OpponentPresetRepository,
     codex: CodexRepository,
+    backLabel: String,
     onBack: () -> Unit,
+    onLookup: (kind: String, id: String, label: String) -> Unit,
+    onSynergy: (kind: String, showdownId: String) -> Unit,
 ) {
     var shapeId by rememberSaveable(initialForm.species.showdownId) { mutableStateOf(initialForm.species.showdownId) }
     val form = family.firstOrNull { it.species.showdownId == shapeId } ?: initialForm
@@ -372,7 +596,7 @@ private fun PokemonDetailScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            TextButton(onClick = onBack) { Text("‹ 返回图鉴") }
+            TextButton(onClick = onBack) { Text(backLabel) }
             val context = LocalContext.current
             val dexLabel = remember(form.species.showdownId) {
                 SpriteAssetCatalog.dexLabel(context, form.species.showdownId)
@@ -399,8 +623,18 @@ private fun PokemonDetailScreen(
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         form.types.forEach { type ->
-                            TypeBadge(type, modifier = Modifier.width(60.dp).height(26.dp))
+                            TypeBadge(type, compact = true, modifier = Modifier.widthIn(min = 60.dp).height(26.dp))
                         }
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(
+                            onClick = { onSynergy("partner", form.species.showdownId) },
+                            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                        ) { Text("找搭档") }
+                        OutlinedButton(
+                            onClick = { onSynergy("counter", form.species.showdownId) },
+                            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                        ) { Text("查对策") }
                     }
                 }
             }
@@ -518,10 +752,16 @@ private fun PokemonDetailScreen(
             category = repository.moveCategoryFor(move),
             codex = codex.moveFor(move.entity.showdownId),
             onDismiss = { detailMove = null },
+            onLookup = { onLookup("move", move.entity.showdownId, move.entity.displayName) },
         )
     }
     detailAbility?.let { (ability, entry) ->
-        AbilityDetailDialog(ability = ability, codex = entry, onDismiss = { detailAbility = null })
+        AbilityDetailDialog(
+            ability = ability,
+            codex = entry,
+            onDismiss = { detailAbility = null },
+            onLookup = { onLookup("ability", ability.showdownId, ability.displayName) },
+        )
     }
 }
 
@@ -542,11 +782,23 @@ private fun MoveRow(
             Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            TypeBadge(repository.moveTypeFor(move) ?: "Normal", modifier = Modifier.width(52.dp).height(22.dp))
+            TypeBadge(
+                repository.moveTypeFor(move) ?: "Normal",
+                compact = true,
+                modifier = Modifier.widthIn(min = 52.dp).height(22.dp),
+            )
             Spacer(Modifier.width(8.dp))
             Text(move.entity.displayName, Modifier.weight(1f), fontWeight = FontWeight.Medium)
             entry?.changeTag?.takeIf { it.isNotBlank() }?.let { ChangeTagBadge(it) }
-            Text(categoryLabel(category), style = MaterialTheme.typography.bodySmall)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                MoveClassIcon(
+                    categoryIconKey(category),
+                    12.dp,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(Modifier.width(2.dp))
+                Text(categoryLabel(category), style = MaterialTheme.typography.bodySmall)
+            }
             if (category != "Status") {
                 Spacer(Modifier.width(10.dp))
                 Text(
@@ -568,16 +820,31 @@ private fun MoveDetailDialog(
     category: String,
     codex: MoveCodex?,
     onDismiss: () -> Unit,
+    onLookup: () -> Unit,
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
         confirmButton = { TextButton(onClick = onDismiss) { Text("关闭") } },
+        dismissButton = {
+            TextButton(onClick = {
+                onDismiss()
+                onLookup()
+            }) { Text("谁会这招 ›") }
+        },
         title = { Text(move.entity.displayName, fontWeight = FontWeight.Bold) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     TypeBadge(type ?: codex?.type ?: "Normal")
-                    Text(categoryLabel(category), style = MaterialTheme.typography.bodyMedium)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        MoveClassIcon(
+                            categoryIconKey(category),
+                            14.dp,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Spacer(Modifier.width(3.dp))
+                        Text(categoryLabel(category), style = MaterialTheme.typography.bodyMedium)
+                    }
                 }
                 val power = move.basePower?.takeIf { it > 0 }
                 DetailLine("威力", if (power != null) "$power" else "—")
@@ -612,10 +879,17 @@ private fun AbilityDetailDialog(
     ability: EntityValue,
     codex: AbilityCodex?,
     onDismiss: () -> Unit,
+    onLookup: () -> Unit,
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
         confirmButton = { TextButton(onClick = onDismiss) { Text("关闭") } },
+        dismissButton = {
+            TextButton(onClick = {
+                onDismiss()
+                onLookup()
+            }) { Text("谁有这特性 ›") }
+        },
         title = { Text(ability.displayName, fontWeight = FontWeight.Bold) },
         text = {
             Text(
@@ -624,6 +898,69 @@ private fun AbilityDetailDialog(
             )
         },
     )
+}
+
+@Composable
+private fun CrossLookupScreen(
+    kind: String,
+    id: String,
+    label: String,
+    repository: OpponentPresetRepository,
+    onBack: () -> Unit,
+    onOpenForm: (String) -> Unit,
+) {
+    val context = LocalContext.current
+    val target = remember(id) { normalizeShowdownId(id) }
+    val forms = remember(kind, target, repository) {
+        val all = repository.allForms
+        val hits = all.filter { form ->
+            if (kind == "move") {
+                form.learnableMoves.any { normalizeShowdownId(it.entity.showdownId) == target }
+            } else {
+                form.abilities.any { normalizeShowdownId(it.showdownId) == target }
+            }
+        }
+        // 招式池同一家族一致，只留基础形态一行；特性按形态区分（超级形态可能换特性），全部保留。
+        if (kind == "move") hits.groupBy { it.familyId }.values.map { baseFormOf(it) } else hits
+    }
+    val ordered = remember(forms, context) {
+        forms.sortedWith(
+            compareBy<SpeciesFormOption> { form ->
+                SpriteAssetCatalog.dexLabel(context, form.species.showdownId)
+                    ?.filter(Char::isDigit)?.toIntOrNull() ?: Int.MAX_VALUE
+            }.thenBy { it.species.displayName },
+        )
+    }
+
+    Column(Modifier.fillMaxSize()) {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
+            TextButton(onClick = onBack, contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
+                Text("‹ 返回")
+            }
+            Text(
+                if (kind == "move") "会用「$label」的宝可梦" else "拥有特性「$label」的宝可梦",
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+            )
+            Text(
+                if (ordered.isEmpty()) "没有匹配的宝可梦。" else "共 ${ordered.size} 只，点击查看详情",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        HorizontalDivider()
+        LazyColumn(
+            Modifier.fillMaxSize(),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            items(ordered.size) { index ->
+                val form = ordered[index]
+                PokedexRow(form) { onOpenForm(form.species.showdownId) }
+            }
+            item { Spacer(Modifier.height(16.dp)) }
+        }
+    }
 }
 
 @Composable
@@ -665,12 +1002,23 @@ internal fun TypeBadge(
             .padding(horizontal = if (compact) 6.dp else 10.dp, vertical = if (compact) 2.dp else 3.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(
-            TYPE_NAMES_CN[type] ?: type,
-            color = Color.White,
-            style = if (wide) MaterialTheme.typography.titleSmall else MaterialTheme.typography.labelSmall,
-            fontWeight = if (wide) FontWeight.Bold else null,
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            TypeIcon(
+                type = type,
+                size = when {
+                    wide -> 18.dp
+                    compact -> 10.dp
+                    else -> 13.dp
+                },
+                modifier = Modifier.padding(end = if (compact) 3.dp else 4.dp),
+            )
+            Text(
+                TYPE_NAMES_CN[type] ?: type,
+                color = Color.White,
+                style = if (wide) MaterialTheme.typography.titleSmall else MaterialTheme.typography.labelSmall,
+                fontWeight = if (wide) FontWeight.Bold else null,
+            )
+        }
     }
 }
 
@@ -678,6 +1026,12 @@ private fun categoryLabel(category: String): String = when (category) {
     "Physical" -> "物理"
     "Special" -> "特殊"
     else -> "变化"
+}
+
+private fun categoryIconKey(category: String): String = when (category) {
+    "Physical" -> "physical"
+    "Special" -> "special"
+    else -> "status"
 }
 
 private fun categoryOrder(category: String): Int = when (category) {

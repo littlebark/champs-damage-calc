@@ -14,15 +14,20 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -30,13 +35,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import kotlin.math.roundToInt
 
 /**
  * 图鉴高级搜索条件。
@@ -52,12 +62,39 @@ internal data class DexFilter(
     val abilities: List<String> = emptyList(),
     val moves: List<String> = emptyList(),
     val moveMode: MatchMode = MatchMode.AND,
+    val stats: List<StatFilter> = emptyList(),
 ) {
     val activeCount: Int
-        get() = types.size + abilities.size + moves.size + if (moveMode == MatchMode.OR) 1 else 0
+        get() = types.size + abilities.size + moves.size + stats.size + if (moveMode == MatchMode.OR) 1 else 0
 
     val isEmpty: Boolean
-        get() = types.isEmpty() && abilities.isEmpty() && moves.isEmpty()
+        get() = types.isEmpty() && abilities.isEmpty() && moves.isEmpty() && stats.isEmpty()
+}
+
+/** 种族值筛选的一个维度。 */
+internal enum class StatKey(val key: String, val label: String) {
+    HP("hp", "HP"),
+    ATK("atk", "攻击"),
+    DEF("def", "防御"),
+    SPA("spa", "特攻"),
+    SPD("spd", "特防"),
+    SPE("spe", "速度"),
+}
+
+internal enum class StatOp(val label: String) { GE("≥"), LE("≤") }
+
+/** 一条种族值条件，例如「速度 ≥ 110」。 */
+internal data class StatFilter(
+    val stat: StatKey,
+    val op: StatOp = StatOp.GE,
+    val value: Int = 100,
+) {
+    fun matches(baseStats: StatFields): Boolean {
+        val actual = baseStats.asMap()[stat.key]?.toIntOrNull() ?: return false
+        return if (op == StatOp.GE) actual >= value else actual <= value
+    }
+
+    val summary: String get() = "${stat.label} ${op.label} $value"
 }
 
 internal enum class MatchMode(val label: String) { AND("且"), OR("或") }
@@ -95,6 +132,8 @@ internal object DexFilterEngine {
             }
             if (!hit) return false
         }
+
+        if (filter.stats.any { !it.matches(form.baseStats) }) return false
         return true
     }
 
@@ -256,39 +295,6 @@ internal fun DexFilterPage(
                 Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(18.dp),
             ) {
-                // ---- 属性 ----
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterSectionTitle("属性")
-                    Text(
-                        "选 1 个 = 带这个属性就算（纯属性排前面）；选 2 个 = 属性完全一致，顺序无关。",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    TYPE_NAMES_CN.keys.chunked(3).forEach { rowTypes ->
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            rowTypes.forEach { type ->
-                                val selected = type in filter.types
-                                TypeChip(
-                                    type = type,
-                                    selected = selected,
-                                    modifier = Modifier.weight(1f),
-                                    onClick = {
-                                        val next = if (selected) {
-                                            filter.types - type
-                                        } else if (filter.types.size >= 2) {
-                                            filter.types
-                                        } else {
-                                            filter.types + type
-                                        }
-                                        onFilterChange(filter.copy(types = next))
-                                    },
-                                )
-                            }
-                            repeat(3 - rowTypes.size) { Spacer(Modifier.weight(1f)) }
-                        }
-                    }
-                }
-
                 // ---- 招式 ----
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterSectionTitle("招式")
@@ -344,8 +350,85 @@ internal fun DexFilterPage(
                         },
                     )
                 }
+                // ---- 种族值 ----
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterSectionTitle("种族值")
+                    Text(
+                        "点一项能力加入条件，可叠加多项（同时满足）；点条件里的「≥」可切成「≤」。",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    StatKey.entries.chunked(3).forEach { rowStats ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            rowStats.forEach { stat ->
+                                val active = filter.stats.any { it.stat == stat }
+                                FilterChip(
+                                    selected = active,
+                                    onClick = {
+                                        val next = if (active) {
+                                            filter.stats.filterNot { it.stat == stat }
+                                        } else {
+                                            filter.stats + StatFilter(stat)
+                                        }
+                                        onFilterChange(filter.copy(stats = next))
+                                    },
+                                    label = { Text(stat.label) },
+                                    modifier = Modifier.weight(1f),
+                                )
+                            }
+                            repeat(3 - rowStats.size) { Spacer(Modifier.weight(1f)) }
+                        }
+                    }
+                    filter.stats.forEach { cond ->
+                        StatFilterRow(
+                            cond = cond,
+                            onChange = { updated ->
+                                onFilterChange(
+                                    filter.copy(stats = filter.stats.map { if (it.stat == cond.stat) updated else it }),
+                                )
+                            },
+                            onRemove = {
+                                onFilterChange(filter.copy(stats = filter.stats.filterNot { it.stat == cond.stat }))
+                            },
+                        )
+                    }
+                }
+
+                // ---- 属性（用得最少，放最下面）----
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterSectionTitle("属性")
+                    Text(
+                        "选 1 个 = 带这个属性就算（纯属性排前面）；选 2 个 = 属性完全一致，顺序无关。",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    TYPE_NAMES_CN.keys.chunked(3).forEach { rowTypes ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            rowTypes.forEach { type ->
+                                val selected = type in filter.types
+                                TypeChip(
+                                    type = type,
+                                    selected = selected,
+                                    modifier = Modifier.weight(1f),
+                                    onClick = {
+                                        val next = if (selected) {
+                                            filter.types - type
+                                        } else if (filter.types.size >= 2) {
+                                            filter.types
+                                        } else {
+                                            filter.types + type
+                                        }
+                                        onFilterChange(filter.copy(types = next))
+                                    },
+                                )
+                            }
+                            repeat(3 - rowTypes.size) { Spacer(Modifier.weight(1f)) }
+                        }
+                    }
+                }
+
                 Text(
-                    "条件之间都是「且」：属性、特性、招式同时满足才会命中。",
+                    "条件之间都是「且」：属性、特性、招式、种族值同时满足才会命中。",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -360,8 +443,139 @@ private fun FilterSectionTitle(text: String) {
     Text(text, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
 }
 
+/** 一条种族值条件：点「≥ / ≤」切换方向，点数值改数值，右侧 × 移除。 */
 @Composable
-private fun TypeChip(type: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun StatFilterRow(
+    cond: StatFilter,
+    onChange: (StatFilter) -> Unit,
+    onRemove: () -> Unit,
+) {
+    var editing by remember { mutableStateOf(false) }
+    Row(
+        Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Card(
+            colors = CardDefaults.cardColors(containerColor = Color(0xFFE8F2EC)),
+            shape = RoundedCornerShape(8.dp),
+        ) {
+            Row(
+                Modifier.padding(horizontal = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(cond.stat.label, style = MaterialTheme.typography.bodyMedium)
+                TextButton(
+                    onClick = {
+                        onChange(cond.copy(op = if (cond.op == StatOp.GE) StatOp.LE else StatOp.GE))
+                    },
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 6.dp),
+                ) {
+                    Text(cond.op.label, fontWeight = FontWeight.Bold)
+                }
+                TextButton(
+                    onClick = { editing = true },
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 6.dp),
+                ) {
+                    Text("${cond.value}", fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+        Spacer(Modifier.weight(1f))
+        TextButton(onClick = onRemove) { Text("×", color = Color(0xFF7A7F86)) }
+    }
+
+    if (editing) {
+        StatValueDialog(
+            initial = cond.value,
+            onDismiss = { editing = false },
+            onConfirm = { value ->
+                onChange(cond.copy(value = value))
+                editing = false
+            },
+        )
+    }
+}
+
+@Composable
+private fun StatValueDialog(initial: Int, onDismiss: () -> Unit, onConfirm: (Int) -> Unit) {
+    var value by remember { mutableStateOf(initial) }
+    var text by remember { mutableStateOf(initial.toString()) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("设置数值") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                OutlinedTextField(
+                    value = text,
+                    onValueChange = { input ->
+                        val digits = input.filter { it.isDigit() }.take(3)
+                        text = digits
+                        digits.toIntOrNull()?.let { value = it.coerceIn(1, 255) }
+                    },
+                    singleLine = true,
+                    textStyle = MaterialTheme.typography.headlineSmall.copy(
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center,
+                    ),
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Number,
+                        imeAction = ImeAction.Done,
+                    ),
+                    keyboardActions = KeyboardActions(onDone = { onConfirm(value.coerceIn(1, 255)) }),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Row(
+                    Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    StatStepButton("−") {
+                        value = (value - 1).coerceAtLeast(1)
+                        text = value.toString()
+                    }
+                    Slider(
+                        value = value.toFloat(),
+                        onValueChange = { raw ->
+                            value = raw.roundToInt().coerceIn(1, 255)
+                            text = value.toString()
+                        },
+                        valueRange = 1f..255f,
+                        modifier = Modifier.weight(1f),
+                    )
+                    StatStepButton("＋") {
+                        value = (value + 1).coerceAtMost(255)
+                        text = value.toString()
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = { onConfirm(value.coerceIn(1, 255)) }) { Text("确定") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } },
+    )
+}
+
+/** 弹窗里滑条两侧的 ±1 微调按钮。 */
+@Composable
+private fun StatStepButton(label: String, onClick: () -> Unit) {
+    Box(
+        Modifier
+            .size(36.dp)
+            .background(Color(0xFFF1F2F6), RoundedCornerShape(50))
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            label,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            color = Color(0xFF3C4043),
+        )
+    }
+}
+
+@Composable
+internal fun TypeChip(type: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val color = TYPE_COLORS[type] ?: Color(0xFF9FA19F)
     Box(
         modifier
@@ -389,6 +603,8 @@ private fun SelectionList(
     onToggle: (String) -> Unit,
 ) {
     var query by remember { mutableStateOf("") }
+    // 候选列表默认折叠，只留搜索框；输入内容或点「展开」才铺开，免得高级搜索页被几百条选项撑长。
+    var expanded by rememberSaveable { mutableStateOf(false) }
     val selectedOptions = remember(options, selectedIds) {
         selectedIds.mapNotNull { id -> options.firstOrNull { it.showdownId == id } }
     }
@@ -428,11 +644,20 @@ private fun SelectionList(
 
     OutlinedTextField(
         value = query,
-        onValueChange = { query = it },
+        onValueChange = {
+            query = it
+            if (it.isNotBlank()) expanded = true
+        },
         placeholder = { Text(searchHint) },
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
+        trailingIcon = {
+            TextButton(onClick = { expanded = !expanded }) {
+                Text(if (expanded) "收起" else "展开")
+            }
+        },
     )
+    if (!expanded) return
     if (selectedIds.size >= maxSelection) {
         Text(
             "最多选 $maxSelection 个，先取消已选项再继续。",
@@ -444,7 +669,13 @@ private fun SelectionList(
         candidates.forEach { option ->
             Card(
                 Modifier.fillMaxWidth().clickable {
-                    if (selectedIds.size < maxSelection) onToggle(option.showdownId)
+                    if (selectedIds.size < maxSelection) {
+                        onToggle(option.showdownId)
+                        // 选中后清空搜索框并收起候选，回到干净状态，才能直接输入下一个；
+                        // 继续输入时会在 onValueChange 里自动展开。
+                        query = ""
+                        expanded = false
+                    }
                 },
                 colors = CardDefaults.cardColors(containerColor = Color(0xFFFFFFFF)),
                 shape = RoundedCornerShape(10.dp),
@@ -454,7 +685,7 @@ private fun SelectionList(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     option.type?.let {
-                        TypeBadge(it, modifier = Modifier.width(46.dp).height(20.dp))
+                        TypeBadge(it, compact = true, modifier = Modifier.widthIn(min = 46.dp).height(20.dp))
                         Spacer(Modifier.width(8.dp))
                     }
                     Text(

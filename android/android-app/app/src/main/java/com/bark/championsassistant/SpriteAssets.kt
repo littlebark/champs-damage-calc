@@ -6,7 +6,10 @@ import android.util.LruCache
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -14,6 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -166,5 +170,75 @@ internal object ItemIconCatalog {
         }.getOrNull() ?: return null
         cache.put(icon, image)
         return image
+    }
+}
+
+/**
+ * 官方属性图标（客户端 ui_TypeIcon_01_xx）：白色蒙版，靠 tint 上色，
+ * 形状沿用游戏里属性标签的那套图形。
+ */
+internal object TypeIconCatalog {
+    private val cache = LruCache<String, ImageBitmap>(24)
+
+    fun load(context: Context, type: String): ImageBitmap? {
+        val key = type.lowercase()
+        cache.get(key)?.let { return it }
+        val image = runCatching {
+            context.assets.open("codex/type-icons/t_$key.png").use { BitmapFactory.decodeStream(it).asImageBitmap() }
+        }.getOrNull() ?: return null
+        cache.put(key, image)
+        return image
+    }
+}
+
+/** 官方招式分类图标（ui_WazaCategoryIcon_01）：物理/特殊/变化，同样是白色蒙版。 */
+internal object MoveClassIconCatalog {
+    private val cache = LruCache<String, ImageBitmap>(4)
+
+    fun load(context: Context, category: String): ImageBitmap? {
+        cache.get(category)?.let { return it }
+        val image = runCatching {
+            context.assets.open("codex/move-class/c_$category.png").use { BitmapFactory.decodeStream(it).asImageBitmap() }
+        }.getOrNull() ?: return null
+        cache.put(category, image)
+        return image
+    }
+}
+
+@Composable
+internal fun TypeIcon(
+    type: String,
+    size: Dp,
+    modifier: Modifier = Modifier,
+    tint: Color = Color.White,
+) {
+    val context = LocalContext.current
+    val image = remember(type) { TypeIconCatalog.load(context, type) }
+    if (image != null) {
+        Image(
+            bitmap = image,
+            contentDescription = null,
+            colorFilter = ColorFilter.tint(tint),
+            modifier = modifier.size(size),
+        )
+    }
+}
+
+@Composable
+internal fun MoveClassIcon(
+    category: String,
+    size: Dp,
+    modifier: Modifier = Modifier,
+    tint: Color = Color.White,
+) {
+    val context = LocalContext.current
+    val image = remember(category) { MoveClassIconCatalog.load(context, category) }
+    if (image != null) {
+        Image(
+            bitmap = image,
+            contentDescription = null,
+            colorFilter = ColorFilter.tint(tint),
+            modifier = modifier.size(size),
+        )
     }
 }

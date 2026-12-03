@@ -50,3 +50,9 @@ android/docs/pokemon_icon_season_update_*
 # ---- 本地备份快照（.bak / .bak-vNN）不入库 ----
 *.bak
 *.bak-*
+
+# ---- 本地调试截图与临时扫描输出（不入库） ----
+android/shot-*.png
+android/shot-*.jpg
+android/team-shot-*.png
+tmp-*.txt

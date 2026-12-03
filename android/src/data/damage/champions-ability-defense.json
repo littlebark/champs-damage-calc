@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "source": "官方特性文案归纳（champions-codex.official.json abilities.description），人工校对",
+  "note": "只含改变属性招式倍率的特性：0=免疫、0.5=减半、1.25/2=加重。招式类别免疫与条件减伤不在此表。",
+  "abilities": {
+    "voltabsorb": {
+      "name": "蓄电",
+      "nameEn": "Volt Absorb",
+      "number": 10,
+      "multipliers": {
+        "Electric": 0
+      }
+    },
+    "waterabsorb": {
+      "name": "储水",
+      "nameEn": "Water Absorb",
+      "number": 11,
+      "multipliers": {
+        "Water": 0
+      }
+    },
+    "flashfire": {
+      "name": "引火",
+      "nameEn": "Flash Fire",
+      "number": 18,
+      "multipliers": {
+        "Fire": 0
+      }
+    },
+    "levitate": {
+      "name": "飘浮",
+      "nameEn": "Levitate",
+      "number": 26,
+      "multipliers": {
+        "Ground": 0
+      }
+    },
+    "eelevate": {
+      "name": "鳗鳗高升",
+      "nameEn": "Eelevate",
+      "number": 313,
+      "multipliers": {
+        "Ground": 0
+      }
+    },
+    "lightningrod": {
+      "name": "避雷针",
+      "nameEn": "Lightning Rod",
+      "number": 31,
+      "multipliers": {
+        "Electric": 0
+      }
+    },
+    "motordrive": {
+      "name": "电气引擎",
+      "nameEn": "Motor Drive",
+      "number": 78,
+      "multipliers": {
+        "Electric": 0
+      }
+    },
+    "stormdrain": {
+      "name": "引水",
+      "nameEn": "Storm Drain",
+      "number": 114,
+      "multipliers": {
+        "Water": 0
+      }
+    },
+    "sapsipper": {
+      "name": "食草",
+      "nameEn": "Sap Sipper",
+      "number": 157,
+      "multipliers": {
+        "Grass": 0
+      }
+    },
+    "eartheater": {
+      "name": "食土",
+      "nameEn": "Earth Eater",
+      "number": 297,
+      "multipliers": {
+        "Ground": 0
+      }
+    },
+    "dryskin": {
+      "name": "干燥皮肤",
+      "nameEn": "Dry Skin",
+      "number": 87,
+      "multipliers": {
+        "Water": 0,
+        "Fire": 1.25
+      }
+    },
+    "thickfat": {
+      "name": "厚脂肪",
+      "nameEn": "Thick Fat",
+      "number": 47,
+      "multipliers": {
+        "Fire": 0.5,
+        "Ice": 0.5
+      }
+    },
+    "heatproof": {
+      "name": "耐热",
+      "nameEn": "Heatproof",
+      "number": 85,
+      "multipliers": {
+        "Fire": 0.5
+      }
+    },
+    "waterbubble": {
+      "name": "水泡",
+      "nameEn": "Water Bubble",
+      "number": 199,
+      "multipliers": {
+        "Fire": 0.5
+      }
+    },
+    "purifyingsalt": {
+      "name": "洁净之盐",
+      "nameEn": "Purifying Salt",
+      "number": 272,
+      "multipliers": {
+        "Ghost": 0.5
+      }
+    },
+    "fluffy": {
+      "name": "毛茸茸",
+      "nameEn": "Fluffy",
+      "number": 218,
+      "multipliers": {
+        "Fire": 2
+      }
+    }
+  }
+}

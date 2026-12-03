@@ -137,6 +137,13 @@ const itemsByNumber = new Map(itemEntries.map((item) => [String(item.number), it
 // 旧图鉴里带了持有物的取得方式标签与图标，官方数据没有这部分，按 showdownId 合并保留。
 const legacyPath = path.join(codexDir, "champions-codex.zh-Hans.json");
 const legacyItems = fs.existsSync(legacyPath) ? readJson(legacyPath).items ?? {} : {};
+// 旧图鉴只收 164 个道具，余下的图标由 tools/item-icons/import_official_item_icons.py
+// 从客户端资源包里按官方编号导出（i_item<number>.png），这里按文件是否存在兜底。
+const iconDir = path.join(codexDir, "item-icons");
+const officialIcon = (number) => {
+  const file = `i_item${number}.png`;
+  return fs.existsSync(path.join(iconDir, file)) ? file : "";
+};
 const codexItems = {};
 for (const row of items) {
   const mapped = itemsByNumber.get(String(row.id));
@@ -155,7 +162,7 @@ for (const row of items) {
     description: clean(info["zh-Hans"]),
     descriptionEn: clean(info.en),
     tags: legacy?.tags ?? [],
-    icon: legacy?.icon ?? "",
+    icon: legacy?.icon || officialIcon(row.id),
   };
 }
 
