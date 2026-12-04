@@ -6,6 +6,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -98,6 +100,10 @@ private val STAT_LABELS = listOf(
     "spe" to "速度",
 )
 
+/** 招式分类来源：官方客户端给的分类 / 本工程自建的效果分类。 */
+private const val TAG_SCOPE_OFFICIAL = "official"
+private const val TAG_SCOPE_EFFECT = "effect"
+
 /** 图鉴里的一行：一个图鉴编号 + 它默认展示的形态（坚盾剑怪只显示盾牌形态、谜拟丘只显示普通形态）。 */
 internal data class DexEntry(
     val dex: Int?,
@@ -174,6 +180,14 @@ internal fun PokedexScreen(repository: OpponentPresetRepository, codex: CodexRep
     var fromSynergy by rememberSaveable { mutableStateOf(false) }
     var lastSynergyKind by rememberSaveable { mutableStateOf("") }
     var lastSynergyTargetId by rememberSaveable { mutableStateOf("") }
+    // 招式分类（官方 拳类/球弹类… 与自建 束缚类/折返类…）→ 该分类的招式列表 → 招式 → 会它的宝可梦
+    var tagFilter by rememberSaveable { mutableStateOf("") }
+    // 分类来源：official=官方分类，effect=自建效果分类。两者的 chip 样式和标题不同。
+    var tagScope by rememberSaveable { mutableStateOf(TAG_SCOPE_OFFICIAL) }
+    // 打开分类列表时所在的那只宝可梦，逐层返回要回到它的详情
+    var tagOwnerId by rememberSaveable { mutableStateOf("") }
+    var lastTagFilter by rememberSaveable { mutableStateOf("") }
+    var lastTagScope by rememberSaveable { mutableStateOf(TAG_SCOPE_OFFICIAL) }
     val backFromDetail = {
         selectedShowdownId = ""
         when {
@@ -185,13 +199,21 @@ internal fun PokedexScreen(repository: OpponentPresetRepository, codex: CodexRep
                 lookupKind = lastLookupKind
                 lookupId = lastLookupId
                 lookupLabel = lastLookupLabel
+                tagFilter = lastTagFilter
+                tagScope = lastTagScope
             }
         }
         fromSynergy = false
     }
-    BackHandler(enabled = lookupKind.isNotEmpty() || synergyKind.isNotEmpty() || selected != null) {
+    BackHandler(
+        enabled = lookupKind.isNotEmpty() || tagFilter.isNotEmpty() || synergyKind.isNotEmpty() || selected != null,
+    ) {
         when {
             lookupKind.isNotEmpty() -> lookupKind = ""
+            tagFilter.isNotEmpty() -> {
+                tagFilter = ""
+                if (tagOwnerId.isNotEmpty()) selectedShowdownId = tagOwnerId
+            }
             synergyKind.isNotEmpty() -> synergyKind = ""
             else -> backFromDetail()
         }
@@ -208,9 +230,30 @@ internal fun PokedexScreen(repository: OpponentPresetRepository, codex: CodexRep
                 lastLookupKind = lookupKind
                 lastLookupId = lookupId
                 lastLookupLabel = lookupLabel
+                lastTagFilter = tagFilter
+                lastTagScope = tagScope
                 fromLookup = true
                 lookupKind = ""
+                tagFilter = ""
                 selectedShowdownId = id
+            },
+        )
+        return
+    }
+
+    if (tagFilter.isNotEmpty()) {
+        TagMovesScreen(
+            tag = tagFilter,
+            effect = tagScope == TAG_SCOPE_EFFECT,
+            codex = codex,
+            onBack = {
+                tagFilter = ""
+                if (tagOwnerId.isNotEmpty()) selectedShowdownId = tagOwnerId
+            },
+            onOpenMove = { showdownId, label ->
+                lookupKind = "move"
+                lookupId = showdownId
+                lookupLabel = label
             },
         )
         return
@@ -256,6 +299,11 @@ internal fun PokedexScreen(repository: OpponentPresetRepository, codex: CodexRep
                 lastSynergyTargetId = id
                 synergyTargetId = id
                 synergyKind = kind
+            },
+            onOpenTag = { tag, effect ->
+                tagOwnerId = selectedShowdownId
+                tagFilter = tag
+                tagScope = if (effect) TAG_SCOPE_EFFECT else TAG_SCOPE_OFFICIAL
             },
         )
         return
@@ -571,6 +619,7 @@ private fun PokemonDetailScreen(
     onBack: () -> Unit,
     onLookup: (kind: String, id: String, label: String) -> Unit,
     onSynergy: (kind: String, showdownId: String) -> Unit,
+    onOpenTag: (tag: String, effect: Boolean) -> Unit,
 ) {
     var shapeId by rememberSaveable(initialForm.species.showdownId) { mutableStateOf(initialForm.species.showdownId) }
     val form = family.firstOrNull { it.species.showdownId == shapeId } ?: initialForm
@@ -753,6 +802,10 @@ private fun PokemonDetailScreen(
             codex = codex.moveFor(move.entity.showdownId),
             onDismiss = { detailMove = null },
             onLookup = { onLookup("move", move.entity.showdownId, move.entity.displayName) },
+            onOpenTag = { tag, effect ->
+                detailMove = null
+                onOpenTag(tag, effect)
+            },
         )
     }
     detailAbility?.let { (ability, entry) ->
@@ -813,6 +866,7 @@ private fun MoveRow(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun MoveDetailDialog(
     move: MoveValue,
@@ -821,6 +875,7 @@ private fun MoveDetailDialog(
     codex: MoveCodex?,
     onDismiss: () -> Unit,
     onLookup: () -> Unit,
+    onOpenTag: (tag: String, effect: Boolean) -> Unit,
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -853,13 +908,37 @@ private fun MoveDetailDialog(
                 codex?.target?.takeIf { it.isNotBlank() }?.let { DetailLine("对象", it) }
                 val priority = codex?.priority ?: 0
                 if (priority != 0) DetailLine("优先度", if (priority > 0) "+$priority" else "$priority")
-                val traits = codex?.let { entry ->
-                    (listOf("接触").takeIf { entry.contact }.orEmpty() + entry.tags)
-                        .filter { it.isNotBlank() }
-                        .distinct()
-                        .joinToString("、")
-                }.orEmpty()
-                if (traits.isNotBlank()) DetailLine("分类", traits)
+                val officialTags = codex?.tags.orEmpty().filter { it.isNotBlank() }.distinct()
+                val effectTags = codex?.effectTags.orEmpty().filter { it.isNotBlank() }.distinct()
+                val contacts = listOf("接触").takeIf { codex?.contact == true }.orEmpty()
+                if (contacts.isNotEmpty() || officialTags.isNotEmpty()) {
+                    Row(verticalAlignment = Alignment.Top) {
+                        TagLabel("官方分类")
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            contacts.forEach { MoveTagChip(it, onClick = null) }
+                            officialTags.forEach { tag ->
+                                MoveTagChip(tag) { onOpenTag(tag, false) }
+                            }
+                        }
+                    }
+                }
+                // 自建「效果分类」另起一行，视觉上和官方分类区分（灰蓝底），避免被当成官方数据。
+                if (effectTags.isNotEmpty()) {
+                    Row(verticalAlignment = Alignment.Top) {
+                        TagLabel("效果分类")
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            effectTags.forEach { tag ->
+                                MoveTagChip(tag, effect = true) { onOpenTag(tag, true) }
+                            }
+                        }
+                    }
+                }
                 val changeLine = codex?.let { entry ->
                     listOf(entry.changeTag, entry.changeNote).filter { it.isNotBlank() }.joinToString(" · ")
                 }.orEmpty()
@@ -963,9 +1042,126 @@ private fun CrossLookupScreen(
     }
 }
 
+/** 招式分类的小胶囊：官方分类蓝底可点，「接触」灰底纯说明，自建效果分类用灰蓝底。 */
 @Composable
-private fun ChangeTagBadge(tag: String) {
-    val color = if (tag == "新") Color(0xFFE8710A) else Color(0xFF1A73E8)
+private fun MoveTagChip(text: String, effect: Boolean = false, onClick: (() -> Unit)? = null) {
+    val clickable = onClick != null
+    val container = when {
+        !clickable -> Color(0xFFEFF1F4)
+        effect -> Color(0xFF37474F).copy(alpha = 0.10f)
+        else -> Color(0xFF1A73E8).copy(alpha = 0.10f)
+    }
+    val content = when {
+        !clickable -> MaterialTheme.colorScheme.onSurfaceVariant
+        effect -> Color(0xFF37474F)
+        else -> Color(0xFF1A73E8)
+    }
+    Box(
+        Modifier
+            .clickable(enabled = clickable) { onClick?.invoke() }
+            .background(container, RoundedCornerShape(6.dp))
+            .padding(horizontal = 8.dp, vertical = 3.dp),
+    ) {
+        Text(text, style = MaterialTheme.typography.labelMedium, color = content)
+    }
+}
+
+@Composable
+private fun TagLabel(text: String) {
+    Text(
+        text,
+        Modifier.width(60.dp).padding(top = 3.dp),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+}
+
+/** 某一分类下的全部招式（官方 拳类/球弹类… 或自建 束缚类/折返类…）。 */
+@Composable
+private fun TagMovesScreen(
+    tag: String,
+    effect: Boolean,
+    codex: CodexRepository,
+    onBack: () -> Unit,
+    onOpenMove: (showdownId: String, label: String) -> Unit,
+) {
+    val moves = remember(tag, effect, codex) {
+        val source = if (effect) codex.movesWithEffectTag(tag) else codex.movesWithTag(tag)
+        source.sortedWith(
+            compareBy<MoveCodex> { it.type }.thenBy { it.name },
+        )
+    }
+    Column(Modifier.fillMaxSize()) {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
+            TextButton(
+                onClick = onBack,
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
+            ) { Text("‹ 返回") }
+            Text(
+                "${tag}招式",
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+            )
+            Text(
+                if (moves.isEmpty()) "没有该分类的招式。" else "共 ${moves.size} 个，点击查看谁会",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        HorizontalDivider()
+        LazyColumn(
+            Modifier.fillMaxSize(),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            items(moves, key = { it.showdownId }) { move ->
+                Card(
+                    Modifier.fillMaxWidth().clickable { onOpenMove(move.showdownId, move.name) },
+                    colors = CardDefaults.cardColors(containerColor = Color(0xFFFFFFFF)),
+                ) {
+                    Row(
+                        Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        TypeBadge(
+                            move.type,
+                            compact = true,
+                            modifier = Modifier.widthIn(min = 52.dp).height(22.dp),
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            move.name,
+                            Modifier.weight(1f),
+                            fontWeight = FontWeight.Medium,
+                            maxLines = 1,
+                        )
+                        MoveClassIcon(
+                            categoryIconKey(move.category),
+                            12.dp,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Spacer(Modifier.width(3.dp))
+                        Text(categoryLabel(move.category), style = MaterialTheme.typography.bodySmall)
+                        if (move.category != "Status") {
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                "威力 ${move.power}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Spacer(Modifier.width(4.dp))
+                        Text("›", style = MaterialTheme.typography.bodySmall, color = Color(0xFF9AA0A6))
+                    }
+                }
+            }
+            item { Spacer(Modifier.height(16.dp)) }
+        }
+    }
+}
+
+@Composable
+private fun ChangeTagBadge(tag: String) {    val color = if (tag == "新") Color(0xFFE8710A) else Color(0xFF1A73E8)
     Box(
         Modifier
             .background(color.copy(alpha = 0.12f), RoundedCornerShape(4.dp))

@@ -24,6 +24,8 @@ internal data class MoveCodex(
     val priority: Int = 0,
     val contact: Boolean = false,
     val tags: List<String> = emptyList(),
+    /** 自建「效果分类」（束缚类、折返类、撒钉类…），官方数据没有这一层。 */
+    val effectTags: List<String> = emptyList(),
     val available: Boolean = true,
 )
 
@@ -67,6 +69,7 @@ internal class CodexRepository(context: Context) {
                 priority = entry.optInt("priority", 0),
                 contact = entry.optBoolean("contact", false),
                 tags = entry.optJSONArray("tags").toStringList(),
+                effectTags = entry.optJSONArray("effectTags").toStringList(),
                 available = entry.optBoolean("available", true),
             )
         }
@@ -110,6 +113,17 @@ internal class CodexRepository(context: Context) {
     }
 
     fun moveFor(showdownId: String): MoveCodex? = movesById[normalizeShowdownId(showdownId)]
+
+    /** 全部招式，按官方分类标签反查用。 */
+    val moves: List<MoveCodex> by lazy { movesById.values.toList() }
+
+    /** 拥有某个官方分类（拳类、球弹类、风类…）的全部招式。 */
+    fun movesWithTag(tag: String): List<MoveCodex> =
+        moves.filter { codex -> codex.tags.contains(tag) }
+
+    /** 属于某个自建效果分类（束缚类、折返类、撒钉类…）的全部招式。 */
+    fun movesWithEffectTag(tag: String): List<MoveCodex> =
+        moves.filter { codex -> codex.effectTags.contains(tag) }
 
     fun abilityFor(showdownId: String): AbilityCodex? = abilitiesById[normalizeShowdownId(showdownId)]
 

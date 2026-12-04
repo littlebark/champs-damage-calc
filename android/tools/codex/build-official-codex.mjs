@@ -86,6 +86,36 @@ console.log(
     : "new-move baseline: none（不打「新」标签）",
 );
 
+// 自建「效果分类」：官方只给了拳类/球弹类这类招式属性，效果层面（束缚、折返、撒钉…）没有分类，
+// 由 effect-classes.json 人工维护。rule 为字段规则时（如 priority>0）由这里自动补全，无需维护名单。
+const effectTablePath = path.join(codexDir, "effect-classes.json");
+const effectClasses = fs.existsSync(effectTablePath) ? readJson(effectTablePath).classes : [];
+const effectByShowdownId = new Map();
+const unknownEffectIds = [];
+for (const cls of effectClasses) {
+  let ids = cls.moves;
+  if (cls.rule === "priority>0") {
+    ids = moveEntries.map((entry) => entry.showdownId);
+    // 先制类在 record 生成时按 priority 判断，这里只登记分类名。
+    for (const entry of moveEntries) {
+      const list = effectByShowdownId.get(entry.showdownId) ?? [];
+      list.push(cls);
+      effectByShowdownId.set(entry.showdownId, list);
+    }
+    continue;
+  }
+  for (const id of ids) {
+    const known = moveEntries.some((entry) => entry.showdownId === id);
+    if (!known) {
+      unknownEffectIds.push(`${cls.name} → ${id}`);
+      continue;
+    }
+    const list = effectByShowdownId.get(id) ?? [];
+    list.push(cls);
+    effectByShowdownId.set(id, list);
+  }
+}
+
 const moves = {};
 for (const entry of moveEntries) {
   const row = waza.find((item) => item.id === String(entry.number));
@@ -122,6 +152,9 @@ for (const entry of moveEntries) {
     contact: row.direct === "1",
     tags: tags.map((tag) => clean(tag["zh-Hans"])).filter(Boolean),
     tagsEn: tags.map((tag) => clean(tag.en)).filter(Boolean),
+    effectTags: (effectByShowdownId.get(entry.showdownId) ?? [])
+      .filter((cls) => !cls.rule || (cls.rule === "priority>0" && Number(row.priority) > 0))
+      .map((cls) => cls.name),
     target: clean(target["zh-Hans"]),
     targetEn: clean(target.en),
     description: clean(info["zh-Hans"]),
@@ -209,3 +242,16 @@ console.log(
 );
 const tagCount = Object.values(moves).filter((move) => move.tags.length).length;
 console.log(`moves with tags: ${tagCount}; new: ${Object.values(moves).filter((m) => m.changeTag === "新").length}`);
+const effectCount = Object.values(moves).filter((move) => move.effectTags.length).length;
+console.log(`moves with effect tags: ${effectCount} / ${Object.keys(moves).length}（效果分类 ${effectClasses.length} 类）`);
+if (unknownEffectIds.length) {
+  console.warn(`effect-classes.json 里有 ${unknownEffectIds.length} 个 showdownId 在官方数据中不存在，需要检查：`);
+  for (const item of unknownEffectIds) console.warn(`  ${item}`);
+}
+// 新增招式若还没归类，这里点出来，提醒补表。
+const unclassifiedNew = Object.values(moves)
+  .filter((move) => move.changeTag === "新" && move.effectTags.length === 0)
+  .map((move) => move.name);
+if (unclassifiedNew.length) {
+  console.log(`本次新增但未归入效果分类的招式（记得补 effect-classes.json）：${unclassifiedNew.join("、")}`);
+}

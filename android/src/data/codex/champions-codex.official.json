@@ -27,6 +27,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "",
@@ -55,6 +56,7 @@
    "tagsEn": [
     "Punching"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有10%的机率会让对手陷入灼伤状态。",
@@ -83,6 +85,7 @@
    "tagsEn": [
     "Punching"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有10%的机率会让对手陷入冰冻状态。",
@@ -111,6 +114,7 @@
    "tagsEn": [
     "Punching"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有10%的机率会让对手陷入麻痹状态。",
@@ -135,6 +139,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "一击必杀类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入昏厥。\n命中率固定为30%。",
@@ -163,6 +170,7 @@
    "tagsEn": [
     "Dance"
    ],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的攻击提高2阶。",
@@ -191,6 +199,9 @@
    "tagsEn": [
     "Wind"
    ],
+   "effectTags": [
+    "强制换人类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "若对手有后备宝可梦，\n则会让对手随机进行替换。",
@@ -215,6 +226,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "蓄力类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会在使用的回合变为空中状态，\n并在下一回合进行攻击。",
@@ -239,6 +253,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "束缚类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入束缚状态。",
@@ -263,6 +280,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "",
@@ -287,6 +305,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "一击必杀类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入昏厥。\n命中率固定为30%。",
@@ -311,6 +332,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有30%的机率会让对手陷入麻痹状态。\n对变小状态的对手的\n威力会变为2倍，且必定会命中。",
@@ -335,6 +357,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "束缚类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入束缚状态。",
@@ -359,6 +384,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "大闹类"
+   ],
    "target": "对手随机",
    "targetEn": "Random Opponent",
    "description": "自己会变为大闹状态。",
@@ -383,6 +411,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "反伤类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "自己也会受到给予的伤害的1/3。",
@@ -407,6 +438,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "连续攻击类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会连续攻击2～5次。",
@@ -434,6 +468,9 @@
    ],
    "tagsEn": [
     "Biting"
+   ],
+   "effectTags": [
+    "畏缩类"
    ],
    "target": "对手",
    "targetEn": "Single Target",
@@ -463,6 +500,9 @@
    "tagsEn": [
     "Sound-Based"
    ],
+   "effectTags": [
+    "强制换人类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "若对手有后备宝可梦，\n则会让对手随机进行替换。",
@@ -491,6 +531,7 @@
    "tagsEn": [
     "Sound-Based"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入睡眠状态。",
@@ -519,6 +560,7 @@
    "tagsEn": [
     "Mental"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "在4回合内，\n会让对手陷入招式封锁状态。",
@@ -543,6 +585,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有10%的机率会让对手陷入灼伤状态。",
@@ -567,6 +610,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "",
@@ -591,6 +635,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "全体",
    "targetEn": "All Pokémon",
    "description": "对水中状态的对手的\n威力会变为2倍。",
@@ -615,6 +660,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有10%的机率会让对手陷入冰冻状态。",
@@ -643,6 +689,7 @@
    "tagsEn": [
     "Wind"
    ],
+   "effectTags": [],
    "target": "对手全体",
    "targetEn": "All Opponents",
    "description": "有10%的机率会让对手陷入冰冻状态。\n若为下雪状态，则必定会命中对手。",
@@ -667,6 +714,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "停摆类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "在使用后的下一回合，\n自己会陷入反作用力状态。",
@@ -691,6 +741,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "",
@@ -715,6 +766,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "对手越重，威力就会越大。\n威力为20～120。",
@@ -739,6 +791,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "反弹伤害类"
+   ],
    "target": "特殊",
    "targetEn": "Varies",
    "description": "会将在使用的回合受到的来自对手的\n物理招式的伤害变为2倍返还给对手。",
@@ -763,6 +818,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会给予对手的HP50伤害。",
@@ -787,6 +843,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "持续伤害类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入寄生种子状态。",
@@ -811,6 +870,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的攻击、特攻提高1阶。\n若为大晴天状态，则会提高2阶。",
@@ -835,6 +895,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "蓄力类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会在使用的回合变为积蓄状态，\n并在下一回合进行攻击。\n若为大晴天状态，则不会变为积蓄状态，\n并能立即进行攻击。\n若为其他天气，则威力会变为1/2。",
@@ -863,6 +926,7 @@
    "tagsEn": [
     "Powder"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入中毒状态。\n对草属性的宝可梦将无效。",
@@ -891,6 +955,7 @@
    "tagsEn": [
     "Powder"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入麻痹状态。\n对草属性的宝可梦将无效。",
@@ -919,6 +984,7 @@
    "tagsEn": [
     "Powder"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入睡眠状态。\n对草属性的宝可梦将无效。",
@@ -947,6 +1013,9 @@
    "tagsEn": [
     "Dance"
    ],
+   "effectTags": [
+    "大闹类"
+   ],
    "target": "对手随机",
    "targetEn": "Random Opponent",
    "description": "自己会变为大闹状态。",
@@ -971,6 +1040,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手全体",
    "targetEn": "All Opponents",
    "description": "会让对手的速度降低2阶。",
@@ -995,6 +1065,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "束缚类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入束缚状态。",
@@ -1019,6 +1092,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有10%的机率会让对手陷入麻痹状态。",
@@ -1043,6 +1117,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入麻痹状态。\n对地面属性的宝可梦将无效。",
@@ -1067,6 +1142,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有30%的机率会让对手陷入麻痹状态。\n若为下雨状态，则必定会命中对手。\n若为大晴天状态，则命中率会变为50%。\n也会击中空中状态的对手。",
@@ -1091,6 +1167,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "全体",
    "targetEn": "All Pokémon",
    "description": "对地下状态的对手的威力会变为2倍。\n青草场地状态时，\n威力会变为1/2。",
@@ -1115,6 +1192,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "一击必杀类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入昏厥。\n命中率固定为30%。",
@@ -1139,6 +1219,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "蓄力类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会在使用的回合变为地下状态，\n并在下一回合进行攻击。",
@@ -1163,6 +1246,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "让对手陷入剧毒状态。\n由毒属性使用时必定会命中对手。",
@@ -1187,6 +1271,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有10%的机率会让对手的特防降低1阶。",
@@ -1211,6 +1296,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入睡眠状态。",
@@ -1235,6 +1321,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的速度提高2阶。",
@@ -1259,6 +1346,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "先制类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "",
@@ -1283,6 +1373,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会给予对手的HP50伤害。",
@@ -1311,6 +1402,7 @@
    "tagsEn": [
     "Sound-Based"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的防御降低2阶。",
@@ -1335,6 +1427,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的闪避率提高1阶。",
@@ -1363,6 +1456,7 @@
    "tagsEn": [
     "Healing"
    ],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的HP回复最大HP的1/2。",
@@ -1387,6 +1481,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的闪避率提高2阶。\n自己会变为变小状态。",
@@ -1411,6 +1506,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "混乱类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入混乱状态。",
@@ -1435,6 +1533,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "我方场地",
    "targetEn": "User’s Side",
    "description": "在5回合内，\n会让我方场地变为光墙状态。",
@@ -1459,6 +1558,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "能力重置类"
+   ],
    "target": "整个场地",
    "targetEn": "Entire Field",
    "description": "会消除整个场地的能力变化。",
@@ -1483,6 +1585,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "我方场地",
    "targetEn": "User’s Side",
    "description": "在5回合内，\n会让我方场地变为反射壁状态。",
@@ -1507,6 +1610,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "自己会变为易中要害状态+2。",
@@ -1535,6 +1639,7 @@
    "tagsEn": [
     "Explosive"
    ],
+   "effectTags": [],
    "target": "全体",
    "targetEn": "All Pokémon",
    "description": "使用后自己会陷入昏厥。",
@@ -1559,6 +1664,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有10%的机率会让对手陷入灼伤状态。",
@@ -1583,6 +1689,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "畏缩类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有20%的机率会让对手畏缩。",
@@ -1607,6 +1716,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的特防提高2阶。",
@@ -1631,6 +1741,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "落空或失败时，会受到自己\n最大HP的1/2的伤害。",
@@ -1655,6 +1766,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入麻痹状态。",
@@ -1683,6 +1795,7 @@
    "tagsEn": [
     "Healing"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让自己的HP回复\n给予对手伤害的1/2。",
@@ -1707,6 +1820,10 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "蓄力类",
+    "畏缩类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会在使用的回合变为积蓄状态，\n并在下一回合进行攻击。\n有30%的机率会让对手畏缩。\n会以易中要害+1来进行攻击。",
@@ -1731,6 +1848,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会变身为和对手相同的宝可梦。\nHP以外的能力也会变为相同。",
@@ -1755,6 +1873,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的防御提高2阶。",
@@ -1779,6 +1898,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "要害类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会以易中要害+1来进行攻击。",
@@ -1807,6 +1929,7 @@
    "tagsEn": [
     "Explosive"
    ],
+   "effectTags": [],
    "target": "全体",
    "targetEn": "All Pokémon",
    "description": "使用后自己会陷入昏厥。",
@@ -1835,6 +1958,7 @@
    "tagsEn": [
     "Healing"
    ],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的HP完全回复，且会治愈异常状态。\n在2回合内会陷入睡眠状态。\nHP全满时会失败。",
@@ -1859,6 +1983,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "畏缩类"
+   ],
    "target": "对手全体",
    "targetEn": "All Opponents",
    "description": "有20%的机率会让对手畏缩。",
@@ -1883,6 +2010,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "属性改造类"
+   ],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的属性变为和\n已学会的招式中最上方的招式相同的属性。",
@@ -1908,6 +2038,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有20%的机率会让对手陷入\n麻痹、灼伤、冰冻之中的一种状态。",
@@ -1932,6 +2063,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会给予对手的剩余HP的1/2的伤害。\n若剩余HP为1，则会给予1伤害。",
@@ -1960,6 +2092,9 @@
    "tagsEn": [
     "Slicing"
    ],
+   "effectTags": [
+    "要害类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会以易中要害+1来进行攻击。",
@@ -1984,6 +2119,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的HP减少最大HP的1/4\n并制造替身。\n替身会代替自己承受招式。\n受到相当于最大HP的1/4的伤害时会消失。\n声音类招式会无视替身造成影响。",
@@ -2008,6 +2144,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手随机",
    "targetEn": "Random Opponent",
    "description": "",
@@ -2032,6 +2169,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "若自己没有携带道具，\n则会夺走对手的道具。",
@@ -2060,6 +2198,9 @@
    "tagsEn": [
     "Sound-Based"
    ],
+   "effectTags": [
+    "畏缩类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "若自己是睡眠状态，则能使用。\n有30%的机率会让对手畏缩。",
@@ -2084,6 +2225,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "持续伤害类"
+   ],
    "target": "特殊",
    "targetEn": "Varies",
    "description": "会让自己的HP减少最大HP的1/2，\n让对手陷入咒术状态。",
@@ -2108,6 +2252,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "自己的剩余HP越少，威力就会越大。\n威力为20～200。",
@@ -2132,6 +2277,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "属性改造类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让自己的属性变为\n对于对手最近一次使用的招式\n效果不好或没有效果的属性。",
@@ -2161,6 +2309,7 @@
    "tagsEn": [
     "Powder"
    ],
+   "effectTags": [],
    "target": "对手全体",
    "targetEn": "All Opponents",
    "description": "会让对手的速度降低2阶。\n对草属性的宝可梦将无效。",
@@ -2185,6 +2334,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "自己的剩余HP越少，威力就会越大。\n威力为20～200。",
@@ -2209,6 +2359,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手最后使用的招式的PP减少4。",
@@ -2233,6 +2384,10 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "守护类",
+    "先制类"
+   ],
    "target": "自己",
    "targetEn": "Self",
    "description": "在使用的回合内，会在对手的招式中守护自己。\n连续使用时，成功率会变为上次使用时的1/3。",
@@ -2261,6 +2416,9 @@
    "tagsEn": [
     "Punching"
    ],
+   "effectTags": [
+    "先制类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "",
@@ -2285,6 +2443,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的速度降低2阶。",
@@ -2309,6 +2468,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "混乱类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入混乱状态。",
@@ -2333,6 +2495,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的HP减少最大HP的1/2，\n让攻击提高至第6阶。\n若剩余HP不足，则会失败。",
@@ -2361,6 +2524,7 @@
    "tagsEn": [
     "Ball & Bomb"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有30%的机率会让对手陷入中毒状态。",
@@ -2385,6 +2549,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的命中率降低1阶。",
@@ -2409,6 +2574,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "撒钉类"
+   ],
    "target": "对手场地",
    "targetEn": "Opponent’s Side",
    "description": "会让对手的场地变为撒菱状态。",
@@ -2437,6 +2605,7 @@
    "tagsEn": [
     "Ball & Bomb"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入麻痹状态。",
@@ -2461,6 +2630,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "自己会变为同命状态。\n连续使用时会失败。",
@@ -2489,6 +2659,7 @@
    "tagsEn": [
     "Sound-Based"
    ],
+   "effectTags": [],
    "target": "全体",
    "targetEn": "All Pokémon",
    "description": "会让场上的所有宝可梦\n都陷入终焉状态。",
@@ -2517,6 +2688,7 @@
    "tagsEn": [
     "Wind"
    ],
+   "effectTags": [],
    "target": "对手全体",
    "targetEn": "All Opponents",
    "description": "会让对手的速度降低1阶。",
@@ -2541,6 +2713,10 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "守护类",
+    "先制类"
+   ],
    "target": "自己",
    "targetEn": "Self",
    "description": "在使用的回合内，会在对手的招式中守护自己。\n连续使用时，成功率会变为上次使用时的1/3。",
@@ -2565,6 +2741,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "连续攻击类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会连续攻击2～5次。",
@@ -2589,6 +2768,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "自己会变为锁定状态。",
@@ -2613,6 +2793,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "大闹类"
+   ],
    "target": "对手随机",
    "targetEn": "Random Opponent",
    "description": "自己会变为大闹状态。",
@@ -2640,6 +2823,9 @@
    ],
    "tagsEn": [
     "Wind"
+   ],
+   "effectTags": [
+    "天气类"
    ],
    "target": "整个场地",
    "targetEn": "Entire Field",
@@ -2669,6 +2855,7 @@
    "tagsEn": [
     "Healing"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让自己的HP回复\n给予对手伤害的1/2。",
@@ -2693,6 +2880,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "先制类"
+   ],
    "target": "自己",
    "targetEn": "Self",
    "description": "在使用的回合内，\n受到会导致昏厥的招式的伤害时，\n会剩下1HP并撑过去。\n连续使用时，成功率会变为上次使用时的1/3。",
@@ -2717,6 +2907,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的攻击降低2阶。",
@@ -2741,6 +2932,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "混乱类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的攻击提高2阶\n并陷入混乱状态。",
@@ -2769,6 +2963,7 @@
    "tagsEn": [
     "Healing"
    ],
+   "effectTags": [],
    "target": "我方",
    "targetEn": "Single Ally",
    "description": "会让自己或同伴的\nHP回复最大HP的1/2。",
@@ -2793,6 +2988,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有10%的机率会让自己的防御提高1阶。",
@@ -2817,6 +3013,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "无法逃走类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入无法逃走状态。",
@@ -2845,6 +3044,7 @@
    "tagsEn": [
     "Mental"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入着迷状态。\n对同性、性别不明的对手使用会失败。",
@@ -2869,6 +3069,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "若自己是睡眠状态，则能使用。\n会从自己已学会的其他招式中\n使用一种招式。",
@@ -2897,6 +3098,7 @@
    "tagsEn": [
     "Sound-Based"
    ],
+   "effectTags": [],
    "target": "我方全体",
    "targetEn": "All Allies",
    "description": "治愈自己和同伴以及同行队伍中\n所有宝可梦的异常状态。",
@@ -2921,6 +3123,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "我方场地",
    "targetEn": "User’s Side",
    "description": "在5回合内，\n会让我方场地变为神秘守护状态。",
@@ -2945,6 +3148,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会将自己和对手的剩余HP相加，\n并各分1/2。",
@@ -2973,6 +3177,9 @@
    "tagsEn": [
     "Punching"
    ],
+   "effectTags": [
+    "混乱类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入混乱状态。",
@@ -2997,6 +3204,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "",
@@ -3021,6 +3229,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "折返类"
+   ],
    "target": "自己",
    "targetEn": "Self",
    "description": "会和同行队伍中的其他宝可梦进行替换。\n该宝可梦会继承能力变化、替身等。",
@@ -3049,6 +3260,7 @@
    "tagsEn": [
     "Mental"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入再来一次状态。",
@@ -3073,6 +3285,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "清钉拆墙类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会解除自己的束缚、寄生种子状态，\n以及我方场地的撒菱、毒菱、\n黏黏网、隐形岩状态。\n会让自己的速度提高1阶。",
@@ -3097,6 +3312,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手全体",
    "targetEn": "All Opponents",
    "description": "会让对手的闪避率降低2阶。",
@@ -3121,6 +3337,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有30%的机率会让对手的防御降低1阶。",
@@ -3149,6 +3366,7 @@
    "tagsEn": [
     "Healing"
    ],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的HP回复最大HP的1/2。\n若为大晴天状态则会回复2/3。\n若为其他天气则会回复1/4。",
@@ -3177,6 +3395,7 @@
    "tagsEn": [
     "Healing"
    ],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的HP回复最大HP的1/2。\n若为大晴天状态则会回复2/3。\n若为其他天气则会回复1/4。",
@@ -3205,6 +3424,7 @@
    "tagsEn": [
     "Healing"
    ],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的HP回复最大HP的1/2。\n若为大晴天状态则会回复2/3。\n若为其他天气则会回复1/4。",
@@ -3229,6 +3449,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "要害类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会以易中要害+1来进行攻击。",
@@ -3253,6 +3476,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "天气类"
+   ],
    "target": "整个场地",
    "targetEn": "Entire Field",
    "description": "在5回合内会变为下雨状态。",
@@ -3277,6 +3503,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "天气类"
+   ],
    "target": "整个场地",
    "targetEn": "Entire Field",
    "description": "在5回合内会变为大晴天状态。",
@@ -3305,6 +3534,7 @@
    "tagsEn": [
     "Biting"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有20%的机率会让对手的防御降低1阶。",
@@ -3329,6 +3559,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "反弹伤害类"
+   ],
    "target": "特殊",
    "targetEn": "Varies",
    "description": "会将在使用的回合受到的来自对手的\n特殊招式的伤害变为2倍返还给对手。",
@@ -3353,6 +3586,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让自己获得与对手相同的能力变化。",
@@ -3377,6 +3611,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "先制类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "",
@@ -3401,6 +3638,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有10%的机率会让自己的\n攻击、防御、特攻、特防、速度提高1阶。",
@@ -3429,6 +3667,7 @@
    "tagsEn": [
     "Ball & Bomb"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有20%的机率会让对手的特防降低1阶。",
@@ -3453,6 +3692,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手所在的位置\n变为未来攻击状态。",
@@ -3477,6 +3717,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "束缚类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入束缚状态。\n对水中状态的对手的\n威力会变为2倍。",
@@ -3501,6 +3744,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会攻击对手，攻击次数为同行队伍中的宝可梦数量。\n不计算昏厥和异常状态的宝可梦。\n招式的威力会以同行宝可梦的攻击来计算。",
@@ -3525,6 +3769,10 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "畏缩类",
+    "先制类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手畏缩。\n若不是出场后第一个使出的招式，\n则会失败。",
@@ -3553,6 +3801,7 @@
    "tagsEn": [
     "Sound-Based"
    ],
+   "effectTags": [],
    "target": "对手随机",
    "targetEn": "Random Opponent",
    "description": "自己会变为吵闹状态。",
@@ -3577,6 +3826,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的防御、特防提高1阶。\n会让蓄力状态增加1。\n最多能蓄力3次。",
@@ -3601,6 +3851,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "蓄力状态的数值越大，威力就会越大。\n威力为100～300。\n若不是蓄力状态，则此招式会失败。",
@@ -3629,6 +3880,7 @@
    "tagsEn": [
     "Healing"
    ],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "蓄力状态的数值越大，就会让HP回复得越多。\n1次则会回复最大HP的1/4。\n2次则会回复最大HP的1/2。\n3次则会完全回复。\n若不是蓄力状态，则此招式会失败。",
@@ -3657,6 +3909,7 @@
    "tagsEn": [
     "Wind"
    ],
+   "effectTags": [],
    "target": "对手全体",
    "targetEn": "All Opponents",
    "description": "有10%的机率会让对手陷入灼伤状态。",
@@ -3685,6 +3938,7 @@
    "tagsEn": [
     "Mental"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入无法连续状态。",
@@ -3709,6 +3963,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "混乱类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的特攻提高1阶\n并陷入混乱状态。",
@@ -3733,6 +3990,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入灼伤状态。",
@@ -3757,6 +4015,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "自己会陷入昏厥，\n但会让对手的攻击、特攻降低2阶。",
@@ -3781,6 +4040,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "若自己是中毒、剧毒、麻痹、灼伤状态\n之中的一种状态，则威力会变为2倍。\n会无视灼伤状态造成的\n物理招式的伤害减半的效果。",
@@ -3809,6 +4069,7 @@
    "tagsEn": [
     "Punching"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "若在自己使出招式的回合\n先受到来自对手的招式的伤害，则会失败。",
@@ -3833,6 +4094,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "先制类"
+   ],
    "target": "自己",
    "targetEn": "Self",
    "description": "对手的招式全部会由自己承受。\n只对需要选择对手的招式有效。",
@@ -3857,6 +4121,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的特防提高1阶。\n会变为电属性威力提高状态。",
@@ -3885,6 +4150,7 @@
    "tagsEn": [
     "Mental"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入挑衅状态。",
@@ -3909,6 +4175,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "先制类"
+   ],
    "target": "我方",
    "targetEn": "Single Ally",
    "description": "在使用的回合内，\n会让同伴的招式威力变为1.5倍。",
@@ -3933,6 +4202,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会将对手和自己携带的道具互换。",
@@ -3957,6 +4227,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让自己的特性变为和对手相同的特性。",
@@ -3985,6 +4256,7 @@
    "tagsEn": [
     "Healing"
    ],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己所在的位置\n变为祈愿状态。",
@@ -4009,6 +4281,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "自己会变为扎根状态。",
@@ -4033,6 +4306,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "自降能力类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让自己的攻击、防御降低1阶。",
@@ -4057,6 +4333,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会复原自己最后消耗的道具\n并再次携带。",
@@ -4081,6 +4358,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "清钉拆墙类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会解除对手场地的光墙、反射壁、\n极光幕状态并进行攻击。",
@@ -4105,6 +4385,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "必定命中类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入瞌睡状态。\n必定会命中对手。",
@@ -4129,6 +4412,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "对手有携带道具时，\n威力会变为1.5倍。\n会让对手失去道具。",
@@ -4153,6 +4437,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "给予伤害的数值会是\n对手的剩余HP减去自己的剩余HP。\n对手的HP为自己的HP以下时会失败。",
@@ -4177,6 +4462,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手全体",
    "targetEn": "All Opponents",
    "description": "自己的剩余HP越少，威力就会越小。\n威力为1～150。",
@@ -4201,6 +4487,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会将自己和对手的特性互换。",
@@ -4225,6 +4512,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "自己会变为封印状态。",
@@ -4249,6 +4537,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "蓄力类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会在使用的回合变为水中状态，\n并在下一回合进行攻击。",
@@ -4273,6 +4564,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有50%的机率会让对手的特防降低1阶。",
@@ -4302,6 +4594,7 @@
    "tagsEn": [
     "Ball & Bomb"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有50%的机率会让对手的特攻降低1阶。",
@@ -4331,6 +4624,7 @@
    "tagsEn": [
     "Dance"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的攻击降低2阶。",
@@ -4359,6 +4653,9 @@
    "tagsEn": [
     "Dance"
    ],
+   "effectTags": [
+    "混乱类"
+   ],
    "target": "全体",
    "targetEn": "All Pokémon",
    "description": "会让自己以外的场上的所有宝可梦\n陷入混乱状态。",
@@ -4383,6 +4680,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "要害类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有10%的机率会让对手陷入灼伤状态。\n能以易中要害+1进行攻击。",
@@ -4411,6 +4711,7 @@
    "tagsEn": [
     "Healing"
    ],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的HP回复最大HP的1/2。",
@@ -4439,6 +4740,7 @@
    "tagsEn": [
     "Sound-Based"
    ],
+   "effectTags": [],
    "target": "对手全体",
    "targetEn": "All Opponents",
    "description": "",
@@ -4467,6 +4769,7 @@
    "tagsEn": [
     "Biting"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有50%的机率会让对手陷入剧毒状态。",
@@ -4495,6 +4798,7 @@
    "tagsEn": [
     "Slicing"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有50%的机率会让对手的防御降低1阶。",
@@ -4519,6 +4823,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "停摆类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "在使用后的下一回合，\n自己会陷入反作用力状态。",
@@ -4543,6 +4850,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "停摆类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "在使用后的下一回合，\n自己会陷入反作用力状态。",
@@ -4571,6 +4881,7 @@
    "tagsEn": [
     "Punching"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有20%的机率会让自己的攻击提高1阶。",
@@ -4599,6 +4910,7 @@
    "tagsEn": [
     "Ball & Bomb"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "天气有所改变时，\n威力会变为2倍，属性也会改变。\n大晴天状态：火属性　　下雨状态：水属性\n下雪状态：冰属性　　沙暴状态：岩石属性",
@@ -4623,6 +4935,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的特防降低2阶。",
@@ -4653,6 +4966,9 @@
     "Slicing",
     "Wind"
    ],
+   "effectTags": [
+    "要害类"
+   ],
    "target": "对手全体",
    "targetEn": "All Opponents",
    "description": "会以易中要害+1来进行攻击。",
@@ -4677,6 +4993,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "自降能力类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让自己的特攻降低2阶。",
@@ -4701,6 +5020,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的速度降低1阶。",
@@ -4729,6 +5049,7 @@
    "tagsEn": [
     "Sound-Based"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的特防降低2阶。",
@@ -4753,6 +5074,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的攻击、防御降低1阶。",
@@ -4777,6 +5099,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的防御、特防提高1阶。",
@@ -4801,6 +5124,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手全体",
    "targetEn": "All Opponents",
    "description": "自己的剩余HP越少，威力就会越小。\n威力为1～150。",
@@ -4829,6 +5153,9 @@
    "tagsEn": [
     "Punching"
    ],
+   "effectTags": [
+    "必定命中类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "必定会命中对手。",
@@ -4853,6 +5180,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "畏缩类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有10%的机率会让对手畏缩。",
@@ -4877,6 +5207,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "束缚类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入束缚状态。",
@@ -4901,6 +5234,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "一击必杀类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入昏厥。命中率固定为30%。\n不会击中冰属性的对手。\n由冰属性以外的宝可梦使用时，命中率会变为20%。",
@@ -4925,6 +5261,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手全体",
    "targetEn": "All Opponents",
    "description": "有30%的机率会让对手的命中率降低1阶。",
@@ -4952,6 +5289,9 @@
    ],
    "tagsEn": [
     "Ball & Bomb"
+   ],
+   "effectTags": [
+    "连续攻击类"
    ],
    "target": "对手",
    "targetEn": "Single Target",
@@ -4981,6 +5321,9 @@
    "tagsEn": [
     "Slicing"
    ],
+   "effectTags": [
+    "必定命中类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "必定会命中对手。",
@@ -5005,6 +5348,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "连续攻击类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会连续攻击2～5次。",
@@ -5029,6 +5375,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的防御提高2阶。",
@@ -5053,6 +5400,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "无法逃走类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入无法逃走状态。",
@@ -5081,6 +5431,7 @@
    "tagsEn": [
     "Sound-Based"
    ],
+   "effectTags": [],
    "target": "我方全体",
    "targetEn": "All Allies",
    "description": "会让自己和同伴的攻击提高1阶。",
@@ -5109,6 +5460,7 @@
    "tagsEn": [
     "Slicing"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "",
@@ -5133,6 +5485,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "停摆类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "在使用后的下一回合，\n自己会陷入反作用力状态。",
@@ -5157,6 +5512,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的攻击、防御提高1阶。",
@@ -5181,6 +5537,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "蓄力类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会在使用的回合变为空中状态，\n并在下一回合进行攻击。\n有30%的机率会让对手陷入麻痹状态。",
@@ -5205,6 +5564,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的速度降低1阶。",
@@ -5229,6 +5589,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "若自己没有携带道具，\n则会夺走对手的道具。",
@@ -5253,6 +5614,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "反伤类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "自己也会受到给予的伤害的1/3。\n有10%的机率会让对手陷入麻痹状态。",
@@ -5277,6 +5641,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的特攻、特防提高1阶。",
@@ -5304,6 +5669,9 @@
    ],
    "tagsEn": [
     "Slicing"
+   ],
+   "effectTags": [
+    "要害类"
    ],
    "target": "对手",
    "targetEn": "Single Target",
@@ -5333,6 +5701,7 @@
    "tagsEn": [
     "Dance"
    ],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的攻击、速度提高1阶。",
@@ -5360,6 +5729,9 @@
    ],
    "tagsEn": [
     "Ball & Bomb"
+   ],
+   "effectTags": [
+    "连续攻击类"
    ],
    "target": "对手",
    "targetEn": "Single Target",
@@ -5389,6 +5761,9 @@
    "tagsEn": [
     "Pulse"
    ],
+   "effectTags": [
+    "混乱类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有20%的机率会让对手陷入混乱状态。",
@@ -5417,6 +5792,7 @@
    "tagsEn": [
     "Healing"
    ],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的HP回复最大HP的1/2。\n由飞行属性使用时，\n在此回合内将不再是飞行属性。",
@@ -5441,6 +5817,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "整个场地",
    "targetEn": "Entire Field",
    "description": "在5回合内，\n会让整个场地变为重力状态。",
@@ -5468,6 +5845,9 @@
    ],
    "tagsEn": [
     "Punching"
+   ],
+   "effectTags": [
+    "自降能力类"
    ],
    "target": "对手",
    "targetEn": "Single Target",
@@ -5497,6 +5877,7 @@
    "tagsEn": [
     "Ball & Bomb"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "自己的速度比对手越低，威力就会越大。\n威力为1～150。",
@@ -5525,6 +5906,7 @@
    "tagsEn": [
     "Healing"
    ],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "虽然自己会陷入昏厥，\n但会完全回复接下来我方派出的\n宝可梦的HP，并治愈其异常状态。",
@@ -5549,6 +5931,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "先制类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会解除守住、看穿等效果并进行攻击。",
@@ -5573,6 +5958,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "若对手有携带树果，\n则会代替对手吃掉该树果，\n并由自己获得其效果。",
@@ -5601,6 +5987,7 @@
    "tagsEn": [
     "Wind"
    ],
+   "effectTags": [],
    "target": "我方场地",
    "targetEn": "User’s Side",
    "description": "在4回合内，\n会让我方场地变为顺风状态。",
@@ -5625,6 +6012,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "我方",
    "targetEn": "Single Ally",
    "description": "会让自己或同伴的\n攻击、防御、特攻、特防、速度、\n命中率、闪避率之中的1种能力提高2阶。",
@@ -5649,6 +6037,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "反弹伤害类"
+   ],
    "target": "特殊",
    "targetEn": "Varies",
    "description": "会将在使用的回合受到的来自对手的\n招式的伤害变为1.5倍返还给对手。",
@@ -5673,6 +6064,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "折返类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "攻击后，会和同行队伍中的\n其他宝可梦进行替换。",
@@ -5697,6 +6091,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "自降能力类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让自己的防御、特防降低1阶。",
@@ -5721,6 +6118,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "在对手之后进行攻击时，\n威力会变为2倍。",
@@ -5745,6 +6143,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "在使用的回合内，\n若对手已经受到伤害，\n则威力会变为2倍。",
@@ -5769,6 +6168,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "威力和效果会根据\n携带的道具而改变。\n使用后道具就会消失。",
@@ -5793,6 +6193,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "自己会变为攻防转换状态。",
@@ -5817,6 +6218,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手变为无特性状态。",
@@ -5841,6 +6243,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会使出最后被使用的招式。\n若没有被使用过的招式，则会失败。",
@@ -5865,6 +6268,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会将自己的攻击、特攻的能力变化和\n对手的攻击、特攻的能力变化互换。",
@@ -5889,6 +6293,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会将自己的防御、特防的能力变化和\n对手的防御、特防的能力变化互换。",
@@ -5913,6 +6318,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "若没有将其他已学会的招式\n全部使用过，则会失败。",
@@ -5937,6 +6343,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的特性变为不眠。",
@@ -5961,6 +6368,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "先制类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "此招式必须在对手已经选择了攻击，\n且对手在使用此招式的回合内还没有\n进行攻击时使出，否则会失败。",
@@ -5985,6 +6395,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "撒钉类"
+   ],
    "target": "对手场地",
    "targetEn": "Opponent’s Side",
    "description": "会让对手的场地变为毒菱状态。",
@@ -6009,6 +6422,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "自己会变为水流环状态。",
@@ -6033,6 +6447,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "自己会变为电磁飘浮状态。",
@@ -6057,6 +6472,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "反伤类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "自己也会受到给予的伤害的1/3。\n有10%的机率会让对手陷入灼伤状态。\n使用后会治愈自己的冰冻状态。",
@@ -6087,6 +6505,9 @@
     "Ball & Bomb",
     "Pulse"
    ],
+   "effectTags": [
+    "必定命中类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "必定会命中对手。",
@@ -6111,6 +6532,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的速度提高2阶。",
@@ -6135,6 +6557,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有30%的机率会让对手陷入中毒状态。",
@@ -6162,6 +6585,9 @@
    ],
    "tagsEn": [
     "Pulse"
+   ],
+   "effectTags": [
+    "畏缩类"
    ],
    "target": "对手",
    "targetEn": "Single Target",
@@ -6191,6 +6617,9 @@
    "tagsEn": [
     "Slicing"
    ],
+   "effectTags": [
+    "要害类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会以易中要害+1来进行攻击。",
@@ -6215,6 +6644,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "",
@@ -6243,6 +6673,7 @@
    "tagsEn": [
     "Ball & Bomb"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "",
@@ -6270,6 +6701,9 @@
    ],
    "tagsEn": [
     "Slicing"
+   ],
+   "effectTags": [
+    "畏缩类"
    ],
    "target": "对手",
    "targetEn": "Single Target",
@@ -6299,6 +6733,7 @@
    "tagsEn": [
     "Slicing"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "",
@@ -6327,6 +6762,7 @@
    "tagsEn": [
     "Sound-Based"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有10%的机率会让对手的特防降低1阶。",
@@ -6355,6 +6791,7 @@
    "tagsEn": [
     "Pulse"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "",
@@ -6379,6 +6816,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "畏缩类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有20%的机率会让对手畏缩。\n对变小状态的对手的\n威力会变为2倍，且必定会命中。",
@@ -6403,6 +6843,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "",
@@ -6433,6 +6874,7 @@
     "Punching",
     "Healing"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让自己的HP回复\n给予对手伤害的1/2。",
@@ -6457,6 +6899,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "先制类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "",
@@ -6485,6 +6930,7 @@
    "tagsEn": [
     "Ball & Bomb"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有10%的机率会让对手的特防降低1阶。",
@@ -6513,6 +6959,7 @@
    "tagsEn": [
     "Ball & Bomb"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有10%的机率会让对手的特防降低1阶。",
@@ -6537,6 +6984,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "反伤类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "自己也会受到给予的伤害的1/3。",
@@ -6561,6 +7011,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有10%的机率会让对手的特防降低1阶。",
@@ -6585,6 +7036,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会将对手和自己携带的道具互换。",
@@ -6609,6 +7061,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "停摆类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "在使用后的下一回合，\n自己会陷入反作用力状态。",
@@ -6633,6 +7088,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的特攻提高2阶。",
@@ -6661,6 +7117,9 @@
    "tagsEn": [
     "Punching"
    ],
+   "effectTags": [
+    "先制类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "",
@@ -6685,6 +7144,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "若在使用此招式的回合受到来自对手的\n招式的伤害，则威力会变为2倍。",
@@ -6709,6 +7169,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "先制类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "",
@@ -6736,6 +7199,9 @@
    ],
    "tagsEn": [
     "Slicing"
+   ],
+   "effectTags": [
+    "要害类"
    ],
    "target": "对手",
    "targetEn": "Single Target",
@@ -6765,6 +7231,9 @@
    "tagsEn": [
     "Biting"
    ],
+   "effectTags": [
+    "畏缩类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有10%的机率会让对手陷入麻痹状态。\n有10%的机率会让对手畏缩。",
@@ -6792,6 +7261,9 @@
    ],
    "tagsEn": [
     "Biting"
+   ],
+   "effectTags": [
+    "畏缩类"
    ],
    "target": "对手",
    "targetEn": "Single Target",
@@ -6821,6 +7293,9 @@
    "tagsEn": [
     "Biting"
    ],
+   "effectTags": [
+    "畏缩类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有10%的机率会让对手陷入灼伤状态。\n有10%的机率会让对手畏缩。",
@@ -6845,6 +7320,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "先制类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "",
@@ -6873,6 +7351,9 @@
    "tagsEn": [
     "Slicing"
    ],
+   "effectTags": [
+    "要害类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会以易中要害+1来进行攻击。",
@@ -6897,6 +7378,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "畏缩类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有20%的机率会让对手畏缩。",
@@ -6921,6 +7405,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有10%的机率会让对手的特防降低1阶。",
@@ -6945,6 +7430,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "清钉拆墙类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的闪避率降低1阶。\n会解除反射壁、撒菱、神秘守护、\n场地等状态。",
@@ -6969,6 +7457,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "整个场地",
    "targetEn": "Entire Field",
    "description": "在5回合内，\n会让整个场地变为戏法空间状态。",
@@ -6993,6 +7482,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "自降能力类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让自己的特攻降低2阶。",
@@ -7017,6 +7509,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "全体",
    "targetEn": "All Pokémon",
    "description": "有30%的机率会让对手陷入麻痹状态。",
@@ -7041,6 +7534,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "全体",
    "targetEn": "All Pokémon",
    "description": "有30%的机率会让对手陷入灼伤状态。",
@@ -7065,6 +7559,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "自降能力类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让自己的特攻降低2阶。",
@@ -7089,6 +7586,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "",
@@ -7116,6 +7614,9 @@
    ],
    "tagsEn": [
     "Ball & Bomb"
+   ],
+   "effectTags": [
+    "停摆类"
    ],
    "target": "对手",
    "targetEn": "Single Target",
@@ -7145,6 +7646,9 @@
    "tagsEn": [
     "Slicing"
    ],
+   "effectTags": [
+    "要害类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有10%的机率会让对手陷入中毒状态。\n会以易中要害+1进行攻击。",
@@ -7169,6 +7673,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有30%的机率会让对手陷入中毒状态。",
@@ -7193,6 +7698,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "畏缩类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有20%的机率会让对手畏缩。",
@@ -7217,6 +7725,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "要害类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会以易中要害+1来进行攻击。",
@@ -7241,6 +7752,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "撒钉类"
+   ],
    "target": "对手场地",
    "targetEn": "Opponent’s Side",
    "description": "会让对手的场地变为隐形岩状态。",
@@ -7265,6 +7779,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "对手越重，威力就会越大。\n威力为20～120。",
@@ -7289,6 +7804,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "若对手有携带树果，\n则会代替对手吃掉该树果，\n并由自己获得其效果。",
@@ -7313,6 +7829,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有70%的机率会让自己的特攻提高1阶。",
@@ -7337,6 +7854,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "反伤类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "自己也会受到给予的伤害的1/3。",
@@ -7361,6 +7881,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "先制类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "",
@@ -7385,6 +7908,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "反伤类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "自己也会受到给予的伤害的1/2。",
@@ -7409,6 +7935,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "连续攻击类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会连续攻击2次。",
@@ -7433,6 +7962,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "对手的剩余HP越多，威力就会越大。\n威力为1～120。",
@@ -7458,6 +7988,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "束缚类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入束缚状态。",
@@ -7483,6 +8016,10 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "守护类",
+    "先制类"
+   ],
    "target": "我方场地",
    "targetEn": "User’s Side",
    "description": "在使用的回合内，\n会在击中我方所有宝可梦的招式中\n守护自己和同伴。",
@@ -7507,6 +8044,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会将自己和对手的\n防御的数值和特防的数值相加，\n并各分1/2。",
@@ -7531,6 +8069,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会将自己和对手的\n攻击的数值和特攻的数值相加，\n并各分1/2。",
@@ -7555,6 +8094,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "整个场地",
    "targetEn": "Entire Field",
    "description": "在5回合内，\n会让整个场地变为奇妙空间状态。",
@@ -7579,6 +8119,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "此招式虽然为特殊招式，\n但会以对手的防御来计算伤害。",
@@ -7603,6 +8144,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "若对手为中毒、剧毒状态，\n则威力会变为2倍。",
@@ -7631,6 +8173,9 @@
    "tagsEn": [
     "Powder"
    ],
+   "effectTags": [
+    "先制类"
+   ],
    "target": "自己",
    "targetEn": "Self",
    "description": "对手的招式全部会由自己承受。\n只对需要选择对手的招式有效。\n对草属性的宝可梦将无效。",
@@ -7655,6 +8200,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "整个场地",
    "targetEn": "Entire Field",
    "description": "在5回合内，\n会让整个场地变为魔法空间状态。",
@@ -7679,6 +8225,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让不在地面上的对手变为落地状态。\n也会击中空中状态的对手。",
@@ -7703,6 +8250,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "要害类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "必定会击中要害。",
@@ -7727,6 +8277,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "全体",
    "targetEn": "All Pokémon",
    "description": "有10%的机率会让对手陷入中毒状态。",
@@ -7755,6 +8306,7 @@
    "tagsEn": [
     "Dance"
    ],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的特攻、特防、速度提高1阶。",
@@ -7779,6 +8331,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "自己比对手越重，威力就会越大。\n威力为40～120。\n对变小状态的对手的\n威力会变为2倍，且必定会命中。",
@@ -7807,6 +8360,7 @@
    "tagsEn": [
     "Ball & Bomb"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "自己的速度比对手越高，威力就会越大。\n威力为40～150。",
@@ -7831,6 +8385,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "属性改造类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的属性变为水属性。",
@@ -7855,6 +8412,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让自己的速度提高1阶。",
@@ -7879,6 +8437,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的攻击、防御、命中率提高1阶。",
@@ -7903,6 +8462,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的速度降低1阶。",
@@ -7931,6 +8491,7 @@
    "tagsEn": [
     "Ball & Bomb"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的特防降低2阶。",
@@ -7955,6 +8516,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会以对手的攻击的数值\n而不是自己的攻击的数值来决定伤害。",
@@ -7979,6 +8541,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的特性变为单纯。",
@@ -8003,6 +8566,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的特性变为和自己相同的特性。",
@@ -8027,6 +8591,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的行动紧接在\n自己的行动之后。",
@@ -8055,6 +8620,7 @@
    "tagsEn": [
     "Sound-Based"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "在同一回合有复数的宝可梦使用此招式时，\n在第1只使出后，第2只及以后会紧接着使出。\n第2只及以后的威力会变为2倍。",
@@ -8079,6 +8645,10 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "必定命中类",
+    "能力重置类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的能力变化复原。\n必定会命中对手。",
@@ -8103,6 +8673,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "自己的能力变化每提高1阶，\n此招式的威力就会提高20。",
@@ -8127,6 +8698,10 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "守护类",
+    "先制类"
+   ],
    "target": "我方场地",
    "targetEn": "User’s Side",
    "description": "在使用的回合内，\n会保护自己和同伴不受先制招式影响。",
@@ -8151,6 +8726,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "先制类"
+   ],
    "target": "自己",
    "targetEn": "Self",
    "description": "会将自己和同伴的位置互换。\n连续使用时，成功率会变为\n上次使用时的1/3。",
@@ -8175,6 +8753,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有30%的机率会让对手陷入灼伤状态。\n会治愈对手的冰冻状态。\n使用后会治愈自己的冰冻状态。",
@@ -8199,6 +8778,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "自降能力类"
+   ],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的防御、特防降低1阶，\n攻击、特攻、速度提高2阶。",
@@ -8229,6 +8811,7 @@
     "Pulse",
     "Healing"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的HP回复最大HP的1/2。",
@@ -8253,6 +8836,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "对手为异常状态时，\n威力会变为2倍。",
@@ -8277,6 +8861,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的攻击提高1阶，\n速度提高2阶。",
@@ -8301,6 +8886,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "强制换人类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "若对手有后备宝可梦，\n则会让对手随机进行替换。",
@@ -8325,6 +8913,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的行动顺序\n变为该回合的最后。",
@@ -8349,6 +8938,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "若自己没有携带道具，\n则威力会变为2倍。",
@@ -8373,6 +8963,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "属性改造类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让自己的属性变为和对手相同的属性。",
@@ -8397,6 +8990,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "自己会陷入昏厥，\n且会给予相当于当时HP剩余量的伤害。",
@@ -8421,6 +9015,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入灼伤状态。",
@@ -8445,6 +9040,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "折返类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "攻击后，会和同行队伍中的\n其他宝可梦进行替换。",
@@ -8469,6 +9067,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手全体",
    "targetEn": "All Opponents",
    "description": "会让对手的特攻降低1阶。",
@@ -8493,6 +9092,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "全体",
    "targetEn": "All Pokémon",
    "description": "会让对手的速度降低1阶。\n青草场地状态时，\n威力会变为1/2。",
@@ -8517,6 +9117,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "要害类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "必定会击中要害。",
@@ -8541,6 +9144,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "强制换人类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "若对手有后备宝可梦，\n则会让对手随机进行替换。",
@@ -8565,6 +9171,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手全体",
    "targetEn": "All Opponents",
    "description": "会让对手的速度降低1阶。",
@@ -8589,6 +9196,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "反伤类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "自己也会受到给予的伤害的1/4。",
@@ -8613,6 +9223,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "要害类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会以易中要害+1来进行攻击。",
@@ -8641,6 +9254,7 @@
    "tagsEn": [
     "Healing"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让自己的HP回复\n给予对手伤害的1/2。",
@@ -8669,6 +9283,7 @@
    "tagsEn": [
     "Slicing"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会无视对手的能力变化给予伤害。",
@@ -8697,6 +9312,7 @@
    "tagsEn": [
     "Slicing"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有50%的机率会让对手的防御降低1阶。",
@@ -8721,6 +9337,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "自己比对手越重，威力就会越大。\n威力为40～120。\n对变小状态的对手的\n威力会变为2倍，且必定会命中。",
@@ -8745,6 +9362,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的防御提高3阶。",
@@ -8769,6 +9387,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有40%的机率会让对手的命中率降低1阶。",
@@ -8793,6 +9412,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "连续攻击类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会连续攻击2～5次。",
@@ -8820,6 +9442,9 @@
    ],
    "tagsEn": [
     "Wind"
+   ],
+   "effectTags": [
+    "混乱类"
    ],
    "target": "对手",
    "targetEn": "Single Target",
@@ -8849,6 +9474,7 @@
    "tagsEn": [
     "Dance"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有50%的机率会让自己的特攻提高1阶。",
@@ -8877,6 +9503,7 @@
    "tagsEn": [
     "Sound-Based"
    ],
+   "effectTags": [],
    "target": "对手全体",
    "targetEn": "All Opponents",
    "description": "会让对手的特攻降低1阶。",
@@ -8901,6 +9528,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "畏缩类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有30%的机率会让对手畏缩。",
@@ -8925,6 +9555,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会结合此招式的属性和飞行属性\n这2种属性的相克关系来决定伤害。\n对变小状态的对手的\n威力会变为2倍，且必定会命中。",
@@ -8949,6 +9580,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "若在战斗中没有吃树果，\n则此招式会失败。",
@@ -8973,6 +9605,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "撒钉类"
+   ],
    "target": "对手场地",
    "targetEn": "Opponent’s Side",
    "description": "会让对手的场地变为黏黏网状态。",
@@ -8997,6 +9632,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "用此招式打倒对手时，\n攻击会提高3阶。",
@@ -9021,6 +9657,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "蓄力类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会在使用的回合变为潜伏状态，\n并在下一回合进行攻击。\n会解除守住、看穿等效果并进行攻击。",
@@ -9045,6 +9684,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "属性改造类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入万圣夜状态。",
@@ -9073,6 +9715,7 @@
    "tagsEn": [
     "Sound-Based"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的攻击、特攻降低1阶。",
@@ -9101,6 +9744,7 @@
    "tagsEn": [
     "Healing"
    ],
+   "effectTags": [],
    "target": "全体",
    "targetEn": "All Pokémon",
    "description": "会让自己的HP回复\n给予对手伤害的1/2。",
@@ -9125,6 +9769,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "属性改造类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入森林咒术状态。",
@@ -9153,6 +9800,7 @@
    "tagsEn": [
     "Wind"
    ],
+   "effectTags": [],
    "target": "全体",
    "targetEn": "All Pokémon",
    "description": "",
@@ -9177,6 +9825,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "对水属性的对手也会效果绝佳。",
@@ -9205,6 +9854,9 @@
    "tagsEn": [
     "Sound-Based"
    ],
+   "effectTags": [
+    "折返类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的攻击、特攻降低1阶。\n自己会和同行队伍中的其他宝可梦进行替换。",
@@ -9229,6 +9881,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "能力重置类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的能力变化全部变为相反。",
@@ -9257,6 +9912,7 @@
    "tagsEn": [
     "Healing"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让自己的HP回复\n给予对手伤害的3/4。",
@@ -9281,6 +9937,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "场地类"
+   ],
    "target": "整个场地",
    "targetEn": "Entire Field",
    "description": "在5回合内，\n会让整个场地变为青草场地状态。",
@@ -9305,6 +9964,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "场地类"
+   ],
    "target": "整个场地",
    "targetEn": "Entire Field",
    "description": "在5回合内，\n会让整个场地变为薄雾场地状态。",
@@ -9329,6 +9991,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "若此招式在对手使出招式前命中，\n则在该回合，对手的招式会变为电属性。",
@@ -9353,6 +10016,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有10%的机率会让对手的攻击降低1阶。",
@@ -9377,6 +10041,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有10%的机率会让对手的特攻降低1阶。",
@@ -9405,6 +10070,7 @@
    "tagsEn": [
     "Sound-Based"
    ],
+   "effectTags": [],
    "target": "全体",
    "targetEn": "All Pokémon",
    "description": "",
@@ -9429,6 +10095,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "无法逃走类"
+   ],
    "target": "整个场地",
    "targetEn": "Entire Field",
    "description": "会让场上的所有宝可梦\n都陷入妖精之锁状态。",
@@ -9453,6 +10122,10 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "守护类",
+    "先制类"
+   ],
    "target": "自己",
    "targetEn": "Self",
    "description": "在使用的回合内，会在对手的招式中守护自己，\n且会让对自己使出接触类招式的对手的攻击降低1阶。\n会进行形态变化，变为盾牌形态。\n连续使用时，成功率会变为上次使用时的1/3。",
@@ -9477,6 +10150,10 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "连续攻击类",
+    "先制类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会连续攻击2～5次。",
@@ -9501,6 +10178,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的特攻降低1阶。",
@@ -9525,6 +10203,10 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "守护类",
+    "先制类"
+   ],
    "target": "自己",
    "targetEn": "Self",
    "description": "在使用的回合内，会在对手的招式中守护自己，\n且会给予对自己使出接触类招式的对手\n其最大HP的1/8的伤害。\n连续使用时，成功率会变为上次使用时的1/3。",
@@ -9549,6 +10231,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "我方",
    "targetEn": "Single Ally",
    "description": "会让同伴的特防提高1阶。",
@@ -9573,6 +10256,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的特攻降低2阶。",
@@ -9597,6 +10281,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "我方全体",
    "targetEn": "All Allies",
    "description": "会让特性为正电和负电的\n自己和同伴的防御、特防提高1阶。",
@@ -9621,6 +10306,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "场地类"
+   ],
    "target": "整个场地",
    "targetEn": "Entire Field",
    "description": "在5回合内，\n会让整个场地变为电气场地状态。",
@@ -9645,6 +10333,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手全体",
    "targetEn": "All Opponents",
    "description": "",
@@ -9669,6 +10358,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "先制类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的攻击降低1阶。",
@@ -9693,6 +10385,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入麻痹状态。",
@@ -9717,6 +10410,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "束缚类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入束缚状态。",
@@ -9741,6 +10437,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "反伤类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "自己也会受到给予的伤害的1/2。",
@@ -9765,6 +10464,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "先制类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "若不是出场后第一个使出的招式，\n则会失败。",
@@ -9789,6 +10491,10 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "守护类",
+    "先制类"
+   ],
    "target": "自己",
    "targetEn": "Self",
    "description": "在使用的回合内，会在对手的招式中守护自己。\n且会让对自己使出接触类招式的对手陷入中毒状态。\n连续使用时，成功率会变为上次使用时的1/3。",
@@ -9813,6 +10519,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "无法逃走类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入无法逃走状态。",
@@ -9837,6 +10546,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会无视对手的能力变化给予伤害。",
@@ -9865,6 +10575,7 @@
    "tagsEn": [
     "Sound-Based"
    ],
+   "effectTags": [],
    "target": "全体",
    "targetEn": "All Pokémon",
    "description": "会治愈对手的灼伤状态。",
@@ -9893,6 +10604,9 @@
    "tagsEn": [
     "Punching"
    ],
+   "effectTags": [
+    "自降能力类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让自己的速度降低1阶。",
@@ -9917,6 +10631,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "",
@@ -9945,6 +10660,7 @@
    "tagsEn": [
     "Healing"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让自己的HP回复\n相当于对手的攻击的数值。\n会让对手的攻击降低1阶。",
@@ -9973,6 +10689,9 @@
    "tagsEn": [
     "Slicing"
    ],
+   "effectTags": [
+    "蓄力类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会在使用的回合变为积蓄状态，\n并在下一回合进行攻击。\n若为大晴天状态，则不会变为积蓄状态，\n并能立即进行攻击。\n若为其他天气，则威力会变为1/2。",
@@ -9997,6 +10716,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的速度降低2阶。\n会让对手陷入中毒状态。",
@@ -10021,6 +10741,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入深渊突刺状态。",
@@ -10051,6 +10772,7 @@
     "Ball & Bomb",
     "Healing"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "对同伴使用时不会给予伤害，\n而是会让该同伴的HP\n回复其最大HP的1/2。",
@@ -10075,6 +10797,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "场地类"
+   ],
    "target": "整个场地",
    "targetEn": "Entire Field",
    "description": "在5回合内，\n会让整个场地变为精神场地状态。",
@@ -10099,6 +10824,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的攻击降低1阶。",
@@ -10123,6 +10849,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的防御降低1阶。",
@@ -10147,6 +10874,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "自己的能力变化每提高1阶，\n此招式的威力就会提高20。",
@@ -10171,6 +10899,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "属性改造类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "自己的火属性会消失。\n使用后会治愈自己的冰冻状态。\n若自己不是火属性，则会失败。",
@@ -10195,6 +10926,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会将自己和对手的速度互换。",
@@ -10219,6 +10951,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "必定命中类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "必定会命中对手。",
@@ -10243,6 +10978,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的攻击降低1阶。",
@@ -10267,6 +11003,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手再次使用\n最近一次使用的招式。",
@@ -10295,6 +11032,7 @@
    "tagsEn": [
     "Ball & Bomb"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "在使用招式前受到接触类招式影响时，\n会让该对手陷入灼伤状态。",
@@ -10323,6 +11061,9 @@
    "tagsEn": [
     "Sound-Based"
    ],
+   "effectTags": [
+    "自降能力类"
+   ],
    "target": "对手全体",
    "targetEn": "All Opponents",
    "description": "会让自己的防御降低1阶。",
@@ -10347,6 +11088,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "全体",
    "targetEn": "All Pokémon",
    "description": "",
@@ -10371,6 +11113,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "我方场地",
    "targetEn": "User’s Side",
    "description": "在5回合内，\n会让我方场地变为极光幕状态。\n只有在下雪状态时才能使用。",
@@ -10399,6 +11142,9 @@
    "tagsEn": [
     "Biting"
    ],
+   "effectTags": [
+    "清钉拆墙类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会解除对手场地的光墙、反射壁、\n极光幕状态并进行攻击。",
@@ -10423,6 +11169,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "若上一回合自己无法行动、\n招式落空或失败，\n则威力会变为2倍。",
@@ -10447,6 +11194,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "先制类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "",
@@ -10471,6 +11221,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有20%的机率会让对手的防御降低1阶。",
@@ -10495,6 +11246,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的攻击、特攻降低1阶。\n会无视对手的闪避率、守住等击中对手。",
@@ -10519,6 +11271,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "畏缩类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有30%的机率会让对手畏缩。",
@@ -10543,6 +11298,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "要害类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会无视具有吸引招式效果的\n特性或招式的影响。\n会以易中要害+1来进行攻击。",
@@ -10571,6 +11329,9 @@
    "tagsEn": [
     "Biting"
    ],
+   "effectTags": [
+    "无法逃走类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手和自己陷入紧咬不放状态。",
@@ -10595,6 +11356,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会吃掉携带的树果。\n会让自己的防御提高2阶。\n若没有携带树果，则无法使用此招式。",
@@ -10619,6 +11381,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "无法逃走类"
+   ],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的攻击、防御、特攻、特防、速度\n提高1阶。自己会变为无法逃走状态。\n每次出场只能使用1次。\n第2次及以后则会失败。",
@@ -10647,6 +11412,9 @@
    "tagsEn": [
     "Powder"
    ],
+   "effectTags": [
+    "属性改造类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的属性变为超能力属性。\n对草属性的宝可梦将无效。",
@@ -10671,6 +11439,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "连续攻击类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会连续攻击2次。\n若对手有2只宝可梦，\n则会对它们各进行1次攻击。",
@@ -10695,6 +11466,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "全体",
    "targetEn": "All Pokémon",
    "description": "场上的所有宝可梦都会\n吃掉并使用各自携带的树果。",
@@ -10719,6 +11491,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "无法逃走类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入\n无法逃走状态和蛸固状态。",
@@ -10743,6 +11518,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "清钉拆墙类"
+   ],
    "target": "整个场地",
    "targetEn": "Entire Field",
    "description": "会将我方和对手的场地状态互换。",
@@ -10773,6 +11551,7 @@
     "Sound-Based",
     "Dance"
    ],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的HP减少最大HP的1/3，\n自己的攻击、防御、特攻、特防、\n速度提高1阶。\n若剩余HP不足，则会失败。",
@@ -10797,6 +11576,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "此招式会以防御的数值而不是\n攻击的数值来决定伤害。",
@@ -10821,6 +11601,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的攻击、特攻提高2阶。",
@@ -10845,6 +11626,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的速度降低1阶。",
@@ -10869,6 +11651,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "束缚类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入束缚状态。",
@@ -10897,6 +11682,7 @@
    "tagsEn": [
     "Ball & Bomb"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有10%的机率会让对手陷入灼伤状态。\n使用后会治愈自己的冰冻状态。",
@@ -10921,6 +11707,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让自己的速度提高1阶。\n招式的属性会随莫鲁贝可的形态而改变。",
@@ -10945,6 +11732,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手全体",
    "targetEn": "All Opponents",
    "description": "会让对手的攻击降低1阶。",
@@ -10973,6 +11761,7 @@
    "tagsEn": [
     "Sound-Based"
    ],
+   "effectTags": [],
    "target": "对手全体",
    "targetEn": "All Opponents",
    "description": "",
@@ -10997,6 +11786,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的特防降低1阶。",
@@ -11021,6 +11811,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的防御降低1阶。\n若为重力状态，则威力会变为1.5倍。",
@@ -11045,6 +11836,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的特攻降低1阶。",
@@ -11073,6 +11865,7 @@
    "tagsEn": [
     "Healing"
    ],
+   "effectTags": [],
    "target": "我方全体",
    "targetEn": "All Allies",
    "description": "会让自己和同伴的HP\n回复各自最大HP的1/4。",
@@ -11097,6 +11890,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "停摆类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "在使用后的下一回合，\n自己会陷入反作用力状态。",
@@ -11121,6 +11917,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "反伤类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "攻击后，会受到自己\n最大HP的1/2的伤害。",
@@ -11145,6 +11944,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "场地利用类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "若受到精神场地状态的效果影响，\n则威力会变为1.5倍，\n且会攻击全体对手。",
@@ -11169,6 +11971,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "场地利用类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "若场上没有场地，则会失败。\n会解除场地。",
@@ -11193,6 +11998,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "连续攻击类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会连续攻击2～5次。\n会让自己的防御降低1阶，\n速度提高1阶。",
@@ -11217,6 +12025,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "蓄力类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会在使用的回合变为积蓄状态，\n并在下一回合进行攻击。\n在使用的回合会让自己的特攻提高1阶。",
@@ -11241,6 +12052,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有20%的机率会让对手陷入中毒状态。\n若作为物理招式的伤害更大，\n则会变为物理招式。",
@@ -11269,6 +12081,9 @@
    "tagsEn": [
     "Explosive"
    ],
+   "effectTags": [
+    "场地利用类"
+   ],
    "target": "全体",
    "targetEn": "All Pokémon",
    "description": "使用后自己会陷入昏厥。\n若受到薄雾场地状态的效果影响，\n则威力会变为1.5倍。",
@@ -11293,6 +12108,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "场地利用类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "若受到青草场地状态的效果影响，\n则会变为优先度+1。",
@@ -11317,6 +12135,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "场地利用类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "若对手受到电气场地状态的效果影响，\n则威力会变为2倍。",
@@ -11345,6 +12166,9 @@
    "tagsEn": [
     "Pulse"
    ],
+   "effectTags": [
+    "场地利用类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "若自己受到场地的效果影响，\n则威力会变为2倍。\n属性会根据场地的种类而改变。",
@@ -11369,6 +12193,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的特攻降低1阶。",
@@ -11393,6 +12218,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手全体",
    "targetEn": "All Opponents",
    "description": "若在使用的回合对手的能力有所提高，\n则会让对手陷入灼伤状态。",
@@ -11417,6 +12243,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "若在使用的回合自己的能力有所降低，\n则威力会变为2倍。",
@@ -11441,6 +12268,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "若对手没有携带道具，则会失败。",
@@ -11465,6 +12293,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "全体",
    "targetEn": "All Pokémon",
    "description": "会让自己以外的场上的所有宝可梦\n失去携带的道具。",
@@ -11489,6 +12318,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "我方",
    "targetEn": "Single Ally",
    "description": "会让同伴的攻击、防御提高1阶。",
@@ -11513,6 +12343,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "折返类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "攻击后，会和同行队伍中的\n其他宝可梦进行替换。",
@@ -11537,6 +12370,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "连续攻击类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会连续进行3次攻击，第1次的威力为20，\n第2次的威力为40，第3次的威力为60。\n途中招式落空时，攻击会结束。",
@@ -11561,6 +12397,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "连续攻击类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会连续攻击2次。",
@@ -11585,6 +12424,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有30%的机率会让对手陷入灼伤状态。\n会治愈对手的冰冻状态。\n使用后会治愈自己的冰冻状态。",
@@ -11609,6 +12449,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "束缚类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入束缚状态。",
@@ -11634,6 +12477,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手全体",
    "targetEn": "All Opponents",
    "description": "自己的剩余HP越少，威力就会越小。\n威力为1～150。",
@@ -11663,6 +12507,7 @@
    "tagsEn": [
     "Sound-Based"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手最后使用的招式的PP减少3。",
@@ -11691,6 +12536,7 @@
    "tagsEn": [
     "Slicing"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有30%的机率会让对手陷入\n中毒、麻痹、睡眠之中的一种状态。",
@@ -11715,6 +12561,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让自己的防御提高1阶。",
@@ -11743,6 +12590,9 @@
    "tagsEn": [
     "Slicing"
    ],
+   "effectTags": [
+    "撒钉类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的场地变为隐形岩状态。",
@@ -11767,6 +12617,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "大闹类"
+   ],
    "target": "对手随机",
    "targetEn": "Random Opponent",
    "description": "自己会变为大闹状态。",
@@ -11791,6 +12644,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "反伤类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "自己也会受到给予的伤害的1/3。",
@@ -11815,6 +12671,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "畏缩类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有30%的机率会让对手畏缩。",
@@ -11843,6 +12702,9 @@
    "tagsEn": [
     "Punching"
    ],
+   "effectTags": [
+    "自降能力类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让自己的防御、特防降低1阶。",
@@ -11867,6 +12729,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有50%的机率会让对手陷入中毒状态。\n若对手为中毒、剧毒状态，\n则威力会变为2倍。",
@@ -11891,6 +12754,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的攻击降低1阶。",
@@ -11915,6 +12779,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的防御提高2阶。",
@@ -11939,6 +12804,10 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "要害类",
+    "畏缩类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有50%的机率会让对手的防御降低1阶。\n有30%的机率会让对手畏缩。\n会以易中要害+1进行攻击。",
@@ -11963,6 +12832,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有30%的机率会让对手陷入灼伤状态。\n对手为异常状态时，威力会变为2倍。",
@@ -11991,6 +12861,9 @@
    "tagsEn": [
     "Slicing"
    ],
+   "effectTags": [
+    "撒钉类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的场地变为撒菱状态。",
@@ -12015,6 +12888,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "混乱类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有30%的机率会让对手陷入混乱状态。\n落空或失败时，会受到自己\n最大HP的1/2的伤害。",
@@ -12039,6 +12915,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "每有1只同行队伍中的宝可梦陷入昏厥，\n威力就会提高50。",
@@ -12063,6 +12940,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的特防降低2阶。",
@@ -12087,6 +12965,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让自己的攻击、防御、速度之中的\n一种能力提高1阶。提高的能力会\n根据吞下的米立龙的形态而改变。",
@@ -12116,6 +12995,9 @@
    "tagsEn": [
     "Punching"
    ],
+   "effectTags": [
+    "先制类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "",
@@ -12140,6 +13022,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的防御降低2阶，\n攻击提高2阶。",
@@ -12168,6 +13051,9 @@
    "tagsEn": [
     "Slicing"
    ],
+   "effectTags": [
+    "连续攻击类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "连续进行1～10次攻击。\n途中招式落空时，攻击会结束。",
@@ -12192,6 +13078,10 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "清钉拆墙类",
+    "场地利用类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会解除场地。",
@@ -12216,6 +13106,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "直到自己下次行动为止，\n自己会陷入无防备状态。",
@@ -12244,6 +13135,7 @@
    "tagsEn": [
     "Healing"
    ],
+   "effectTags": [],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让同行队伍中陷入昏厥的宝可梦\n以最大HP1/2的状态复活。",
@@ -12268,6 +13160,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "持续伤害类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手陷入盐腌状态。",
@@ -12292,6 +13187,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "清钉拆墙类"
+   ],
    "target": "对手全体",
    "targetEn": "All Opponents",
    "description": "会解除自己的束缚、寄生种子状态，\n以及我方场地的撒菱、毒菱、\n黏黏网、隐形岩状态。\n会让对手陷入中毒状态。",
@@ -12316,6 +13214,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让自己和同伴的特性\n变为和对手相同的特性。",
@@ -12345,6 +13244,9 @@
    "tagsEn": [
     "Slicing"
    ],
+   "effectTags": [
+    "必定命中类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "必定会命中对手。",
@@ -12369,6 +13271,10 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "要害类",
+    "必定命中类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "必定会命中对手。\n必定会击中要害。",
@@ -12397,6 +13303,7 @@
    "tagsEn": [
     "Sound-Based"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让自己的特攻提高1阶。",
@@ -12425,6 +13332,7 @@
    "tagsEn": [
     "Dance"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让自己的速度提高1阶。",
@@ -12449,6 +13357,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "清钉拆墙类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "招式的属性会根据自己的形态而改变。\n会解除对手场地的光墙、反射壁、\n极光幕状态并进行攻击。",
@@ -12473,6 +13384,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "自降能力类"
+   ],
    "target": "对手全体",
    "targetEn": "All Opponents",
    "description": "会让自己的特攻降低2阶。",
@@ -12497,6 +13411,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "折返类"
+   ],
    "target": "自己",
    "targetEn": "Self",
    "description": "会让自己的HP减少最大HP的1/2\n并制造替身。\n之后会和同行队伍中的其他宝可梦进行替换。\n替身会代替自己承受招式。\n受到相当于最大HP的1/4的伤害时会消失。",
@@ -12521,6 +13438,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "折返类"
+   ],
    "target": "整个场地",
    "targetEn": "Entire Field",
    "description": "在5回合内会变为下雪状态。\n会和同行队伍中的其他宝可梦进行替换。",
@@ -12545,6 +13465,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "清钉拆墙类"
+   ],
    "target": "自己",
    "targetEn": "Self",
    "description": "会解除整个场地的黏黏网、隐形岩、\n替身、撒菱、毒菱状态。\n会让自己的攻击、速度提高1阶。",
@@ -12569,6 +13492,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "天气类"
+   ],
    "target": "整个场地",
    "targetEn": "Entire Field",
    "description": "在5回合内会变为下雪状态。",
@@ -12593,6 +13519,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的速度降低1阶。",
@@ -12617,6 +13544,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让自己的速度提高1阶。",
@@ -12641,6 +13569,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手的攻击降低1阶。",
@@ -12665,6 +13594,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "连续攻击类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会连续攻击2次。",
@@ -12693,6 +13625,7 @@
    "tagsEn": [
     "Punching"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "每当受到招式的伤害，\n威力都会提高50。最大威力为350。\n回到同行队伍后，威力会复原。",
@@ -12717,6 +13650,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "自降能力类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让自己的防御、特防降低1阶。",
@@ -12747,6 +13683,7 @@
     "Slicing",
     "Healing"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让自己的HP回复\n给予对手伤害的1/2。",
@@ -12775,6 +13712,9 @@
    "tagsEn": [
     "Punching"
    ],
+   "effectTags": [
+    "属性改造类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "自己的电属性会消失。\n若自己不是电属性，则会失败。",
@@ -12799,6 +13739,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "此招式无法连续使出2次。",
@@ -12823,6 +13764,9 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "反弹伤害类"
+   ],
    "target": "特殊",
    "targetEn": "Varies",
    "description": "会将在使用的回合受到的来自对手的\n招式的伤害变为1.5倍返还给对手。",
@@ -12850,6 +13794,9 @@
    ],
    "tagsEn": [
     "Slicing"
+   ],
+   "effectTags": [
+    "要害类"
    ],
    "target": "对手",
    "targetEn": "Single Target",
@@ -12879,6 +13826,7 @@
    "tagsEn": [
     "Healing"
    ],
+   "effectTags": [],
    "target": "对手全体",
    "targetEn": "All Opponents",
    "description": "会让自己的HP回复\n给予对手伤害的1/2。\n有20%的机率会让对手陷入灼伤状态。",
@@ -12907,6 +13855,9 @@
    "tagsEn": [
     "Ball & Bomb"
    ],
+   "effectTags": [
+    "持续伤害类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "在3回合内，\n会让对手陷入满身糖状态。",
@@ -12931,6 +13882,9 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "蓄力类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会在使用的回合变为积蓄状态，\n并在下一回合进行攻击。\n若为下雨状态，则不会变为积蓄状态，\n并能立即进行攻击。\n在使用的回合，会让自己的特攻提高1阶。",
@@ -12955,6 +13909,7 @@
    "contact": false,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "有30%的机率会让威力变为2倍。",
@@ -12979,6 +13934,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "对手的剩余HP越多，威力就会越大。\n威力为1～100。",
@@ -13007,6 +13963,7 @@
    "tagsEn": [
     "Sound-Based"
    ],
+   "effectTags": [],
    "target": "我方",
    "targetEn": "Single Ally",
    "description": "会让同伴变为易中要害状态。\n为龙属性时+2，\n为其他属性时+1。",
@@ -13035,6 +13992,9 @@
    "tagsEn": [
     "Sound-Based"
    ],
+   "effectTags": [
+    "混乱类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "在使用的回合内，\n若对手的能力有所提高，\n则会让对手陷入混乱状态。",
@@ -13059,6 +14019,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "若上一回合自己无法行动、\n招式落空或失败，\n则威力会变为2倍。",
@@ -13083,6 +14044,7 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "落空或失败时，会受到自己\n最大HP的1/2的伤害。\n对变小状态的对手的\n威力会变为2倍，且必定会命中。",
@@ -13111,6 +14073,7 @@
    "tagsEn": [
     "Sound-Based"
    ],
+   "effectTags": [],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "在2回合内，\n会让对手陷入回复封锁状态。",
@@ -13135,6 +14098,10 @@
    "contact": true,
    "tags": [],
    "tagsEn": [],
+   "effectTags": [
+    "畏缩类",
+    "先制类"
+   ],
    "target": "对手",
    "targetEn": "Single Target",
    "description": "会让对手畏缩。\n此招式必须在对手已经选择了可抢先攻击的招式，\n且对手在使用此招式的回合内还没有\n进行攻击时使出，否则会失败。",

@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-04",
+  "note": "自建「效果分类」维护表。按 showdownId 归类，一个招式可属于多个类；新增招式要归类时往对应类的 moves 里加。rule 表示由脚本按字段自动计算，moves 留空。",
+  "classes": [
+    {
+      "id": "bind",
+      "name": "束缚类",
+      "nameEn": "Binding",
+      "description": "让对手陷入束缚状态，每回合持续受伤且无法替换。",
+      "moves": [
+        "Bind",
+        "Wrap",
+        "Fire Spin",
+        "Whirlpool",
+        "Sand Tomb",
+        "Magma Storm",
+        "Infestation",
+        "Snap Trap",
+        "Thunder Cage"
+      ]
+    },
+    {
+      "id": "trap",
+      "name": "无法逃走类",
+      "nameEn": "Trapping",
+      "description": "使对手（或全场）无法替换宝可梦。",
+      "moves": [
+        "Mean Look",
+        "Block",
+        "Spirit Shackle",
+        "Octolock",
+        "Jaw Lock",
+        "Fairy Lock",
+        "No Retreat"
+      ]
+    },
+    {
+      "id": "phaze",
+      "name": "强制换人类",
+      "nameEn": "Forced Switch",
+      "description": "强制对手随机替换宝可梦，可用来打断强化。",
+      "moves": [
+        "Whirlwind",
+        "Roar",
+        "Circle Throw",
+        "Dragon Tail"
+      ]
+    },
+    {
+      "id": "pivot",
+      "name": "折返类",
+      "nameEn": "Pivot",
+      "description": "使用后自己退场换人，保持进攻节奏。",
+      "moves": [
+        "Baton Pass",
+        "U-turn",
+        "Volt Switch",
+        "Flip Turn",
+        "Parting Shot",
+        "Shed Tail",
+        "Chilly Reception"
+      ]
+    },
+    {
+      "id": "hazard",
+      "name": "撒钉类",
+      "nameEn": "Entry Hazard",
+      "description": "在对手场地布下持续伤害的陷阱。",
+      "moves": [
+        "Spikes",
+        "Toxic Spikes",
+        "Stealth Rock",
+        "Sticky Web",
+        "Stone Axe",
+        "Ceaseless Edge"
+      ]
+    },
+    {
+      "id": "hazard-removal",
+      "name": "清钉拆墙类",
+      "nameEn": "Hazard Control",
+      "description": "清除场地陷阱或拆除光墙、反射壁。",
+      "moves": [
+        "Rapid Spin",
+        "Mortal Spin",
+        "Defog",
+        "Tidy Up",
+        "Court Change",
+        "Brick Break",
+        "Psychic Fangs",
+        "Raging Bull",
+        "Ice Spinner"
+      ]
+    },
+    {
+      "id": "recoil",
+      "name": "反伤类",
+      "nameEn": "Recoil",
+      "description": "命中后自己也会受到按伤害比例扣除的伤害。",
+      "moves": [
+        "Double-Edge",
+        "Volt Tackle",
+        "Flare Blitz",
+        "Brave Bird",
+        "Wood Hammer",
+        "Head Smash",
+        "Wild Charge",
+        "Light of Ruin",
+        "Wave Crash",
+        "Steel Beam"
+      ]
+    },
+    {
+      "id": "recharge",
+      "name": "停摆类",
+      "nameEn": "Recharge",
+      "description": "使用后下一回合无法行动。",
+      "moves": [
+        "Hyper Beam",
+        "Blast Burn",
+        "Hydro Cannon",
+        "Frenzy Plant",
+        "Giga Impact",
+        "Meteor Assault",
+        "Rock Wrecker"
+      ]
+    },
+    {
+      "id": "charge",
+      "name": "蓄力类",
+      "nameEn": "Charge Turn",
+      "description": "第一回合蓄力，第二回合才攻击。",
+      "moves": [
+        "Solar Beam",
+        "Sky Attack",
+        "Fly",
+        "Dig",
+        "Dive",
+        "Bounce",
+        "Phantom Force",
+        "Solar Blade",
+        "Meteor Beam",
+        "Electro Shot"
+      ]
+    },
+    {
+      "id": "multi-hit",
+      "name": "连续攻击类",
+      "nameEn": "Multi-Hit",
+      "description": "一回合内连续攻击 2 次以上。",
+      "moves": [
+        "Pin Missile",
+        "Bone Rush",
+        "Bullet Seed",
+        "Icicle Spear",
+        "Rock Blast",
+        "Tail Slap",
+        "Water Shuriken",
+        "Scale Shot",
+        "Double Hit",
+        "Dragon Darts",
+        "Dual Wingbeat",
+        "Twin Beam",
+        "Triple Axel",
+        "Population Bomb"
+      ]
+    },
+    {
+      "id": "protect",
+      "name": "守护类",
+      "nameEn": "Protection",
+      "description": "当回合挡下对手的攻击。",
+      "moves": [
+        "Protect",
+        "Detect",
+        "King's Shield",
+        "Spiky Shield",
+        "Baneful Bunker",
+        "Wide Guard",
+        "Quick Guard"
+      ]
+    },
+    {
+      "id": "ohko",
+      "name": "一击必杀类",
+      "nameEn": "OHKO",
+      "description": "命中即让对手陷入昏厥，命中率固定 30%。",
+      "moves": [
+        "Guillotine",
+        "Horn Drill",
+        "Fissure",
+        "Sheer Cold"
+      ]
+    },
+    {
+      "id": "rampage",
+      "name": "大闹类",
+      "nameEn": "Rampage",
+      "description": "连续攻击 2～3 回合，期间无法换招或换人。",
+      "moves": [
+        "Thrash",
+        "Petal Dance",
+        "Outrage",
+        "Raging Fury"
+      ]
+    },
+    {
+      "id": "weather",
+      "name": "天气类",
+      "nameEn": "Weather",
+      "description": "改变场上天气 5 回合。",
+      "moves": [
+        "Sunny Day",
+        "Rain Dance",
+        "Sandstorm",
+        "Snowscape"
+      ]
+    },
+    {
+      "id": "terrain",
+      "name": "场地类",
+      "nameEn": "Terrain",
+      "description": "改变场地状态 5 回合。",
+      "moves": [
+        "Grassy Terrain",
+        "Misty Terrain",
+        "Electric Terrain",
+        "Psychic Terrain"
+      ]
+    },
+    {
+      "id": "terrain-user",
+      "name": "场地利用类",
+      "nameEn": "Terrain Abuser",
+      "description": "威力或效果随场地状态变化。",
+      "moves": [
+        "Grassy Glide",
+        "Rising Voltage",
+        "Expanding Force",
+        "Terrain Pulse",
+        "Steel Roller",
+        "Misty Explosion",
+        "Ice Spinner"
+      ]
+    },
+    {
+      "id": "crit",
+      "name": "要害类",
+      "nameEn": "Critical",
+      "description": "容易击中要害，或必定击中要害。",
+      "moves": [
+        "Slash",
+        "Crabhammer",
+        "Cross Chop",
+        "Blaze Kick",
+        "Air Cutter",
+        "Leaf Blade",
+        "Night Slash",
+        "Psycho Cut",
+        "Shadow Claw",
+        "Stone Edge",
+        "Cross Poison",
+        "Drill Run",
+        "Aqua Cutter",
+        "Triple Arrows",
+        "Snipe Shot",
+        "Flower Trick",
+        "Frost Breath",
+        "Storm Throw"
+      ]
+    },
+    {
+      "id": "never-miss",
+      "name": "必定命中类",
+      "nameEn": "Never Miss",
+      "description": "无视命中判定，必定命中对手。",
+      "moves": [
+        "Shadow Punch",
+        "Aerial Ace",
+        "Aura Sphere",
+        "Smart Strike",
+        "Kowtow Cleave",
+        "Flower Trick",
+        "Clear Smog",
+        "Yawn"
+      ]
+    },
+    {
+      "id": "confuse",
+      "name": "混乱类",
+      "nameEn": "Confusion",
+      "description": "会让对手陷入混乱状态。",
+      "moves": [
+        "Confuse Ray",
+        "Sweet Kiss",
+        "Swagger",
+        "Dynamic Punch",
+        "Flatter",
+        "Teeter Dance",
+        "Water Pulse",
+        "Hurricane",
+        "Axe Kick",
+        "Alluring Voice"
+      ]
+    },
+    {
+      "id": "flinch",
+      "name": "畏缩类",
+      "nameEn": "Flinch",
+      "description": "有几率让对手畏缩，当回合无法行动。",
+      "moves": [
+        "Bite",
+        "Waterfall",
+        "Sky Attack",
+        "Rock Slide",
+        "Snore",
+        "Fake Out",
+        "Extrasensory",
+        "Dark Pulse",
+        "Air Slash",
+        "Dragon Rush",
+        "Thunder Fang",
+        "Ice Fang",
+        "Fire Fang",
+        "Zen Headbutt",
+        "Iron Head",
+        "Icicle Crash",
+        "Zing Zap",
+        "Mountain Gale",
+        "Triple Arrows",
+        "Upper Hand"
+      ]
+    },
+    {
+      "id": "self-drop",
+      "name": "自降能力类",
+      "nameEn": "Self-Debuff",
+      "description": "使用后自身能力下降，作为高威力的代价。",
+      "moves": [
+        "Superpower",
+        "Close Combat",
+        "Overheat",
+        "Draco Meteor",
+        "Leaf Storm",
+        "Make It Rain",
+        "Clanging Scales",
+        "Shell Smash",
+        "Armor Cannon",
+        "Hammer Arm",
+        "Ice Hammer",
+        "Headlong Rush"
+      ]
+    },
+    {
+      "id": "type-change",
+      "name": "属性改造类",
+      "nameEn": "Type Change",
+      "description": "改变自己或对手的属性。",
+      "moves": [
+        "Soak",
+        "Magic Powder",
+        "Forest's Curse",
+        "Trick-or-Treat",
+        "Conversion",
+        "Conversion 2",
+        "Reflect Type",
+        "Burn Up",
+        "Double Shock"
+      ]
+    },
+    {
+      "id": "stat-reset",
+      "name": "能力重置类",
+      "nameEn": "Stat Reset",
+      "description": "清除或反转场上的能力变化。",
+      "moves": [
+        "Haze",
+        "Clear Smog",
+        "Topsy-Turvy"
+      ]
+    },
+    {
+      "id": "bounce",
+      "name": "反弹伤害类",
+      "nameEn": "Bounce Back",
+      "description": "把受到的伤害按倍率返还给对手。",
+      "moves": [
+        "Counter",
+        "Mirror Coat",
+        "Metal Burst",
+        "Comeuppance"
+      ]
+    },
+    {
+      "id": "dot",
+      "name": "持续伤害类",
+      "nameEn": "Damage Over Time",
+      "description": "每回合持续扣血的状态。",
+      "moves": [
+        "Leech Seed",
+        "Curse",
+        "Salt Cure",
+        "Syrup Bomb"
+      ]
+    },
+    {
+      "id": "priority",
+      "name": "先制类",
+      "nameEn": "Priority",
+      "description": "优先度为 +1 以上，可以先手行动。",
+      "rule": "priority>0",
+      "moves": []
+    }
+  ]
+}
