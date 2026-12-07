@@ -15,43 +15,22 @@ function replaceExactlyOnce(source, before, after, label) {
 export function patchChampionsFieldAbilities(input) {
   let source = input.replace(/\r\n/g, '\n');
 
-  // Bring the Gen 9 Punk Rock rules into Champions for newly admitted sound
-  // moves (notably Overdrive). Retain the upstream fixed-point rounding.
-  source = replaceExactlyOnce(source,
-    "(attacker.hasAbility('Tough Claws') && move.flags.contact))) {",
-    "(attacker.hasAbility('Tough Claws') && move.flags.contact) || (attacker.hasAbility('Punk Rock') && move.flags.sound))) {",
-    'Punk Rock attacking sound boost');
-  source = replaceExactlyOnce(source,
-    "    if (defender.hasAbility('Solid Rock', 'Filter') && typeEffectiveness > 1) {",
-    "    if (defender.hasAbility('Punk Rock') && move.flags.sound) {\n        finalMods.push(2048);\n        desc.defenderAbility = defender.ability;\n    }\n    if (defender.hasAbility('Solid Rock', 'Filter') && typeEffectiveness > 1) {",
-    'Punk Rock defensive sound reduction');
-  source = replaceExactlyOnce(source,
-    "'Purifying Salt', 'Queenly Majesty', 'Sand Veil', 'Sap Sipper',",
-    "'Punk Rock', 'Purifying Salt', 'Queenly Majesty', 'Sand Veil', 'Sap Sipper',",
-    'Mold Breaker ignores defensive Punk Rock');
+  // Punk Rock (attacking + defensive, and Mold Breaker interaction), Steely
+  // Spirit self boost and Air Balloon Ground immunity are implemented by
+  // upstream as of @smogon/calc 0.12.0 (Champions M-D). Patching them again
+  // would double the fixed-point modifiers, so the local overrides that used
+  // to cover them have been dropped.
 
   // Terrain seed boosts are entered manually by the user in statStages.
   // Do not infer another stage from the selected item and terrain.
-  source = replaceExactlyOnce(source,
-    "    if (move.priority > 0 && field.hasTerrain('Psychic') && (0, util_2.isGrounded)(defender, field)) {",
-    "    if (move.hasType('Ground') && !move.named('Thousand Arrows') && !field.isGravity && defender.hasItem('Air Balloon')) {\n        desc.defenderItem = defender.item;\n        return result;\n    }\n    if (move.priority > 0 && field.hasTerrain('Psychic') && (0, util_2.isGrounded)(defender, field)) {",
-    'v18 Air Balloon Ground immunity');
-  source = replaceExactlyOnce(source,
-    "    if (attacker.item && move.hasType((0, items_1.getItemBoostType)(attacker.item))) {",
-    "    if (attacker.hasItem('Normal Gem') && move.hasType('Normal')) {\n        bpMods.push(5325);\n        desc.attackerItem = attacker.item;\n    }\n    else if (attacker.item && move.hasType((0, items_1.getItemBoostType)(attacker.item))) {",
-    'v18 Normal Gem power boost');
+  // Upstream now applies a generic "<type> Gem" 1.5x boost, which already
+  // covers Normal Gem, so the local Normal Gem override has been dropped.
 
   source = replaceExactlyOnce(
     source,
     "defender.hasAbility('Queenly Majesty', 'Armor Tail')",
     "defender.hasAbility('Queenly Majesty', 'Armor Tail', 'Dazzling')",
     'Dazzling priority protection',
-  );
-  source = replaceExactlyOnce(
-    source,
-    "(attacker.hasAbility('Strong Jaw') && move.flags.bite) ||\n        (attacker.hasAbility('Sharpness') && move.flags.slicing)) {",
-    "(attacker.hasAbility('Strong Jaw') && move.flags.bite) ||\n        (attacker.hasAbility('Steely Spirit') && move.hasType('Steel')) ||\n        (attacker.hasAbility('Sharpness') && move.flags.slicing)) {",
-    'Steely Spirit self boost',
   );
   source = replaceExactlyOnce(
     source,
@@ -101,14 +80,14 @@ export function patchChampionsFieldAbilities(input) {
   );
   source = replaceExactlyOnce(
     source,
-    `    if ((attacker.hasAbility('Solar Power') &&
-        field.hasWeather('Sun') &&
-        move.category === 'Special')) {`,
-    `    if ((attacker.hasAbility('Solar Power') &&
-        field.hasWeather('Sun') &&
-        move.category === 'Special') ||
-        (attacker.named('Cherrim') && attacker.hasAbility('Flower Gift') &&
-            field.hasWeather('Sun', 'Harsh Sunshine') && move.category === 'Physical')) {`,
+    "    if (attacker.hasAbility('Slow Start') && attacker.abilityOn) {",
+    `    if (attacker.named('Cherrim') && attacker.hasAbility('Flower Gift') &&
+        field.hasWeather('Sun', 'Harsh Sunshine') && move.category === 'Physical') {
+        atMods.push(6144);
+        desc.attackerAbility = attacker.ability;
+        desc.weather = field.weather;
+    }
+    if (attacker.hasAbility('Slow Start') && attacker.abilityOn) {`,
     'Flower Gift self attack boost',
   );
   source = replaceExactlyOnce(
@@ -143,36 +122,18 @@ export function patchChampionsFieldAbilities(input) {
   );
   source = replaceExactlyOnce(
     source,
-    `    var dfMods = [];
-    if (defender.hasAbility('Marvel Scale') && defender.status && hitsPhysical) {
-        dfMods.push(6144);
-        desc.defenderAbility = defender.ability;
-    }
-    else if (defender.hasAbility('Fur Coat') && hitsPhysical) {
-        dfMods.push(8192);
-        desc.defenderAbility = defender.ability;
-    }
-    return dfMods;`,
-    `    var dfMods = [];
-    if (defender.hasAbility('Marvel Scale') && defender.status && hitsPhysical) {
-        dfMods.push(6144);
-        desc.defenderAbility = defender.ability;
-    }
-    else if (defender.named('Cherrim') && defender.hasAbility('Flower Gift') &&
+    "    if (!hitsPhysical && defender.hasItem('Assault Vest')) {",
+    `    if (defender.named('Cherrim') && defender.hasAbility('Flower Gift') &&
         field.hasWeather('Sun', 'Harsh Sunshine') && !hitsPhysical) {
         dfMods.push(6144);
         desc.defenderAbility = defender.ability;
         desc.weather = field.weather;
     }
-    else if (field.defenderSide.isFlowerGift && !defender.hasAbility('Flower Gift') &&
+    if (field.defenderSide.isFlowerGift && !defender.hasAbility('Flower Gift') &&
         field.hasWeather('Sun', 'Harsh Sunshine') && !hitsPhysical) {
         dfMods.push(6144);
         desc.weather = field.weather;
         desc.isFlowerGiftDefender = true;
-    }
-    else if (defender.hasAbility('Fur Coat') && hitsPhysical) {
-        dfMods.push(8192);
-        desc.defenderAbility = defender.ability;
     }
     var isSwordOfRuinActive = (attacker.hasAbility('Sword of Ruin') || field.isSwordOfRuin) &&
         !defender.hasAbility('Sword of Ruin');
@@ -187,7 +148,7 @@ export function patchChampionsFieldAbilities(input) {
         }
         dfMods.push(3072);
     }
-    return dfMods;`,
+    if (!hitsPhysical && defender.hasItem('Assault Vest')) {`,
     'Flower Gift defense and defensive Ruin modifiers',
   );
   source = replaceExactlyOnce(

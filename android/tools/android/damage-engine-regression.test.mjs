@@ -172,7 +172,7 @@ test('generated Android asset exposes engine metadata', async () => {
   const info = JSON.parse(engine.getEngineInfo());
   assert.equal(
     info.version,
-    'pokemon-champions-smogon-0.11.0-111407c+champions-20260915.2'
+    'pokemon-champions-smogon-0.12.0-70dfff3+champions-20261207.1'
   );
   assert.equal(info.generation, 'Champions');
   assert.equal(info.offline, true);
@@ -296,7 +296,7 @@ test('all four Ruin abilities modify the correct active combat stat', async () =
   assert.deepEqual(selectedDamageRange(engine, immuneRequest), [32, 38]);
 });
 
-test('Champions redirection changes the target and preserves Lightning Rod immunity', async () => {
+test('Champions redirection changes the target and preserves immunity abilities', async () => {
   const engine = await loadEngine();
   const team = await loadFixture();
   const attacker = withOnlyMove(team.pokemon[0], 'Thunderbolt');
@@ -334,7 +334,9 @@ test('Champions redirection changes the target and preserves Lightning Rod immun
   stormDrainTarget.ability = ability('Storm Drain');
   const directWaterTarget = ownOutputRequest(waterAttacker, stormDrainTarget, 'move.waterpulse');
   directWaterTarget.battle.battleType = 'DOUBLE';
-  assert.deepEqual(selectedDamageRange(engine, directWaterTarget), [34, 42]);
+  // @smogon/calc 0.12.0 models Storm Drain as a Water immunity for Champions,
+  // so a direct hit is nullified instead of calculated.
+  assert.deepEqual(selectedDamageRange(engine, directWaterTarget), [0, 0]);
 
   const weatherBallAttacker = withOnlyMove(team.pokemon[0], 'Weather Ball');
   const weatherBall = ownOutputRequest(weatherBallAttacker, team.pokemon[1], 'move.weatherball');

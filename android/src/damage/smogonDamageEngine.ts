@@ -782,7 +782,7 @@ function createMove(
   return new SmogonMove(CHAMPIONS_GENERATION, moveName, {
     ability: attackerAbility,
     item: attacker.item?.showdownId,
-    species: attacker.form?.showdownId || attacker.species.showdownId,
+    overrideMove: attacker.form?.showdownId || attacker.species.showdownId,
     isCrit: moveBuild.isCritical ?? battle.isCritical,
     isStellarFirstUse: moveBuild.isStellarFirstUse,
     hits: moveBuild.hits,
