@@ -127,6 +127,13 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    lint {
+        // 本项目没有引入 androidx.fragment（纯 Activity + Compose），但 activity 的这条检查
+        // 仍会把 registerForActivityResult 判为「Fragment 版本过低」。只在 release 的
+        // lintVital 里拦构建，属于误报，按规则名关掉，不影响其他检查。
+        disable += "InvalidFragmentVersionForActivityResult"
+    }
+
     buildFeatures {
         compose = true
         buildConfig = true
