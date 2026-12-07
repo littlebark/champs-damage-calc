@@ -90,12 +90,16 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import org.json.JSONObject
 import kotlin.math.roundToInt
@@ -1016,6 +1020,7 @@ private fun ManualCalculatorScreen(
             selectedMove = selectedMove,
             onSelectMove = { selectedMove = it },
             statLabel = offenseLabel,
+            primaryStatKey = offenseStat,
             primaryPoints = attackerPoints,
             onPrimaryPoints = { attackerPoints = it },
             stage = attackerStage,
@@ -1061,6 +1066,7 @@ private fun ManualCalculatorScreen(
             selectedMove = "",
             onSelectMove = {},
             statLabel = defenseLabel,
+            primaryStatKey = defenseStat,
             primaryPoints = defenderPoints,
             onPrimaryPoints = { defenderPoints = it },
             stage = defenderStage,
@@ -1139,6 +1145,54 @@ private fun ManualCalculatorScreen(
     }
 }
 
+/** 种族值一行，样式对齐官方客户端：H70 - A100 - B70 - C105 - D75 - s40 (Total: 460)。 */
+@Composable
+private fun BaseStatsLine(base: StatFields) {
+    val entries = listOf(
+        "H" to base.hp,
+        "A" to base.atk,
+        "B" to base.def,
+        "C" to base.spa,
+        "D" to base.spd,
+        "s" to base.spe,
+    )
+    if (entries.all { it.second.toIntOrNull() == null }) return
+    val total = entries.sumOf { it.second.toIntOrNull() ?: 0 }
+    Text(
+        buildAnnotatedString {
+            entries.forEachIndexed { index, (label, raw) ->
+                if (index > 0) withStyle(SpanStyle(color = Color(0xFFBFC3C8))) { append(" - ") }
+                withStyle(SpanStyle(color = Color(0xFF8A9099), fontSize = 12.sp)) { append(label) }
+                withStyle(SpanStyle(color = Color(0xFF3A3F45), fontWeight = FontWeight.Bold)) {
+                    append(raw.toIntOrNull()?.toString() ?: "—")
+                }
+            }
+            withStyle(SpanStyle(color = Color(0xFF8A9099), fontSize = 12.sp)) { append("  (Total: ") }
+            withStyle(SpanStyle(color = Color(0xFF3A3F45), fontWeight = FontWeight.Bold)) { append(total.toString()) }
+            withStyle(SpanStyle(color = Color(0xFF8A9099), fontSize = 12.sp)) { append(")") }
+        },
+        style = MaterialTheme.typography.bodyMedium,
+    )
+}
+
+/** 加点后受影响能力的实际数值，如「HP 145 / 特防 95」。 */
+@Composable
+private fun ActualStatLine(items: List<Pair<String, String>>) {
+    if (items.isEmpty()) return
+    Text(
+        buildAnnotatedString {
+            items.forEachIndexed { index, (label, value) ->
+                if (index > 0) withStyle(SpanStyle(color = Color(0xFFBFC3C8))) { append(" / ") }
+                withStyle(SpanStyle(color = Color(0xFF6B7278), fontSize = 13.sp)) { append("$label ") }
+                withStyle(SpanStyle(color = Color(0xFF23282D), fontWeight = FontWeight.Bold, fontSize = 16.sp)) {
+                    append(value)
+                }
+            }
+        },
+        style = MaterialTheme.typography.bodyMedium,
+    )
+}
+
 @Composable
 private fun CalculatorSideCard(
     title: String,
@@ -1185,6 +1239,8 @@ private fun CalculatorSideCard(
     extraAtkNature: Double? = null,
     onExtraAtkNature: (Double) -> Unit = {},
     stageLabel: String = "能力等级",
+    // 主加点项对应的能力键（atk/def/spa/spd），用于推算实际数值。
+    primaryStatKey: String = "atk",
     statPointsNote: String? = null,
     onStateChange: (CalculatorPokemonState) -> Unit,
     onRequestPicker: (PickerKind) -> Unit,
@@ -1203,6 +1259,33 @@ private fun CalculatorSideCard(
     val selectedMoveName = selectedMoveValue?.entity?.displayName ?: "未选择招式"
     val selectedMoveType = selectedMoveValue?.type
     val selectedMovePower = selectedMoveValue?.basePower
+
+    // 种族值 + 当前加点 + 性格推出的实际能力值，供调点数时即时对照。
+    val baseStats = repository.formFor(config.species)?.baseStats
+    val atkPoints = when {
+        primaryStatKey == "atk" -> primaryPoints.toString()
+        extraAtkPoints != null -> extraAtkPoints.toString()
+        else -> ""
+    }
+    val pointFields = StatFields(
+        hp = if (showHpPoints) hpPoints.toString() else "",
+        atk = atkPoints,
+        def = if (primaryStatKey == "def") primaryPoints.toString() else "",
+        spa = if (primaryStatKey == "spa") primaryPoints.toString() else "",
+        spd = if (primaryStatKey == "spd") primaryPoints.toString() else "",
+        spe = if (showSpeedPoints) speedPoints.toString() else "",
+    )
+
+    fun actualValue(stat: String, multiplier: Double): String? =
+        repository.statsWithNatureMultiplier(config.species, pointFields, stat, multiplier)
+            .asMap()[stat]?.takeIf { it.isNotBlank() }
+
+    val actualStatItems = buildList {
+        if (showHpPoints) actualValue("hp", 1.0)?.let { add("HP" to it) }
+        if (primaryPointsEnabled) actualValue(primaryStatKey, nature)?.let { add(statLabel to it) }
+        if (showSpeedPoints) actualValue("spe", speedNature)?.let { add("速度" to it) }
+        if (extraAtkLabel != null) actualValue("atk", extraAtkNature ?: 1.0)?.let { add("对方攻击" to it) }
+    }
 
     fun updateConfig(next: PokemonConfig) {
         onStateChange(state.copy(config = next, sourceLabel = "手动配置", profileId = null))
@@ -1262,6 +1345,8 @@ private fun CalculatorSideCard(
                     }
                 }
             }
+
+            baseStats?.let { BaseStatsLine(it) }
 
             // 左侧「性格 ×0.9 ×1.0 ×1.1」整体左对齐，右侧「能力等级 − 0 +」整体右对齐
             Row(
@@ -1340,6 +1425,7 @@ private fun CalculatorSideCard(
                     color = Color(0xFF9AA0A6),
                 )
             }
+            ActualStatLine(actualStatItems)
             if (showSpeedPoints || boostCountLabel != null || hpMovePower != null) {
                 Column(
                     Modifier
