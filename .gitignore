@@ -56,3 +56,6 @@ android/shot-*.png
 android/shot-*.jpg
 android/team-shot-*.png
 tmp-*.txt
+
+# ---- PokeAPI name cache (tools/codex/build-species-ja.mjs) ----
+android/tools/codex/.cache/

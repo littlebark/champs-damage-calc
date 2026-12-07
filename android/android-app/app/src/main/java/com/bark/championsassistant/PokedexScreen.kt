@@ -1,5 +1,9 @@
 package com.bark.championsassistant
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -46,6 +50,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
@@ -659,6 +664,9 @@ private fun PokemonDetailScreen(
             val dexLabel = remember(form.species.showdownId) {
                 SpriteAssetCatalog.dexLabel(context, form.species.showdownId)
             }
+            val jaName = remember(form.species.showdownId) {
+                SpeciesLocalization.jaNameFor(context, form.species.showdownId)
+            }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 PokemonAvatar(
                     showdownId = form.species.showdownId,
@@ -674,11 +682,10 @@ private fun PokemonDetailScreen(
                         style = MaterialTheme.typography.headlineMedium,
                         fontWeight = FontWeight.Bold,
                     )
-                    Text(
-                        form.species.showdownId,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        CopyableName(form.species.showdownId)
+                        jaName?.let { CopyableName(it) }
+                    }
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         form.types.forEach { type ->
                             TypeBadge(type, compact = true, modifier = Modifier.widthIn(min = 60.dp).height(26.dp))
@@ -1201,6 +1208,23 @@ private fun ChangeTagBadge(tag: String) {    val color = if (tag == "新") Color
     ) {
         Text(tag, color = color, style = MaterialTheme.typography.labelSmall)
     }
+}
+
+/** 英文名/日文名：点一下复制全文，方便拿去查资料。 */
+@Composable
+private fun CopyableName(text: String) {
+    val context = LocalContext.current
+    Text(
+        text,
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textDecoration = TextDecoration.Underline,
+        modifier = Modifier.clickable {
+            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            clipboard.setPrimaryClip(ClipData.newPlainText("pokemon-name", text))
+            Toast.makeText(context, "已复制 $text", Toast.LENGTH_SHORT).show()
+        },
+    )
 }
 
 @Composable
