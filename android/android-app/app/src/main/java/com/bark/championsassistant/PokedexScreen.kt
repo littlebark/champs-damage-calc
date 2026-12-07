@@ -201,19 +201,27 @@ internal fun PokedexScreen(repository: OpponentPresetRepository, codex: CodexRep
                 lookupLabel = lastLookupLabel
                 tagFilter = lastTagFilter
                 tagScope = lastTagScope
+                // 用一次就作废：否则从这条链路里再回来时会被反复恢复，两个页面来回跳。
+                fromLookup = false
             }
         }
         fromSynergy = false
+    }
+    // 从分类招式列表退回来源宝可梦：tagOwnerId 同样只能消费一次。
+    val backFromTagList = {
+        tagFilter = ""
+        if (tagOwnerId.isNotEmpty()) {
+            selectedShowdownId = tagOwnerId
+            tagOwnerId = ""
+            fromLookup = false
+        }
     }
     BackHandler(
         enabled = lookupKind.isNotEmpty() || tagFilter.isNotEmpty() || synergyKind.isNotEmpty() || selected != null,
     ) {
         when {
             lookupKind.isNotEmpty() -> lookupKind = ""
-            tagFilter.isNotEmpty() -> {
-                tagFilter = ""
-                if (tagOwnerId.isNotEmpty()) selectedShowdownId = tagOwnerId
-            }
+            tagFilter.isNotEmpty() -> backFromTagList()
             synergyKind.isNotEmpty() -> synergyKind = ""
             else -> backFromDetail()
         }
@@ -246,10 +254,7 @@ internal fun PokedexScreen(repository: OpponentPresetRepository, codex: CodexRep
             tag = tagFilter,
             effect = tagScope == TAG_SCOPE_EFFECT,
             codex = codex,
-            onBack = {
-                tagFilter = ""
-                if (tagOwnerId.isNotEmpty()) selectedShowdownId = tagOwnerId
-            },
+            onBack = { backFromTagList() },
             onOpenMove = { showdownId, label ->
                 lookupKind = "move"
                 lookupId = showdownId
