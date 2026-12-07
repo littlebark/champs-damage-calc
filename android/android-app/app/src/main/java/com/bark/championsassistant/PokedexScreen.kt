@@ -255,6 +255,10 @@ internal fun PokedexScreen(repository: OpponentPresetRepository, codex: CodexRep
                 lookupId = showdownId
                 lookupLabel = label
             },
+            onOpenTag = { nextTag, isEffect ->
+                tagFilter = nextTag
+                tagScope = if (isEffect) TAG_SCOPE_EFFECT else TAG_SCOPE_OFFICIAL
+            },
         )
         return
     }
@@ -796,9 +800,10 @@ private fun PokemonDetailScreen(
 
     detailMove?.let { move ->
         MoveDetailDialog(
-            move = move,
+            name = move.entity.displayName,
             type = repository.moveTypeFor(move),
             category = repository.moveCategoryFor(move),
+            power = move.basePower,
             codex = codex.moveFor(move.entity.showdownId),
             onDismiss = { detailMove = null },
             onLookup = { onLookup("move", move.entity.showdownId, move.entity.displayName) },
@@ -869,9 +874,10 @@ private fun MoveRow(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun MoveDetailDialog(
-    move: MoveValue,
+    name: String,
     type: String?,
     category: String,
+    power: Int?,
     codex: MoveCodex?,
     onDismiss: () -> Unit,
     onLookup: () -> Unit,
@@ -886,7 +892,7 @@ private fun MoveDetailDialog(
                 onLookup()
             }) { Text("谁会这招 ›") }
         },
-        title = { Text(move.entity.displayName, fontWeight = FontWeight.Bold) },
+        title = { Text(name, fontWeight = FontWeight.Bold) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -901,8 +907,8 @@ private fun MoveDetailDialog(
                         Text(categoryLabel(category), style = MaterialTheme.typography.bodyMedium)
                     }
                 }
-                val power = move.basePower?.takeIf { it > 0 }
-                DetailLine("威力", if (power != null) "$power" else "—")
+                val powerValue = power?.takeIf { it > 0 } ?: codex?.power?.takeIf { it > 0 }
+                DetailLine("威力", if (powerValue != null) "$powerValue" else "—")
                 DetailLine("命中", codex?.accuracy?.let { if (it > 0) "$it" else "—" } ?: "—")
                 DetailLine("PP", codex?.pp?.let { if (it > 0) "$it" else "—" } ?: "—")
                 codex?.target?.takeIf { it.isNotBlank() }?.let { DetailLine("对象", it) }
@@ -1084,7 +1090,9 @@ private fun TagMovesScreen(
     codex: CodexRepository,
     onBack: () -> Unit,
     onOpenMove: (showdownId: String, label: String) -> Unit,
+    onOpenTag: (tag: String, effect: Boolean) -> Unit,
 ) {
+    var detailMove by remember { mutableStateOf<MoveCodex?>(null) }
     val moves = remember(tag, effect, codex) {
         val source = if (effect) codex.movesWithEffectTag(tag) else codex.movesWithTag(tag)
         source.sortedWith(
@@ -1103,7 +1111,7 @@ private fun TagMovesScreen(
                 fontWeight = FontWeight.Bold,
             )
             Text(
-                if (moves.isEmpty()) "没有该分类的招式。" else "共 ${moves.size} 个，点击查看谁会",
+                if (moves.isEmpty()) "没有该分类的招式。" else "共 ${moves.size} 个，点击查看详情",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -1116,7 +1124,7 @@ private fun TagMovesScreen(
         ) {
             items(moves, key = { it.showdownId }) { move ->
                 Card(
-                    Modifier.fillMaxWidth().clickable { onOpenMove(move.showdownId, move.name) },
+                    Modifier.fillMaxWidth().clickable { detailMove = move },
                     colors = CardDefaults.cardColors(containerColor = Color(0xFFFFFFFF)),
                 ) {
                     Row(
@@ -1157,6 +1165,25 @@ private fun TagMovesScreen(
             }
             item { Spacer(Modifier.height(16.dp)) }
         }
+    }
+
+    detailMove?.let { move ->
+        MoveDetailDialog(
+            name = move.name,
+            type = move.type,
+            category = move.category,
+            power = move.power,
+            codex = move,
+            onDismiss = { detailMove = null },
+            onLookup = {
+                detailMove = null
+                onOpenMove(move.showdownId, move.name)
+            },
+            onOpenTag = { nextTag, isEffect ->
+                detailMove = null
+                onOpenTag(nextTag, isEffect)
+            },
+        )
     }
 }
 
