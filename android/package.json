@@ -8,9 +8,11 @@
   "type": "commonjs",
   "scripts": {
     "check": "tsc --noEmit && node tools/android/check-app-version.mjs",
+    "upstream:upgrade": "node upstream/upgrade.mjs",
+    "upstream:check": "node upstream/upgrade.mjs --check",
     "version:set": "node tools/android/set-app-version.mjs",
     "check:licenses": "node tools/check-third-party-licenses.mjs",
-    "test": "npm run check && npm run android:test-engine && npm run team-code:test && npm run check:licenses",
+    "test": "npm run check && npm run android:test-engine && npm run upstream:check && npm run team-code:test && npm run check:licenses",
     "android:setup": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/android/bootstrap-android.ps1 -AcceptSdkLicenses",
     "android:doctor": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/android/check-android-env.ps1",
     "android:assets": "node tools/android/prepare-champions-calc.mjs && node tools/android/build-damage-engine.mjs && node tools/android/export-champions-presets.mjs && node tools/android/sync-catalog-labels.mjs && node tools/android/validate-champions-catalogs.mjs",

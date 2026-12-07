@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
 import {access, readFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import path from 'node:path';
@@ -23,8 +24,16 @@ const smogonHead = execFileSync(
   ['-C', file('external', 'smogon-damage-calc'), 'rev-parse', 'HEAD'],
   {encoding: 'utf8'}
 ).trim();
-const modules = await read('.gitmodules');
-assert.match(modules, /url\s*=\s*https:\/\/github\.com\/smogon\/damage-calc\.git/);
+const lock = JSON.parse(await read('upstream', 'smogon.lock.json'));
+assert.match(lock.repository, /^https:\/\/github\.com\/smogon\/damage-calc$/);
+assert.match(lock.commit, /^[0-9a-f]{40}$/);
+if (existsSync(file('external', 'smogon-damage-calc', '.git'))) {
+  assert.equal(
+    smogonHead,
+    lock.commit,
+    'The vendored Smogon checkout must match upstream/smogon.lock.json. Run: node upstream/upgrade.mjs',
+  );
+}
 
 const packageManifest = JSON.parse(await read('package.json'));
 const pkmnManifests = await Promise.all(['dex', 'mods'].map(async packageName => [
@@ -98,21 +107,16 @@ for (const required of [
   'PokeAPI',
   'AndroidX',
   'OpenCV',
-  'ML Kit Terms of Service',
-  'Latin text recognition',
   'third_party/licenses',
 ]) {
   assert.ok(notices.includes(required), `THIRD_PARTY_NOTICES.md is missing: ${required}`);
 }
 
 const androidBuild = await read('android-app', 'app', 'build.gradle.kts');
+// ML Kit 已从项目移除（OCR 改用 RapidOCR），构建里不再有 ml-kit 许可资产。
 for (const required of [
   'generated/legalAssets',
   'syncLegalAssets',
-  'mlKitLicenseArtifacts',
-  'mlKitLatinLicenseArtifacts',
-  'licenses/ml-kit/latin',
-  'third_party_licenses.txt',
 ]) {
   assert.ok(androidBuild.includes(required), `Android legal-asset packaging is missing: ${required}`);
 }

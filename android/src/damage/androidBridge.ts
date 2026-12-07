@@ -1,8 +1,8 @@
 import {createDefaultDamageEngine} from './index';
+import {UPSTREAM_ENGINE_VERSION} from './engineVersion.generated';
 import type {DamageRequest} from './types';
 
-export const ANDROID_DAMAGE_ENGINE_VERSION =
-  'pokemon-champions-smogon-0.12.0-70dfff3+champions-20261207.1';
+export const ANDROID_DAMAGE_ENGINE_VERSION = UPSTREAM_ENGINE_VERSION;
 
 export function calculateDamage(requestJson: string): string {
   try {

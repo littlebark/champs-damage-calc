@@ -19,10 +19,11 @@ licenses and rights.
 ## Smogon damage-calc
 
 - Upstream: <https://github.com/smogon/damage-calc>
-- Location: `external/smogon-damage-calc/` Git submodule
-- Pinned revision: `111407c919c2c886688db704ae97376e768b72e4`
+- Location: `external/smogon-damage-calc/`（构建期本地副本，由 `upstream/smogon.lock.json` 锁定提交）
+- Pinned revision: `70dfff311e16ec61a71c6d1cbf315b5e7cfb1a8b`
 - License: MIT
 - License copy: `third_party/licenses/smogon-damage-calc-MIT.txt`
+- 打包引擎版本串: `pokemon-champions-smogon-0.12.0-70dfff3+champions-20261207.1`
 
 The generated `android-app/app/src/main/assets/damage-engine.js` bundle and the base set data used for `src/data/damage/champions-presets.json` come from this pinned dependency together with project adapter code. The upstream copyright and permission notice are retained in the submodule and copied independently into the public source tree and built APK.
 

@@ -5,10 +5,12 @@ import path from 'node:path';
 import test from 'node:test';
 import vm from 'node:vm';
 import {fileURLToPath} from 'node:url';
+import {readLock, engineVersionFor} from '../../upstream/engine-version.mjs';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(scriptDir, '..', '..');
 const require = createRequire(import.meta.url);
+const pinnedEngineVersion = engineVersionFor(await readLock());
 
 const {Generations} = require(path.join(
   repoRoot,
@@ -170,10 +172,7 @@ test('generated Android asset exposes engine metadata', async () => {
   const engine = await loadEngine();
   assert.ok(engine);
   const info = JSON.parse(engine.getEngineInfo());
-  assert.equal(
-    info.version,
-    'pokemon-champions-smogon-0.12.0-70dfff3+champions-20261207.1'
-  );
+  assert.equal(info.version, pinnedEngineVersion);
   assert.equal(info.generation, 'Champions');
   assert.equal(info.offline, true);
 });

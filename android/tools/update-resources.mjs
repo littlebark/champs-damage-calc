@@ -280,15 +280,9 @@ async function runSmogonUpdate(options) {
     ].join('\n'));
   }
 
-  await runCommand('git', ['fetch', 'origin'], {...options, cwd: SMOGON_DIR});
-  await runCommand('git', ['checkout', '--detach', 'origin/master'], {...options, cwd: SMOGON_DIR});
-
-  const tscPath = path.join(SMOGON_CALC_DIR, 'node_modules', '.bin', process.platform === 'win32' ? 'tsc.cmd' : 'tsc');
-  if (!fs.existsSync(tscPath)) {
-    console.log('未找到 Smogon calc TypeScript 编译器，跳过轻量校验。需要时请先在 external/smogon-damage-calc 安装依赖。');
-    return;
-  }
-  await runCommand(process.execPath, ['tools/android/prepare-champions-calc.mjs'], options);
+  // 上游提交由 upstream/smogon.lock.json 锁定；upgrade.mjs 负责切换、编译、
+  // 重新打包引擎（补丁锚点失配会直接失败）并跑回归。
+  await runCommand(process.execPath, ['upstream/upgrade.mjs'], options);
 }
 
 async function runStatusSummary() {

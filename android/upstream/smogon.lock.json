@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/smogon/damage-calc",
+  "mirror": "https://ghfast.top/https://github.com/smogon/damage-calc.git",
+  "checkoutPath": "android/external/smogon-damage-calc",
+  "commit": "70dfff311e16ec61a71c6d1cbf315b5e7cfb1a8b",
+  "shortCommit": "70dfff3",
+  "upstreamVersion": "0.12.0",
+  "commitDate": "2026-12-05",
+  "commitSubject": "Update sets",
+  "patchRevision": "20261207.1",
+  "engineName": "pokemon-champions-smogon"
+}
