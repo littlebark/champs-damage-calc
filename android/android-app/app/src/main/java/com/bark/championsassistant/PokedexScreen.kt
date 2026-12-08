@@ -39,6 +39,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -141,7 +142,13 @@ private fun baseFormOf(group: List<SpeciesFormOption>): SpeciesFormOption {
 }
 
 @Composable
-internal fun PokedexScreen(repository: OpponentPresetRepository, codex: CodexRepository) {
+internal fun PokedexScreen(
+    repository: OpponentPresetRepository,
+    codex: CodexRepository,
+    openSpeciesId: String = "",
+    onOpened: () -> Unit = {},
+    onOpenUsage: (showdownId: String) -> Unit = {},
+) {
     var query by rememberSaveable { mutableStateOf("") }
     var moveQuery by rememberSaveable { mutableStateOf("") }
     var moveMenuOpen by remember { mutableStateOf(false) }
@@ -161,6 +168,13 @@ internal fun PokedexScreen(repository: OpponentPresetRepository, codex: CodexRep
         if (moveQuery.isBlank()) emptyList() else moveOptions.filter { it.matches(moveQuery) }.take(8)
     }
     val selected = forms.firstOrNull { it.species.showdownId == selectedShowdownId }
+    // 从「排行」点某只宝可梦跳过来时，直接打开它的详情。
+    LaunchedEffect(openSpeciesId) {
+        if (openSpeciesId.isNotBlank() && forms.any { it.species.showdownId == openSpeciesId }) {
+            selectedShowdownId = openSpeciesId
+            onOpened()
+        }
+    }
     val selectedFamily = remember(selected, forms) {
         selected?.let { repository.formsFor(it.species) }.orEmpty()
             .ifEmpty { entries.firstOrNull { it.base.species.showdownId == selectedShowdownId }?.family.orEmpty() }
@@ -319,6 +333,7 @@ internal fun PokedexScreen(repository: OpponentPresetRepository, codex: CodexRep
                 tagFilter = tag
                 tagScope = if (effect) TAG_SCOPE_EFFECT else TAG_SCOPE_OFFICIAL
             },
+            onOpenUsage = onOpenUsage,
         )
         return
     }
@@ -634,6 +649,7 @@ private fun PokemonDetailScreen(
     onLookup: (kind: String, id: String, label: String) -> Unit,
     onSynergy: (kind: String, showdownId: String) -> Unit,
     onOpenTag: (tag: String, effect: Boolean) -> Unit,
+    onOpenUsage: (showdownId: String) -> Unit = {},
 ) {
     var shapeId by rememberSaveable(initialForm.species.showdownId) { mutableStateOf(initialForm.species.showdownId) }
     val form = family.firstOrNull { it.species.showdownId == shapeId } ?: initialForm
@@ -700,6 +716,10 @@ private fun PokemonDetailScreen(
                             onClick = { onSynergy("counter", form.species.showdownId) },
                             contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                         ) { Text("查对策") }
+                        OutlinedButton(
+                            onClick = { onOpenUsage(form.species.showdownId) },
+                            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                        ) { Text("使用率") }
                     }
                 }
             }
@@ -1274,13 +1294,13 @@ internal fun TypeBadge(
     }
 }
 
-private fun categoryLabel(category: String): String = when (category) {
+internal fun categoryLabel(category: String): String = when (category) {
     "Physical" -> "物理"
     "Special" -> "特殊"
     else -> "变化"
 }
 
-private fun categoryIconKey(category: String): String = when (category) {
+internal fun categoryIconKey(category: String): String = when (category) {
     "Physical" -> "physical"
     "Special" -> "special"
     else -> "status"

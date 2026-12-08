@@ -211,7 +211,11 @@ private enum class AppTab(val label: String, val glyph: String) {
     BATTLE("对战", "◉"),
 }
 
-private enum class AppPanel { ABOUT }
+private enum class AppPanel(val title: String) {
+    ABOUT("关于与更新"),
+    USAGE("使用率"),
+    USAGE_ONE("使用率"),
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -222,6 +226,12 @@ private fun ChampionsDamageApp(runtime: DamageEngineRuntime, activity: MainActiv
         if (initialTab != null && AppTab.entries.any { it.name == initialTab }) selectedTabName = initialTab
     }
     var activePanelName by rememberSaveable { mutableStateOf<String?>(null) }
+    // 使用率页点某只宝可梦：关掉子页、切到图鉴并直接打开它的详情。
+    var dexTargetId by rememberSaveable { mutableStateOf("") }
+    // 图鉴详情里点「使用率」看的那只（子页关闭时回到它的图鉴详情）。
+    var usageDetailId by rememberSaveable { mutableStateOf("") }
+    // 从哪个赛季进来看的，详情页默认沿用同一个赛季。
+    var usageDetailSeason by rememberSaveable { mutableStateOf(UsageRepository.CURRENT_SEASON) }
     val selectedTab = AppTab.valueOf(selectedTabName)
     val activePanel = activePanelName?.let { AppPanel.valueOf(it) }
     val context = LocalContext.current
@@ -230,8 +240,16 @@ private fun ChampionsDamageApp(runtime: DamageEngineRuntime, activity: MainActiv
     val teamLibraryRevision by CaptureUiState.teamLibraryRevision
     val teamsResult = remember(teamLibraryRevision) { runCatching { TeamRepository.load(context) } }
 
-    // 「关于与更新」面板也要能被系统返回键关掉，不然会一路退到桌面。
-    BackHandler(enabled = activePanel != null) { activePanelName = null }
+    // 「关于与更新」等面板也要能被系统返回键关掉，不然会一路退到桌面。
+    // 从图鉴详情进来的「使用情况」，返回时回到那只宝可梦的详情，而不是列表。
+    val closePanel: () -> Unit = {
+        if (activePanel == AppPanel.USAGE_ONE && usageDetailId.isNotBlank()) {
+            dexTargetId = usageDetailId
+            selectedTabName = AppTab.DEX.name
+        }
+        activePanelName = null
+    }
+    BackHandler(enabled = activePanel != null) { closePanel() }
 
     MaterialTheme(colorScheme = AppColors) {
         Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
@@ -267,10 +285,10 @@ private fun ChampionsDamageApp(runtime: DamageEngineRuntime, activity: MainActiv
                     } else {
                         TopAppBar(
                             title = {
-                                Text("关于与更新", fontWeight = FontWeight.Bold)
+                                Text(activePanel.title, fontWeight = FontWeight.Bold)
                             },
                             navigationIcon = {
-                                IconButton(onClick = { activePanelName = null }) { Text("←") }
+                                IconButton(onClick = closePanel) { Text("←") }
                             },
                             colors = TopAppBarDefaults.topAppBarColors(
                                 containerColor = MaterialTheme.colorScheme.surface,
@@ -301,11 +319,45 @@ private fun ChampionsDamageApp(runtime: DamageEngineRuntime, activity: MainActiv
                         onSuccess = { teams ->
                             when (activePanel) {
                                 AppPanel.ABOUT -> SettingsScreen(runtime)
+                                AppPanel.USAGE -> UsageScreen(
+                                    repository = presetRepository,
+                                    onOpenSpecies = { showdownId, season ->
+                                        dexTargetId = showdownId
+                                        usageDetailSeason = season
+                                        selectedTabName = AppTab.DEX.name
+                                        activePanelName = null
+                                    },
+                                )
+                                AppPanel.USAGE_ONE -> UsageDetailScreen(
+                                    showdownId = usageDetailId,
+                                    repository = presetRepository,
+                                    codex = codexRepository,
+                                    initialSeason = usageDetailSeason,
+                                    onOpenSpecies = { showdownId ->
+                                        dexTargetId = showdownId
+                                        selectedTabName = AppTab.DEX.name
+                                        activePanelName = null
+                                    },
+                                )
                                 null -> when (selectedTab) {
                                     AppTab.CALC -> ManualCalculatorScreen(runtime, presetRepository, codexRepository)
-                                    AppTab.DEX -> PokedexScreen(repository = presetRepository, codex = codexRepository)
+                                    AppTab.DEX -> PokedexScreen(
+                                        repository = presetRepository,
+                                        codex = codexRepository,
+                                        openSpeciesId = dexTargetId,
+                                        onOpened = { dexTargetId = "" },
+                                        onOpenUsage = { showdownId ->
+                                            usageDetailId = showdownId
+                                            activePanelName = AppPanel.USAGE_ONE.name
+                                        },
+                                    )
                                     AppTab.ITEMS -> ItemListScreen(codex = codexRepository)
-                                    AppTab.BATTLE -> OwnTeamCaptureScreen(activity, teams, presetRepository)
+                                    AppTab.BATTLE -> OwnTeamCaptureScreen(
+                                        activity = activity,
+                                        teams = teams,
+                                        presetRepository = presetRepository,
+                                        onOpenUsage = { activePanelName = AppPanel.USAGE.name },
+                                    )
                                 }
                             }
                         },
@@ -322,6 +374,7 @@ private fun OwnTeamCaptureScreen(
     activity: MainActivity,
     teams: List<SavedTeam>,
     presetRepository: OpponentPresetRepository,
+    onOpenUsage: () -> Unit = {},
 ) {
     val message by CaptureUiState.message
     val running by CaptureUiState.running
@@ -344,6 +397,14 @@ private fun OwnTeamCaptureScreen(
             teams.firstOrNull { it.id == TeamRepository.MY_POKEMON_TEAM_ID }?.pokemon.orEmpty()
         }
         var detail by remember { mutableStateOf<PokemonConfig?>(null) }
+        SectionCard("使用率") {
+            Text(
+                "看看当前赛季单打、双打里哪些宝可梦排在前列，用来判断该防谁。",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Button(onClick = onOpenUsage) { Text("查看使用率排行") }
+        }
         SectionCard("启动伤害助手") {
             Text(if (overlayAllowed) "悬浮窗权限：已授予" else "悬浮窗权限：尚未授予")
             if (!overlayAllowed) {

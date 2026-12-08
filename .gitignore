@@ -59,3 +59,16 @@ tmp-*.txt
 
 # ---- PokeAPI name cache (tools/codex/build-species-ja.mjs) ----
 android/tools/codex/.cache/
+
+# ---- 使用率离线包抓取的原始响应（体积大，用 tools/usage-bundle 可重跑） ----
+android/.usage-bundle-raw/
+
+# ---- 使用率联调时的手机截图 ----
+android/api-m9.png
+android/m9-detail-fixed.png
+android/battle-ref.jpg
+android/ranking-ref.jpg
+android/bref-*.jpg
+android/bref-small.png
+android/err-shot*.jpg
+android/err-shot2-top.png
