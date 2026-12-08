@@ -18,6 +18,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const androidRoot = path.resolve(here, '..', '..');
 const cacheDir = path.join(here, '.cache');
 const presetsPath = path.join(androidRoot, 'src/data/damage/champions-presets.json');
+const rosterPath = path.join(androidRoot, 'src/data/damage/champions-roster.v20.json');
 const outPath = path.join(androidRoot, 'src/data/codex/species-ja.json');
 
 const CSV_BASE = 'https://ghfast.top/https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv';
@@ -87,7 +88,24 @@ for (const row of speciesRows) {
 }
 
 const presets = JSON.parse(fs.readFileSync(presetsPath, 'utf8'));
-const ids = [...new Set(presets.species.map((entry) => entry.species.showdownId))].sort();
+const roster = JSON.parse(fs.readFileSync(rosterPath, 'utf8'));
+// 名表要覆盖「图鉴里能点开的每一只」，所以以 roster 的 428 个形态为主，
+// 再把预设里出现过、roster 没收录的一并算上（历史遗留的别名）。
+const ids = [
+  ...new Set([
+    ...roster.forms.map((form) => form.showdownId),
+    ...presets.species.map((entry) => entry.species.showdownId),
+  ]),
+].sort();
+
+/** PokeAPI 的 identifier 只认小写字母、数字和连字符；roster 里的名字带撇号、句点、空格（Mr. Mime、Farfetch’d）。 */
+const normalizeId = (value) =>
+  value
+    .toLowerCase()
+    // 撇号直接删掉：Farfetch’d → farfetchd，Sirfetch’d → sirfetchd，PokeAPI 就是这么拼的
+    .replace(/[’']/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
 
 const names = {};
 const missing = [];
@@ -101,7 +119,7 @@ for (const showdownId of ids) {
   // 从尾部剥掉形态记号，直到命中基础物种。
   let base = null;
   while (tokens.length > 0) {
-    const candidate = tokens.join('-').toLowerCase();
+    const candidate = normalizeId(tokens.join('-'));
     if (jaByEnglish.has(candidate)) {
       base = jaByEnglish.get(candidate);
       break;

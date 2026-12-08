@@ -63,6 +63,9 @@ android/tools/codex/.cache/
 # ---- 使用率离线包抓取的原始响应（体积大，用 tools/usage-bundle 可重跑） ----
 android/.usage-bundle-raw/
 
+# ---- 从冠军客户端拉下来的原始资源包（1GB 级，跑 tools 里的导出脚本前自备） ----
+android/.official-pack/
+
 # ---- 使用率联调时的手机截图 ----
 android/api-m9.png
 android/m9-detail-fixed.png
@@ -72,3 +75,4 @@ android/bref-*.jpg
 android/bref-small.png
 android/err-shot*.jpg
 android/err-shot2-top.png
+android/ja-shot.png
