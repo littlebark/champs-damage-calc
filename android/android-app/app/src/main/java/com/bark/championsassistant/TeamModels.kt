@@ -365,6 +365,8 @@ fun buildDamageRequest(
     /** 特性「已发动」：引擎据此放行威吓、蹲守、分析、正负电、慢启动等条件型特性。 */
     attackerAbilityOn: Boolean = false,
     defenderAbilityOn: Boolean = false,
+    defenderStealthRock: Boolean = false,
+    defenderSpikes: Int = 0,
 ): String {
     val ownBuild = own.toBuildJson("OWN_BUILD").apply { putStages(attackerStages) }
     if (attackerStatus.isNotBlank()) ownBuild.put("status", attackerStatus)
@@ -452,6 +454,9 @@ fun buildDamageRequest(
                 put("tailwind", opponentTailwind)
                 put("powerTrick", opponentPowerTrick)
                 put("friendGuard", friendGuard)
+                // 钉子只挂在防守方：引擎把踩钉伤害并进 KO 判定，并据此取消「满血才成立」的特性。
+                if (defenderStealthRock) put("stealthRock", true)
+                if (defenderSpikes > 0) put("spikes", defenderSpikes.coerceIn(1, 3))
             })
         }
     } else {

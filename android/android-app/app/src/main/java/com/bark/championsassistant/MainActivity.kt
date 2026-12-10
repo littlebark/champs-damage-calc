@@ -580,6 +580,9 @@ private fun ManualCalculatorScreen(
     var terrain by rememberSaveable { mutableStateOf("") }
     var opponentReflect by rememberSaveable { mutableStateOf(false) }
     var opponentLightScreen by rememberSaveable { mutableStateOf(false) }
+    // 钉子挂在防守方：伤害是单向算的，攻守互换后钉子仍然跟着「防守方」这一侧。
+    var opponentStealthRock by rememberSaveable { mutableStateOf(false) }
+    var opponentSpikes by rememberSaveable { mutableStateOf(0) }
     var gravity by rememberSaveable { mutableStateOf(false) }
     var wonderRoom by rememberSaveable { mutableStateOf(false) }
     var magicRoom by rememberSaveable { mutableStateOf(false) }
@@ -904,6 +907,8 @@ private fun ManualCalculatorScreen(
             helpingHand = battleType == "DOUBLE" && helpingHand,
             friendGuard = battleType == "DOUBLE" && friendGuard,
             auroraVeil = auroraVeil,
+            defenderStealthRock = opponentStealthRock,
+            defenderSpikes = opponentSpikes,
             battery = battleType == "DOUBLE" && battery,
             powerSpot = battleType == "DOUBLE" && powerSpot,
             steelySpirit = battleType == "DOUBLE" && steelySpirit,
@@ -985,6 +990,7 @@ private fun ManualCalculatorScreen(
         append('|').append(attackerStatus).append(defenderStatus).append(critical)
         append('|').append(attackerHpPower?.let { attackerHpPercent }).append(defenderHpPower?.let { defenderHpPercent })
         append('|').append(ownAbilityActive).append(opponentAbilityActive)
+        append('|').append(opponentStealthRock).append(opponentSpikes)
     }
     LaunchedEffect(signature) {
         kotlinx.coroutines.delay(300)
@@ -1285,6 +1291,10 @@ private fun ManualCalculatorScreen(
             onLightScreen = { opponentLightScreen = it },
             auroraVeil = auroraVeil,
             onAuroraVeil = { auroraVeil = it },
+            stealthRock = opponentStealthRock,
+            onStealthRock = { opponentStealthRock = it },
+            spikes = opponentSpikes,
+            onSpikes = { opponentSpikes = it },
             extraAtkLabel = if (usesDefenderAttack) "对方攻击点数（欺诈取用）" else null,
             extraAtkPoints = if (usesDefenderAttack) defenderAttackPoints else null,
             onExtraAtkPoints = { defenderAttackPoints = it },
@@ -1530,6 +1540,11 @@ private fun CalculatorSideCard(
     onLightScreen: (Boolean) -> Unit,
     auroraVeil: Boolean = false,
     onAuroraVeil: (Boolean) -> Unit = {},
+    /** 防守方场上的钉子：隐形岩 + 撒菱层数，引擎会把踩钉伤害并进「几发打倒」的判定。 */
+    stealthRock: Boolean = false,
+    onStealthRock: (Boolean) -> Unit = {},
+    spikes: Int = 0,
+    onSpikes: (Int) -> Unit = {},
     // 欺诈：攻击方一侧的点数/性格/等级失效；防守方一侧多出「对方攻击」点数与性格。
     primaryPointsEnabled: Boolean = true,
     stageEnabled: Boolean = true,
@@ -1959,29 +1974,49 @@ private fun CalculatorSideCard(
             if (showScreens) {
                 TextButton(onClick = { screensExpanded = !screensExpanded }) {
                     Text(
-                        if (screensExpanded) "对战条件（反射壁 / 光墙 / 极光幕）▴"
-                        else "对战条件（反射壁 / 光墙 / 极光幕）▾",
+                        if (screensExpanded) "对战条件（墙/钉子）▴" else "对战条件（墙/钉子）▾",
                     )
                 }
                 if (screensExpanded) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
                         FilterChip(
                             selected = reflect,
                             onClick = { onReflect(!reflect) },
-                            label = { Text("反射壁（物理减半）") },
+                            label = { Text("反射壁") },
                         )
                         FilterChip(
                             selected = lightScreen,
                             onClick = { onLightScreen(!lightScreen) },
-                            label = { Text("光墙（特殊减半）") },
+                            label = { Text("光墙") },
                         )
-                    }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         FilterChip(
                             selected = auroraVeil,
                             onClick = { onAuroraVeil(!auroraVeil) },
-                            label = { Text("极光幕（冰雹/雪天减半）") },
+                            label = { Text("极光幕") },
                         )
+                    }
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        FilterChip(
+                            selected = stealthRock,
+                            onClick = { onStealthRock(!stealthRock) },
+                            label = { Text("隐形岩") },
+                        )
+                        Spacer(Modifier.weight(0.4f))
+                        Text("撒菱", style = MaterialTheme.typography.labelMedium)
+                        CompactStepper(spikes, 0, 3, onSpikes)
+                        Text(
+                            if (spikes == 0) "未撒" else "$spikes 层",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color(0xFF6B7278),
+                        )
+                        Spacer(Modifier.weight(0.6f))
                     }
                 }
             }
@@ -3386,6 +3421,13 @@ private fun localizeKoText(text: String): String {
         .replace(Regex("(\\d+(?:\\.\\d+)?)% chance to OHKO", RegexOption.IGNORE_CASE), "$1% 概率一击击倒")
         .replace(Regex("guaranteed (\\d+)HKO", RegexOption.IGNORE_CASE), "必定 $1 次击倒")
         .replace(Regex("possible (\\d+)HKO", RegexOption.IGNORE_CASE), "可能 $1 次击倒")
+        // 防守方场上有钉子时，引擎会在尾巴里带上踩钉说明，这里换成中文。
+        .replace(Regex("\\s*after Stealth Rock and (\\d+) layers? of Spikes", RegexOption.IGNORE_CASE), "（已计入隐形岩与 $1 层撒菱）")
+        .replace(Regex("\\s*after Stealth Rock and (\\d+) layer of Spikes", RegexOption.IGNORE_CASE), "（已计入隐形岩与 1 层撒菱）")
+        .replace(Regex("\\s*after Stealth Rock", RegexOption.IGNORE_CASE), "（已计入隐形岩）")
+        .replace(Regex("\\s*after (\\d+) layers? of Spikes", RegexOption.IGNORE_CASE), "（已计入 $1 层撒菱）")
+        .replace(Regex("\\s*after 1 layer of Spikes", RegexOption.IGNORE_CASE), "（已计入 1 层撒菱）")
+        .trim()
 }
 
 private fun localizeAssumption(text: String): String = text
