@@ -22941,17 +22941,18 @@
  {
   "entityType": "ability",
   "canonicalId": "ability.specialty",
-  "showdownId": "Specialty",
-  "englishName": "Specialty",
+  "showdownId": "Special Order",
+  "englishName": "Special Order",
   "localizedNames": {
    "zh-Hans": [
     "特级"
    ],
    "en": [
-    "Specialty"
+    "Special Order"
    ]
   },
   "aliases": [
+   "Special Order",
    "Specialty",
    "特级",
    "特上"

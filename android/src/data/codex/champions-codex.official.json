@@ -15928,7 +15928,7 @@
   },
   "specialty": {
    "number": 320,
-   "showdownId": "Specialty",
+   "showdownId": "Special Order",
    "name": "特级",
    "nameEn": "Special Order",
    "description": "出场时，特攻会提高1阶。",

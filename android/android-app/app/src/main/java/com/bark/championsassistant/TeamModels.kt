@@ -362,10 +362,14 @@ fun buildDamageRequest(
     defenderStatus: String = "",
     attackerHpPercent: Int = 100,
     defenderHpPercent: Int = 100,
+    /** 特性「已发动」：引擎据此放行威吓、蹲守、分析、正负电、慢启动等条件型特性。 */
+    attackerAbilityOn: Boolean = false,
+    defenderAbilityOn: Boolean = false,
 ): String {
     val ownBuild = own.toBuildJson("OWN_BUILD").apply { putStages(attackerStages) }
     if (attackerStatus.isNotBlank()) ownBuild.put("status", attackerStatus)
     if (attackerHpPercent in 1..99) ownBuild.put("currentHpPercent", attackerHpPercent)
+    if (attackerAbilityOn) ownBuild.put("abilityOn", true)
     // 多段招式：引擎在每个招式包装层读 hits（不是 move 对象里面），
     // 不传时它会按 2~5 段的默认 3 段算，这里显式写进去。
     if (moveHits != null || chargedElectricPowerOverride != null) {
@@ -416,12 +420,13 @@ fun buildDamageRequest(
             if (tierProfiles) tierDefenderProfileSet(opponentBuild.getJSONObject("species"))
             else exactDefenderProfile(opponentBuild),
         )
-        if (defenderStatus.isNotBlank() || defenderHpPercent in 1..99) {
+        if (defenderStatus.isNotBlank() || defenderHpPercent in 1..99 || defenderAbilityOn) {
             root.optJSONObject("defenderProfileSet")?.optJSONArray("profiles")?.let { profiles ->
                 for (index in 0 until profiles.length()) {
                     val profile = profiles.optJSONObject(index) ?: continue
                     if (defenderStatus.isNotBlank()) profile.put("status", defenderStatus)
                     if (defenderHpPercent in 1..99) profile.put("currentHpPercent", defenderHpPercent)
+                    if (defenderAbilityOn) profile.put("abilityOn", true)
                 }
             }
         }
@@ -584,14 +589,25 @@ private fun copyBuildFields(source: JSONObject, target: JSONObject, includeMoves
     if (includeMoves && source.has("moves")) target.put("moves", source.getJSONArray("moves"))
 }
 
+/**
+ * 引擎只认官方英文名。历史数据（codex、旧存档、旧预设）把「特级」写成了 Specialty，
+ * 而引擎里这套机制叫 Special Order，名字对不上就会静默少算特攻 +1，这里统一改写。
+ */
+internal fun engineEntityId(entityType: String, showdownId: String): String =
+    if (entityType.equals("ability", ignoreCase = true) && showdownId.equals("Specialty", ignoreCase = true)) {
+        "Special Order"
+    } else {
+        showdownId
+    }
+
 private fun entityForInput(type: String, input: String, known: EntityValue?): JSONObject {
     val exactKnown = known?.takeIf { it.showdownId.equals(input, ignoreCase = true) }
-    val showdownId = input.trim()
+    val showdownId = if (type == "ability") engineEntityId(type, input.trim()) else input.trim()
     val normalized = showdownId.lowercase().replace(Regex("[^a-z0-9]+"), "")
     return JSONObject().apply {
         put("entityType", type)
         put("canonicalId", exactKnown?.canonicalId ?: "$type.$normalized")
-        put("showdownId", exactKnown?.showdownId ?: showdownId)
+        put("showdownId", engineEntityId(type, exactKnown?.showdownId ?: showdownId))
         put("displayName", exactKnown?.displayName ?: showdownId)
         exactKnown?.gender?.let { put("gender", it) }
         put("source", "user")

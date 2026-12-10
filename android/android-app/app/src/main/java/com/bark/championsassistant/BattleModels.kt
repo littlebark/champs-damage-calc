@@ -1622,7 +1622,7 @@ fun buildBattleDamageRequest(
 internal fun EntityValue.toJson() = JSONObject().apply {
     put("entityType", entityType.lowercase())
     put("canonicalId", canonicalId)
-    put("showdownId", showdownId)
+    put("showdownId", engineEntityId(entityType, showdownId))
     put("displayName", displayName)
     gender?.let { put("gender", it) }
     put("source", "user")

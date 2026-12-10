@@ -282199,7 +282199,7 @@
         {
           "entityType": "ability",
           "canonicalId": "ability.specialty",
-          "showdownId": "Specialty",
+          "showdownId": "Special Order",
           "displayName": "特级",
           "source": "preset"
         }
@@ -282593,7 +282593,7 @@
       "defaultAbility": {
         "entityType": "ability",
         "canonicalId": "ability.specialty",
-        "showdownId": "Specialty",
+        "showdownId": "Special Order",
         "displayName": "特级",
         "source": "preset"
       }
@@ -283086,7 +283086,7 @@
         {
           "entityType": "ability",
           "canonicalId": "ability.specialty",
-          "showdownId": "Specialty",
+          "showdownId": "Special Order",
           "displayName": "特级",
           "source": "preset"
         }
@@ -283480,7 +283480,7 @@
       "defaultAbility": {
         "entityType": "ability",
         "canonicalId": "ability.specialty",
-        "showdownId": "Specialty",
+        "showdownId": "Special Order",
         "displayName": "特级",
         "source": "preset"
       }
@@ -283973,7 +283973,7 @@
         {
           "entityType": "ability",
           "canonicalId": "ability.specialty",
-          "showdownId": "Specialty",
+          "showdownId": "Special Order",
           "displayName": "特级",
           "source": "preset"
         }
@@ -284367,7 +284367,7 @@
       "defaultAbility": {
         "entityType": "ability",
         "canonicalId": "ability.specialty",
-        "showdownId": "Specialty",
+        "showdownId": "Special Order",
         "displayName": "特级",
         "source": "preset"
       }

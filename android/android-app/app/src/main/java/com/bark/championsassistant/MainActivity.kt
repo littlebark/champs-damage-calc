@@ -573,6 +573,8 @@ private fun ManualCalculatorScreen(
     }
     var opponentSelection by remember { mutableStateOf(defaultState(pickSpecies("Garchomp"))) }
     var selectedMove by rememberSaveable { mutableStateOf("") }
+    // 主招式之外追加的招式（最多再 3 个，合计 4 招）。每招单独调引擎算，再在结果里合计。
+    var extraMoves by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
     var battleType by rememberSaveable { mutableStateOf("SINGLE") }
     var weather by rememberSaveable { mutableStateOf("") }
     var terrain by rememberSaveable { mutableStateOf("") }
@@ -615,6 +617,9 @@ private fun ManualCalculatorScreen(
     var steelySpirit by rememberSaveable { mutableStateOf(false) }
     var flowerGift by rememberSaveable { mutableStateOf(false) }
     var charged by rememberSaveable { mutableStateOf(false) }
+    // 「可发动」特性：勾上才把 abilityOn / 血线交给引擎，否则一律按没发动算。
+    var attackerAbilityActive by rememberSaveable { mutableStateOf(false) }
+    var defenderAbilityActive by rememberSaveable { mutableStateOf(false) }
     var calculating by remember { mutableStateOf(false) }
     var result by remember { mutableStateOf<CalculationUiResult?>(null) }
     var errorMessage by remember { mutableStateOf("") }
@@ -634,7 +639,45 @@ private fun ManualCalculatorScreen(
                 ?: damaging.firstOrNull()?.entity?.showdownId
                 ?: learnableMoves.firstOrNull()?.entity?.showdownId.orEmpty()
         }
+        // 换宝可梦后，追加招式里这只学不会的要清掉。
+        val validExtras = extraMoves.filter { id -> learnableMoves.any { it.entity.showdownId == id } }
+        if (validExtras.size != extraMoves.size) extraMoves = ArrayList(validExtras)
     }
+
+    // 异常状态属于「这一只」：换成别的宝可梦就清空，避免上一只的中毒跟着算进去。
+    var statusAttackerOwner by rememberSaveable { mutableStateOf(ownSelection.config.species.showdownId) }
+    var statusDefenderOwner by rememberSaveable { mutableStateOf(opponentSelection.config.species.showdownId) }
+    LaunchedEffect(ownSelection.config.species.showdownId) {
+        val current = ownSelection.config.species.showdownId
+        if (statusAttackerOwner != current) {
+            statusAttackerOwner = current
+            if (attackerStatus.isNotBlank()) attackerStatus = ""
+        }
+    }
+    LaunchedEffect(opponentSelection.config.species.showdownId) {
+        val current = opponentSelection.config.species.showdownId
+        if (statusDefenderOwner != current) {
+            statusDefenderOwner = current
+            if (defenderStatus.isNotBlank()) defenderStatus = ""
+        }
+    }
+
+    // 特性换了就当作「还没发动」，别把上一只的开关带过来。
+    LaunchedEffect(ownSelection.config.species.showdownId, ownSelection.config.ability?.showdownId) {
+        attackerAbilityActive = false
+    }
+    LaunchedEffect(opponentSelection.config.species.showdownId, opponentSelection.config.ability?.showdownId) {
+        defenderAbilityActive = false
+    }
+    val ownAbilityId = ownSelection.config.ability?.showdownId.orEmpty()
+    val opponentAbilityId = opponentSelection.config.ability?.showdownId.orEmpty()
+    // 只有真正会被引擎读到、而且会改伤害的特性才给开关。
+    val ownAbilityToggleLabel = ABILITY_TOGGLE_LABELS[ownAbilityId] ?: ABILITY_HP_TRIGGER_LABELS[ownAbilityId]
+    val opponentAbilityToggleLabel = ABILITY_TOGGLE_LABELS[opponentAbilityId]
+    val ownAbilityActive = attackerAbilityActive && ownAbilityToggleLabel != null
+    val opponentAbilityActive = defenderAbilityActive && opponentAbilityToggleLabel != null
+    // 茂盛这类只吃血线：勾上就把当前 HP 按到 1/3 以下，由引擎自己判。
+    val ownAbilityHpTriggered = ownAbilityActive && ABILITY_HP_TRIGGER_LABELS.containsKey(ownAbilityId)
 
     val move = learnableMoves.firstOrNull { it.entity.showdownId == selectedMove }
     val isSpecial = move?.category == "Special"
@@ -747,7 +790,26 @@ private fun ManualCalculatorScreen(
         defenderStatus = defenderStatus,
     )
 
-    fun ownConfig(): PokemonConfig {
+    /** 这一招吃哪一项攻击：扑击看防御、特殊招看特攻、其余看攻击。多招时每招各算各的。 */
+    fun offenseStatFor(moveId: String): String {
+        val category = learnableMoves.firstOrNull { it.entity.showdownId == moveId }?.category
+        return when {
+            moveUsesAttackerDefense(moveId) -> "def"
+            category == "Special" -> "spa"
+            else -> "atk"
+        }
+    }
+
+    /** 这一招打对手哪一项防御：物理打防御，特殊打特防（精神冲击一类反过来）。 */
+    fun defenseStatFor(moveId: String): String {
+        val special = learnableMoves.firstOrNull { it.entity.showdownId == moveId }?.category == "Special"
+        return if (!special || moveUsesDefenderDefense(moveId)) "def" else "spd"
+    }
+
+    fun ownConfigFor(moveId: String): PokemonConfig {
+        val offenseStat = offenseStatFor(moveId)
+        val usesDefenderAttack = moveUsesDefenderAttack(moveId)
+        val needsSpeed = moveNeedsBothSpeeds(moveId)
         val points = (if (usesDefenderAttack) {
             StatFields()
         } else when (offenseStat) {
@@ -767,11 +829,15 @@ private fun ManualCalculatorScreen(
         )
         // 手动计算器里用户选中的那一招就是本次要算的招式，
         // 必须写进攻击方 build 的 moves，否则引擎匹配不到 moveId，会判成 NO_ATTACKER_MOVES。
+        val move = learnableMoves.firstOrNull { it.entity.showdownId == moveId }
         val moves = move?.let { listOf(it) } ?: ownSelection.config.moves
         return ownSelection.config.copy(statPoints = points, actualStats = stats, statAlignment = null, moves = moves)
     }
 
-    fun opponentConfig(): PokemonConfig {
+    fun opponentConfigFor(moveId: String): PokemonConfig {
+        val defenseStat = defenseStatFor(moveId)
+        val usesDefenderAttack = moveUsesDefenderAttack(moveId)
+        val needsSpeed = moveNeedsBothSpeeds(moveId)
         val points = (if (usesDefenderAttack) {
             StatFields(
                 hp = defenderHpPoints.toString(),
@@ -795,15 +861,29 @@ private fun ManualCalculatorScreen(
         return opponentSelection.config.copy(statPoints = points, actualStats = stats, statAlignment = null)
     }
 
-    fun recalculate() {
-        if (selectedMove.isBlank() || !runtime.status.contains("已就绪")) return
-        calculating = true
-        errorMessage = ""
-        val request = buildDamageRequest(
+    /** 按单招组请求：多招模式下每个招式各发一次，参数（能力等级、段数、充电等）都按这一招自己的口径。 */
+    fun buildRequestFor(moveId: String): String {
+        val move = learnableMoves.firstOrNull { it.entity.showdownId == moveId }
+        val offenseStat = offenseStatFor(moveId)
+        val defenseStat = defenseStatFor(moveId)
+        val usesDefenderAttack = moveUsesDefenderAttack(moveId)
+        val needsBoostCount = moveUsesBoostCount(moveId)
+        val multiHit = multiHitRange(moveId, ownSelection.config.ability?.showdownId)
+        val hits = multiHit?.let { range ->
+            if (range.first == range.last) range.first
+            else if (moveId == selectedMove) multiHitCount.coerceIn(range.first, range.last)
+            else 3.coerceIn(range.first, range.last)
+        }
+        val chargedPower = if (
+            charged && move?.type?.equals("Electric", ignoreCase = true) == true && (move.basePower ?: 0) > 0
+        ) (move.basePower ?: 0) * 2 else null
+        val attackerHpPower = if (moveUsesAttackerHp(moveId)) hpDependentPower(moveId, attackerHpPercent) else null
+        val defenderHpPower = if (moveUsesDefenderHp(moveId)) hpDependentPower(moveId, defenderHpPercent) else null
+        return buildDamageRequest(
             direction = "OWN_TO_OPPONENT",
-            own = PokemonEditorState.from(ownConfig()),
-            opponent = PokemonEditorState.from(opponentConfig()),
-            selectedMove = selectedMove,
+            own = PokemonEditorState.from(ownConfigFor(moveId)),
+            opponent = PokemonEditorState.from(opponentConfigFor(moveId)),
+            selectedMove = moveId,
             battleType = battleType,
             weather = weather,
             terrain = terrain,
@@ -840,30 +920,57 @@ private fun ManualCalculatorScreen(
             },
             // 欺诈打的是对方的攻击，能力等级落在对方的 atk 上；其余招式落在吃到的那项防御。
             defenderStages = if (usesDefenderAttack) mapOf("atk" to defenderStage) else mapOf(defenseStat to defenderStage),
-            moveHits = effectiveHits,
+            moveHits = hits,
             attackerStatus = attackerStatus,
             defenderStatus = defenderStatus,
-            attackerHpPercent = if (attackerHpPower != null) attackerHpPercent else 100,
+            // 血线型特性（茂盛等）发动时把当前 HP 压到 33%，其余情况照旧只给 HP 依存招式。
+            attackerHpPercent = when {
+                attackerHpPower != null -> attackerHpPercent
+                ownAbilityHpTriggered -> ABILITY_HP_TRIGGER_PERCENT
+                else -> 100
+            },
             defenderHpPercent = if (defenderHpPower != null) defenderHpPercent else 100,
-            chargedElectricPowerOverride = chargedElectricPower,
+            attackerAbilityOn = ownAbilityActive,
+            defenderAbilityOn = opponentAbilityActive,
+            chargedElectricPowerOverride = chargedPower,
         )
-        val startedAt = android.os.SystemClock.elapsedRealtime()
-        runtime.calculate(request) { calculation ->
-            android.util.Log.i("CalcPerf", "engine ${android.os.SystemClock.elapsedRealtime() - startedAt}ms")
-            calculating = false
-            calculation.fold(
-                onSuccess = { raw ->
-                    runCatching { result = parseCalculation(raw) }
-                        .onFailure { errorMessage = localizeEngineError(it.message) }
-                },
-                onFailure = { errorMessage = localizeEngineError(it.message) },
-            )
+    }
+
+    fun recalculate() {
+        val moveIds = (listOf(selectedMove) + extraMoves).filter { it.isNotBlank() }.distinct()
+        if (moveIds.isEmpty() || !runtime.status.contains("已就绪")) return
+        calculating = true
+        errorMessage = ""
+        val collected = arrayOfNulls<CalculationUiResult>(moveIds.size)
+        var finished = 0
+        var failed = false
+        moveIds.forEachIndexed { index, moveId ->
+            val request = buildRequestFor(moveId)
+            val startedAt = android.os.SystemClock.elapsedRealtime()
+            runtime.calculate(request) { calculation ->
+                android.util.Log.i("CalcPerf", "engine ${android.os.SystemClock.elapsedRealtime() - startedAt}ms")
+                if (!failed) {
+                    calculation.fold(
+                        onSuccess = { raw ->
+                            runCatching { collected[index] = parseCalculation(raw) }
+                                .onFailure { failed = true; errorMessage = localizeEngineError(it.message) }
+                        },
+                        onFailure = { failed = true; errorMessage = localizeEngineError(it.message) },
+                    )
+                }
+                finished++
+                if (finished == moveIds.size) {
+                    calculating = false
+                    val parts = collected.filterNotNull()
+                    result = if (parts.isEmpty()) null else mergeResults(parts)
+                }
+            }
         }
     }
 
     val signature = buildString {
         append(ownSelection.config.toString()).append(opponentSelection.config.toString())
-        append('|').append(selectedMove).append(battleType)
+        append('|').append(selectedMove).append(extraMoves.joinToString(",")).append(battleType)
         append('|').append(weather).append(terrain).append(opponentReflect).append(opponentLightScreen)
         append('|').append(attackerPoints).append(attackerStage).append(attackerNature)
         append('|').append(defenderHpPoints).append(defenderPoints).append(defenderStage).append(defenderNature)
@@ -877,6 +984,7 @@ private fun ManualCalculatorScreen(
         append('|').append(effectiveHits)
         append('|').append(attackerStatus).append(defenderStatus).append(critical)
         append('|').append(attackerHpPower?.let { attackerHpPercent }).append(defenderHpPower?.let { defenderHpPercent })
+        append('|').append(ownAbilityActive).append(opponentAbilityActive)
     }
     LaunchedEffect(signature) {
         kotlinx.coroutines.delay(300)
@@ -943,7 +1051,15 @@ private fun ManualCalculatorScreen(
                         )
                         if (currentPicker.attacker) ownSelection = next else opponentSelection = next
                     }
-                    PickerKind.MOVE -> selectedMove = id
+                    PickerKind.MOVE -> if (currentPicker.moveIndex <= 0) {
+                        selectedMove = id
+                    } else {
+                        // 追加招式：第 0 项是主招式，其余按位置写回。
+                        val index = currentPicker.moveIndex - 1
+                        val next = ArrayList(extraMoves)
+                        if (index in next.indices) next[index] = id else next.add(id)
+                        extraMoves = next
+                    }
                 }
                 pickerRequest = null
             },
@@ -1105,6 +1221,9 @@ private fun ManualCalculatorScreen(
             hpMovePower = attackerHpPower,
             hpPercent = attackerHpPercent,
             onHpPercent = { attackerHpPercent = it },
+            abilityToggleLabel = ownAbilityToggleLabel,
+            abilityToggleOn = ownAbilityActive,
+            onAbilityToggle = { attackerAbilityActive = it },
             showScreens = false,
             reflect = false,
             onReflect = {},
@@ -1116,6 +1235,14 @@ private fun ManualCalculatorScreen(
             disabledNote = if (usesDefenderAttack) "欺诈按对方攻击结算，这一栏不参与计算" else null,
             onStateChange = { ownSelection = it },
             onRequestPicker = { pickerRequest = PickerRequest(it, true) },
+            extraMoves = extraMoves,
+            maxMoveCount = 4,
+            onRequestExtraMovePicker = { index -> pickerRequest = PickerRequest(PickerKind.MOVE, true, index) },
+            onRemoveExtraMove = { index ->
+                val next = ArrayList(extraMoves)
+                if (index in next.indices) next.removeAt(index)
+                extraMoves = next
+            },
         )
 
         CalculatorSideCard(
@@ -1148,6 +1275,9 @@ private fun ManualCalculatorScreen(
             hpMovePower = defenderHpPower,
             hpPercent = defenderHpPercent,
             onHpPercent = { defenderHpPercent = it },
+            abilityToggleLabel = opponentAbilityToggleLabel,
+            abilityToggleOn = opponentAbilityActive,
+            onAbilityToggle = { defenderAbilityActive = it },
             showScreens = true,
             reflect = opponentReflect,
             onReflect = { opponentReflect = it },
@@ -1174,34 +1304,58 @@ private fun ManualCalculatorScreen(
 
         val hitsNote = effectiveHits?.let { "多段招式：按 $it 段计算" }.orEmpty()
         val speciesTypes = repository.formFor(ownSelection.config.species)?.types.orEmpty()
+
+        // 面板里「招式」部分逐招列一行：类型/分类/威力/属性一致，以及这一招吃到的攻防两项。
+        fun moveDetailFor(id: String): CalculationMoveDetail {
+            val entity = learnableMoves.firstOrNull { it.entity.showdownId == id }
+            val atkStat = offenseStatFor(id)
+            val defStat = defenseStatFor(id)
+            val foulPlay = moveUsesDefenderAttack(id)
+            return CalculationMoveDetail(
+                name = entity?.entity?.displayName ?: id,
+                type = entity?.type.orEmpty(),
+                category = entity?.category.orEmpty(),
+                power = entity?.basePower,
+                stab = entity?.type?.let { type -> speciesTypes.any { normalizeShowdownId(it) == normalizeShowdownId(type) } } == true,
+                attackerStatLabel = if (foulPlay) "对方攻击" else when (atkStat) {
+                    "def" -> "防御"
+                    "spa" -> "特攻"
+                    else -> "攻击"
+                },
+                attackerStatValue = if (foulPlay) {
+                    opponentSelection.config.actualStats.atk.toIntOrNull()
+                } else {
+                    ownSelection.config.actualStats.asMap()[atkStat]?.toIntOrNull()
+                },
+                attackerPoints = if (foulPlay) defenderAttackPoints else attackerPoints,
+                attackerNature = if (foulPlay) defenderAttackNature else attackerNature,
+                attackerStage = if (foulPlay) null else attackerStage,
+                defenderStatLabel = if (defStat == "def") "防御" else "特防",
+                defenderStatValue = opponentSelection.config.actualStats.asMap()[defStat]?.toIntOrNull(),
+                defenderPoints = defenderPoints,
+                defenderNature = defenderNature,
+                defenderStage = defenderStage,
+            )
+        }
+
+        val detailMoves = (listOf(selectedMove) + extraMoves)
+            .filter { it.isNotBlank() }
+            .distinct()
+            .map(::moveDetailFor)
+        // 宝可梦本身（特性、持有物、对方 HP）跟招式无关，只列一次；招式各自一行。
         val detail = CalculationDetail(
-            moveName = move?.entity?.displayName ?: selectedMove,
-            moveType = move?.type.orEmpty(),
-            moveCategory = move?.category.orEmpty(),
-            power = move?.basePower,
-            stab = move?.type?.let { type -> speciesTypes.any { normalizeShowdownId(it) == normalizeShowdownId(type) } } == true,
-            attackerStatLabel = if (usesDefenderAttack) "对方攻击" else offenseLabel,
-            attackerStatValue = if (usesDefenderAttack) {
-                opponentSelection.config.actualStats.atk.toIntOrNull()
-            } else {
-                ownSelection.config.actualStats.asMap()[offenseStat]?.toIntOrNull()
-            },
-            attackerPoints = if (usesDefenderAttack) defenderAttackPoints else attackerPoints,
-            attackerNature = if (usesDefenderAttack) defenderAttackNature else attackerNature,
-            attackerStage = if (usesDefenderAttack) null else attackerStage,
-            attackerAbility = if (usesDefenderAttack) "" else ownSelection.config.ability?.displayName.orEmpty(),
-            attackerItem = if (usesDefenderAttack) "" else ownSelection.config.item?.displayName.orEmpty(),
-            defenderStatLabel = defenseLabel,
-            defenderStatValue = opponentSelection.config.actualStats.asMap()[defenseStat]?.toIntOrNull(),
+            attackerAbility = ownSelection.config.ability?.displayName.orEmpty()
+                .let { if (ownAbilityActive) "$it（已发动）" else it },
+            attackerItem = ownSelection.config.item?.displayName.orEmpty(),
+            defenderAbility = opponentSelection.config.ability?.displayName.orEmpty()
+                .let { if (opponentAbilityActive) "$it（已发动）" else it },
+            defenderItem = opponentSelection.config.item?.displayName.orEmpty(),
             defenderHpValue = opponentSelection.config.actualStats.hp.toIntOrNull(),
             defenderHpPoints = opponentSelection.config.statPoints.hp.toIntOrNull() ?: 0,
-            defenderPoints = defenderPoints,
-            defenderNature = defenderNature,
-            defenderStage = defenderStage,
-            defenderAbility = opponentSelection.config.ability?.displayName.orEmpty(),
-            defenderItem = opponentSelection.config.item?.displayName.orEmpty(),
+            moves = detailMoves,
         )
-        result?.let { CalculationResultCard(it, manualStateHints, hitsNote, detail) }
+        // 段数提示只描述主招式，多招时每一招都挂一遍反而误导。
+        result?.let { CalculationResultCard(it, manualStateHints, if (extraMoves.isEmpty()) hitsNote else "", detail) }
         Spacer(Modifier.height(16.dp))
     }
 }
@@ -1252,6 +1406,93 @@ private fun ActualStatLine(items: List<Pair<String, String>>) {
         },
         style = MaterialTheme.typography.bodyMedium,
     )
+}
+
+/**
+ * 可以「发动」的特性 → 开关文案。勾上等价于给引擎传 abilityOn = true。
+ * 只收真正改变这一招伤害的：轻装只影响速度、太乐巴戈斯·零只清天气，都不列。
+ */
+private val ABILITY_TOGGLE_LABELS = mapOf(
+    "Slow Start" to "慢启动仍生效（攻/速 ×0.5）",
+    "Plus" to "正电生效（特攻 ×1.5）",
+    "Minus" to "负电生效（特攻 ×1.5）",
+    "Stakeout" to "蹲守生效（威力 ×2）",
+    "Analytic" to "分析生效（威力 ×1.3）",
+    "Electromorphosis" to "电力转换生效（电系招 ×2）",
+    "Intimidate" to "威吓已发动（对方攻击 -1）",
+)
+
+/** 血线型特性：引擎只看当前 HP 是否 ≤ 1/3，勾上就把当前 HP 打到 33%。 */
+private val ABILITY_HP_TRIGGER_LABELS = mapOf(
+    "Overgrow" to "茂盛已触发（当前 HP 33%，草系招 ×1.5）",
+    "Blaze" to "猛火已触发（当前 HP 33%，火系招 ×1.5）",
+    "Torrent" to "激流已触发（当前 HP 33%，水系招 ×1.5）",
+    "Swarm" to "虫之预感已触发（当前 HP 33%，虫系招 ×1.5）",
+)
+
+private const val ABILITY_HP_TRIGGER_PERCENT = 33
+
+/** 招式列表的一行：序号 + 属性图标 + 招式名 + 威力 + 删除。首招不可删，右侧留白保持对齐。 */
+@Composable
+private fun MoveSlotRow(
+    index: Int,
+    type: String?,
+    name: String,
+    power: Int?,
+    onClick: () -> Unit,
+    onRemove: (() -> Unit)?,
+) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .height(46.dp)
+            .clip(RoundedCornerShape(10.dp))
+            .border(1.dp, Color(0xFFD9DDE3), RoundedCornerShape(10.dp))
+            .clickable(onClick = onClick)
+            .padding(start = 8.dp, end = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(
+            index.toString(),
+            modifier = Modifier.width(14.dp),
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.labelMedium,
+            color = Color(0xFF9AA0A6),
+        )
+        if (type != null) {
+            TypeBadge(type, compact = true, modifier = Modifier.widthIn(min = 44.dp).height(20.dp))
+        } else {
+            Spacer(Modifier.width(44.dp))
+        }
+        Text(
+            name,
+            modifier = Modifier.weight(1f),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        Text(
+            if (power != null && power > 0) "威力 $power" else "",
+            modifier = Modifier.width(56.dp),
+            textAlign = TextAlign.End,
+            style = MaterialTheme.typography.labelMedium,
+            color = Color(0xFF6B7278),
+        )
+        if (onRemove != null) {
+            Box(
+                Modifier
+                    .size(30.dp)
+                    .clip(RoundedCornerShape(15.dp))
+                    .clickable { onRemove() },
+                contentAlignment = Alignment.Center,
+            ) {
+                Text("✕", style = MaterialTheme.typography.labelMedium, color = Color(0xFF9AA0A6))
+            }
+        } else {
+            Spacer(Modifier.width(30.dp))
+        }
+    }
 }
 
 @Composable
@@ -1310,6 +1551,15 @@ private fun CalculatorSideCard(
     hpMovePower: Int? = null,
     hpPercent: Int = 100,
     onHpPercent: (Int) -> Unit = {},
+    /** 「可发动」特性的开关文案；null 表示这个特性不需要开关（直接算或与伤害无关）。 */
+    abilityToggleLabel: String? = null,
+    abilityToggleOn: Boolean = false,
+    onAbilityToggle: (Boolean) -> Unit = {},
+    /** 主招式之外追加的招式 id，按顺序排在主招式后面。 */
+    extraMoves: List<String> = emptyList(),
+    maxMoveCount: Int = 4,
+    onRequestExtraMovePicker: (Int) -> Unit = {},
+    onRemoveExtraMove: (Int) -> Unit = {},
 ) {
     var screensExpanded by remember { mutableStateOf(false) }
     val config = state.config
@@ -1385,23 +1635,39 @@ private fun CalculatorSideCard(
                         Text(config.species.displayName, modifier = Modifier.weight(1f), textAlign = TextAlign.Start)
                         Text("›", color = Color(0xFF9AA0A6))
                     }
-                    if (isAttacker) {
+                }
+            }
+
+            // 招式单独占满整张卡片的宽度，跟上面的宝可梦一栏左右对齐，序号/图标/威力按列对齐。
+            if (isAttacker) {
+                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    MoveSlotRow(
+                        index = 1,
+                        type = selectedMoveType,
+                        name = selectedMoveName,
+                        power = selectedMovePower,
+                        onClick = { onRequestPicker(PickerKind.MOVE) },
+                        onRemove = null,
+                    )
+                    extraMoves.forEachIndexed { index, id ->
+                        val value = learnableMoves.firstOrNull { it.entity.showdownId == id }
+                        MoveSlotRow(
+                            index = index + 2,
+                            type = value?.type,
+                            name = value?.entity?.displayName ?: id,
+                            power = value?.basePower,
+                            onClick = { onRequestExtraMovePicker(index + 1) },
+                            onRemove = { onRemoveExtraMove(index) },
+                        )
+                    }
+                    if (extraMoves.size + 1 < maxMoveCount) {
                         OutlinedButton(
-                            onClick = { onRequestPicker(PickerKind.MOVE) },
-                            modifier = Modifier.fillMaxWidth(),
+                            onClick = { onRequestExtraMovePicker(extraMoves.size + 1) },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(40.dp),
                         ) {
-                            selectedMoveType?.let { type ->
-                                TypeBadge(type, compact = true, modifier = Modifier.widthIn(min = 46.dp).height(20.dp))
-                                Spacer(Modifier.width(8.dp))
-                            }
-                            Text("招式：$selectedMoveName", modifier = Modifier.weight(1f))
-                            selectedMovePower?.takeIf { it > 0 }?.let {
-                                Text(
-                                    "威力 $it",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
+                            Text("＋ 添加招式", style = MaterialTheme.typography.labelLarge)
                         }
                     }
                 }
@@ -1556,7 +1822,7 @@ private fun CalculatorSideCard(
                 }
             }
 
-            // 特性与持有物并列一行：特性在左、持有物在右
+            // 特性、持有物、状态三栏同一行，各占三等分，省出纵向空间。
             Row(
                 Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -1567,33 +1833,97 @@ private fun CalculatorSideCard(
                     selected = config.ability,
                     display = { it?.displayName ?: "—" },
                     onSelect = { ability -> updateConfig(config.copy(ability = ability)) },
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1.1f),
                 )
                 Column(
-                    Modifier.weight(1f),
+                    Modifier.weight(1.1f),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     Text("持有物", style = MaterialTheme.typography.labelMedium)
                     Row(
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(2.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         OutlinedButton(
                             onClick = { onRequestPicker(PickerKind.ITEM) },
                             modifier = Modifier.weight(1f),
+                            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                         ) {
                             Text(
                                 config.item?.displayName ?: "无",
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.weight(1f),
+                                style = MaterialTheme.typography.bodyMedium,
                             )
-                            Text("▼")
+                            Text("▼", style = MaterialTheme.typography.bodySmall)
                         }
                         if (config.item != null) {
-                            CompactTextButton("清除") { updateConfig(config.copy(item = null)) }
+                            Box(
+                                Modifier
+                                    .size(20.dp)
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .clickable { updateConfig(config.copy(item = null)) },
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Text("✕", style = MaterialTheme.typography.labelSmall, color = Color(0xFF9AA0A6))
+                            }
                         }
                     }
+                }
+                CompactPicker(
+                    label = "状态",
+                    options = listOf(
+                        "" to "无",
+                        "brn" to "灼伤",
+                        "psn" to "中毒",
+                        "tox" to "剧毒",
+                        "par" to "麻痹",
+                        "slp" to "睡眠",
+                        "frz" to "冰冻",
+                    ),
+                    selected = status,
+                    modifier = Modifier.weight(1f),
+                    onSelect = onStatus,
+                )
+            }
+
+            // 可发动特性（威吓、蹲守、茂盛…）：勾上才算进这次伤害，不勾就按没发动算。
+            abilityToggleLabel?.let { label ->
+                val accent = Color(0xFF2F6B5E)
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(if (abilityToggleOn) Color(0xFFE7F3EE) else Color(0xFFF7F8FA))
+                        .border(
+                            1.dp,
+                            if (abilityToggleOn) Color(0xFF9FCFBC) else Color(0xFFE3E5EA),
+                            RoundedCornerShape(10.dp),
+                        )
+                        .clickable { onAbilityToggle(!abilityToggleOn) }
+                        .padding(horizontal = 10.dp, vertical = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Box(
+                        Modifier
+                            .size(18.dp)
+                            .clip(RoundedCornerShape(5.dp))
+                            .background(if (abilityToggleOn) accent else Color(0xFFFFFFFF))
+                            .border(1.dp, if (abilityToggleOn) accent else Color(0xFFC7CBD1), RoundedCornerShape(5.dp)),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        if (abilityToggleOn) {
+                            Text("✓", style = MaterialTheme.typography.labelSmall, color = Color.White)
+                        }
+                    }
+                    Text(
+                        label,
+                        modifier = Modifier.weight(1f),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = if (abilityToggleOn) accent else Color(0xFF6B7278),
+                    )
                 }
             }
 
@@ -2031,7 +2361,7 @@ private fun categoryLabelFor(category: String?): String = when (category) {
     else -> "变化"
 }
 
-private data class PickerRequest(val kind: PickerKind, val attacker: Boolean)
+private data class PickerRequest(val kind: PickerKind, val attacker: Boolean, val moveIndex: Int = 0)
 
 private data class PickerEntry(
     val id: String,
@@ -2536,6 +2866,34 @@ private fun CalculationResultCard(
                 move.assumptions.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
             }
         }
+        if (result.moves.size >= 2) {
+            HorizontalDivider()
+            val totalMin = result.moves.sumOf { it.minPercent }
+            val totalMax = result.moves.sumOf { it.maxPercent }
+            val totalMinDamage = result.moves.sumOf { it.minDamage }
+            val totalMaxDamage = result.moves.sumOf { it.maxDamage }
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    "合计（${result.moves.size} 招累计）",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                )
+                DamagePercentBar(totalMin, totalMax, result.moves.first().totalHp)
+                Text(
+                    "${formatPercent(totalMin)} – ${formatPercent(totalMax)}  ·  $totalMinDamage – $totalMaxDamage 点生命值",
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                Text(
+                    when {
+                        totalMin >= 100.0 -> "合计必倒：每招都取最低乱数也打得倒"
+                        totalMax < 100.0 -> "合计打不倒：按满血算最多剩 ${formatPercent(100.0 - totalMax)}"
+                        else -> "合计看乱数：最高可倒，最低打不倒"
+                    },
+                    fontWeight = FontWeight.Bold,
+                    color = if (totalMax >= 100.0) Color(0xFFC8641B) else Color(0xFF2E7D63),
+                )
+            }
+        }
         if (result.moves.isEmpty()) Text("没有可计算的招式，请重新选择。", color = Color(0xFFB26A00))
         if (stateHints.isNotEmpty()) {
             HorizontalDivider()
@@ -2554,11 +2912,22 @@ private fun CalculationResultCard(
     }
 }
 
-/** 本次计算实际代入的数值，默认折叠，展开后按攻守两栏列出来。 */
+/** 本次计算实际代入的数值，默认折叠；宝可梦相关的列一次，招式逐条列出。 */
 private data class CalculationDetail(
-    val moveName: String,
-    val moveType: String,
-    val moveCategory: String,
+    val attackerAbility: String,
+    val attackerItem: String,
+    val defenderAbility: String,
+    val defenderItem: String,
+    val defenderHpValue: Int?,
+    val defenderHpPoints: Int,
+    val moves: List<CalculationMoveDetail>,
+)
+
+/** 某一招单独吃到的攻防两项：不同招式可能落在攻击/特攻、防御/特防上，所以要分招记录。 */
+private data class CalculationMoveDetail(
+    val name: String,
+    val type: String,
+    val category: String,
     val power: Int?,
     val stab: Boolean,
     val attackerStatLabel: String,
@@ -2566,17 +2935,11 @@ private data class CalculationDetail(
     val attackerPoints: Int,
     val attackerNature: Double,
     val attackerStage: Int?,
-    val attackerAbility: String,
-    val attackerItem: String,
     val defenderStatLabel: String,
     val defenderStatValue: Int?,
-    val defenderHpValue: Int?,
-    val defenderHpPoints: Int,
     val defenderPoints: Int,
     val defenderNature: Double,
     val defenderStage: Int?,
-    val defenderAbility: String,
-    val defenderItem: String,
 )
 
 @Composable
@@ -2600,55 +2963,87 @@ private fun CalculationDetailPanel(detail: CalculationDetail) {
         else -> "×1.0"
     }
 
-    Text(
-        buildString {
-            append(detail.moveType.ifBlank { "—" }).append(" · ").append(detail.moveName)
-            if (detail.moveCategory.isNotBlank()) {
-                append(" · ").append(if (detail.moveCategory == "Special") "特殊" else "物理")
-            }
-            append(" · 威力 ").append(detail.power ?: "—")
-        },
-        style = MaterialTheme.typography.bodySmall,
-        fontWeight = FontWeight.Bold,
-    )
-    if (detail.stab) {
-        Text("属性一致 ×1.5", style = MaterialTheme.typography.bodySmall, color = Color(0xFF2F6B5E))
-    }
+    // 宝可梦相关的数值每招共用，先列一次。
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Column(
-            Modifier
-                .weight(1f)
-                .clip(RoundedCornerShape(8.dp))
-                .background(Color(0xFFF5F6F8))
-                .padding(8.dp),
-            verticalArrangement = Arrangement.spacedBy(3.dp),
-        ) {
-            Text("攻击方", style = MaterialTheme.typography.labelMedium, color = Color(0xFF8A9099))
-            DetailLine("${detail.attackerStatLabel} 实数值", detail.attackerStatValue?.toString() ?: "—")
-            DetailLine("${detail.attackerStatLabel} 点数", detail.attackerPoints.toString())
-            DetailLine("${detail.attackerStatLabel} 性格", natureText(detail.attackerNature))
-            detail.attackerStage?.let { DetailLine("能力等级", if (it >= 0) "+$it" else "$it") }
-            DetailLine("特性", detail.attackerAbility.ifBlank { "无" })
-            DetailLine("持有物", detail.attackerItem.ifBlank { "无" })
+        CalcDetailColumn(
+            "攻击方",
+            listOf(
+                "特性" to detail.attackerAbility.ifBlank { "无" },
+                "持有物" to detail.attackerItem.ifBlank { "无" },
+            ),
+            Modifier.weight(1f),
+        )
+        CalcDetailColumn(
+            "防守方",
+            listOf(
+                "HP 实数值" to (detail.defenderHpValue?.toString() ?: "—"),
+                "HP 点数" to detail.defenderHpPoints.toString(),
+                "特性" to detail.defenderAbility.ifBlank { "无" },
+                "持有物" to detail.defenderItem.ifBlank { "无" },
+            ),
+            Modifier.weight(1f),
+        )
+    }
+
+    if (detail.moves.size > 1) {
+        Text(
+            "以下逐招列出各自代入的攻防项",
+            style = MaterialTheme.typography.bodySmall,
+            color = Color(0xFF8A9099),
+        )
+    }
+    detail.moves.forEachIndexed { index, move ->
+        if (index > 0) Spacer(Modifier.height(6.dp))
+        Text(
+            buildString {
+                append(move.name).append(" · ").append(move.type.ifBlank { "—" })
+                if (move.category.isNotBlank()) {
+                    append(" · ").append(if (move.category == "Special") "特殊" else "物理")
+                }
+                append(" · 威力 ").append(move.power ?: "—")
+            },
+            style = MaterialTheme.typography.bodySmall,
+            fontWeight = FontWeight.Bold,
+        )
+        if (move.stab) {
+            Text("属性一致 ×1.5", style = MaterialTheme.typography.bodySmall, color = Color(0xFF2F6B5E))
         }
-        Column(
-            Modifier
-                .weight(1f)
-                .clip(RoundedCornerShape(8.dp))
-                .background(Color(0xFFF5F6F8))
-                .padding(8.dp),
-            verticalArrangement = Arrangement.spacedBy(3.dp),
-        ) {
-            Text("防守方", style = MaterialTheme.typography.labelMedium, color = Color(0xFF8A9099))
-            DetailLine("${detail.defenderStatLabel} 实数值", detail.defenderStatValue?.toString() ?: "—")
-            DetailLine("HP 实数值", detail.defenderHpValue?.toString() ?: "—")
-            DetailLine("HP 点数", detail.defenderHpPoints.toString())
-            DetailLine("${detail.defenderStatLabel} 点数", detail.defenderPoints.toString())
-            DetailLine("${detail.defenderStatLabel} 性格", natureText(detail.defenderNature))
-            detail.defenderStage?.let { DetailLine("能力等级", if (it >= 0) "+$it" else "$it") }
-            DetailLine("特性", detail.defenderAbility.ifBlank { "无" })
-            DetailLine("持有物", detail.defenderItem.ifBlank { "无" })
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            CalcDetailColumn(
+                "攻击方",
+                buildList {
+                    add("${move.attackerStatLabel} 实数值" to (move.attackerStatValue?.toString() ?: "—"))
+                    add("${move.attackerStatLabel} 点数" to move.attackerPoints.toString())
+                    add("${move.attackerStatLabel} 性格" to natureText(move.attackerNature))
+                    move.attackerStage?.let { add("能力等级" to if (it >= 0) "+$it" else "$it") }
+                },
+                Modifier.weight(1f),
+            )
+            CalcDetailColumn(
+                "防守方",
+                buildList {
+                    add("${move.defenderStatLabel} 实数值" to (move.defenderStatValue?.toString() ?: "—"))
+                    add("${move.defenderStatLabel} 点数" to move.defenderPoints.toString())
+                    add("${move.defenderStatLabel} 性格" to natureText(move.defenderNature))
+                    move.defenderStage?.let { add("能力等级" to if (it >= 0) "+$it" else "$it") }
+                },
+                Modifier.weight(1f),
+            )
         }
+    }
+}
+
+@Composable
+private fun CalcDetailColumn(title: String, lines: List<Pair<String, String>>, modifier: Modifier = Modifier) {
+    Column(
+        modifier
+            .clip(RoundedCornerShape(8.dp))
+            .background(Color(0xFFF5F6F8))
+            .padding(8.dp),
+        verticalArrangement = Arrangement.spacedBy(3.dp),
+    ) {
+        Text(title, style = MaterialTheme.typography.labelMedium, color = Color(0xFF8A9099))
+        lines.forEach { (label, value) -> DetailLine(label, value) }
     }
 }
 
@@ -2658,6 +3053,15 @@ private fun DetailLine(label: String, value: String) {
         Text(label, style = MaterialTheme.typography.bodySmall, color = Color(0xFF5A616A), modifier = Modifier.weight(1f))
         Text(value, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold, maxLines = 1)
     }
+}
+
+/** 多招是每招各跑一次引擎，这里把各次的结果按招式顺序接到一个结果里，交给结果卡统一展示。 */
+private fun mergeResults(parts: List<CalculationUiResult>): CalculationUiResult {
+    val first = parts.first()
+    return first.copy(
+        moves = parts.flatMap { it.moves },
+        warnings = parts.flatMap { it.warnings }.distinct(),
+    )
 }
 
 private fun parseCalculation(raw: String): CalculationUiResult {
@@ -2853,9 +3257,19 @@ private fun <T> SimplePicker(
     Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(label, style = MaterialTheme.typography.labelMedium)
         Box(Modifier.fillMaxWidth()) {
-            OutlinedButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth()) {
-                Text(display(selected), modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text("▼")
+            OutlinedButton(
+                onClick = { expanded = true },
+                modifier = Modifier.fillMaxWidth(),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+            ) {
+                Text(
+                    display(selected),
+                    modifier = Modifier.weight(1f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                Text("▼", style = MaterialTheme.typography.bodySmall)
             }
             DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                 options.forEach { option ->

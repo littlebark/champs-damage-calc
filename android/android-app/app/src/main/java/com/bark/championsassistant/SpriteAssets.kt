@@ -32,7 +32,7 @@ import java.util.concurrent.ConcurrentHashMap
  * 图鉴头像：直接读打包进 assets 的 Champions 菜单图标（每个形态普通/异色各一张）。
  * 这张图就是游戏里名牌用的同一套图标，形态识别也用它。
  */
-internal data class SpriteAsset(val file: String, val dex: Int?)
+internal data class SpriteAsset(val file: String, val dex: Int?, val shinyFile: String?)
 
 internal object SpriteAssetCatalog {
 
@@ -66,11 +66,11 @@ internal object SpriteAssetCatalog {
             val result = HashMap<String, SpriteAsset>(root.length() + 8)
             root.keys().forEach { id ->
                 val entry = root.optJSONObject(id) ?: return@forEach
-                val file = entry.optString("normal").takeIf { it.isNotBlank() && it != "null" }
-                    ?: entry.optString("shiny").takeIf { it.isNotBlank() && it != "null" }
-                if (file == null) return@forEach
+                val normal = entry.optString("normal").takeIf { it.isNotBlank() && it != "null" }
+                val shiny = entry.optString("shiny").takeIf { it.isNotBlank() && it != "null" }
+                val file = normal ?: shiny ?: return@forEach
                 val dex = entry.optInt("dex", -1).takeIf { it > 0 }
-                result[normalized(id)] = SpriteAsset(file, dex)
+                result[normalized(id)] = SpriteAsset(file, dex, shiny)
             }
             result
         }.getOrDefault(emptyMap())
@@ -81,16 +81,24 @@ internal object SpriteAssetCatalog {
     fun assetFor(context: Context, showdownId: String): SpriteAsset? =
         indexOf(context)[normalized(showdownId)]
 
-    fun image(context: Context, showdownId: String): ImageBitmap? {
-        bitmapCache.get(showdownId)?.let { return it }
-        val file = assetFor(context, showdownId)?.file ?: return null
-        val bitmap = runCatching {
-            context.assets.open("sprites/$file").use { BitmapFactory.decodeStream(it) }
-        }.getOrNull() ?: return null
+    fun image(context: Context, showdownId: String, shiny: Boolean = false): ImageBitmap? {
+        val key = if (shiny) "$showdownId#shiny" else showdownId
+        bitmapCache.get(key)?.let { return it }
+        val asset = assetFor(context, showdownId) ?: return null
+        val candidates = if (shiny) listOfNotNull(asset.shinyFile, asset.file) else listOfNotNull(asset.file)
+        val bitmap = candidates.firstNotNullOfOrNull { file ->
+            runCatching {
+                context.assets.open("sprites/$file").use { BitmapFactory.decodeStream(it) }
+            }.getOrNull()
+        } ?: return null
         val image = bitmap.asImageBitmap()
-        bitmapCache.put(showdownId, image)
+        bitmapCache.put(key, image)
         return image
     }
+
+    /** 是否有异色图（没有的话详情页点击头像就不该翻转）。 */
+    fun hasShiny(context: Context, showdownId: String): Boolean =
+        assetFor(context, showdownId)?.shinyFile != null
 
     /** 图鉴编号（001 这种格式），素材里没有这个形态时为 null。 */
     fun dexLabel(context: Context, showdownId: String): String? =
@@ -107,10 +115,11 @@ internal fun PokemonAvatar(
     displayName: String,
     size: Dp = 40.dp,
     fallbackColor: Color = Color(0xFFE3E5EA),
+    shiny: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val image = remember(showdownId) { SpriteAssetCatalog.image(context, showdownId) }
+    val image = remember(showdownId, shiny) { SpriteAssetCatalog.image(context, showdownId, shiny) }
     if (image != null) {
         Image(
             bitmap = image,

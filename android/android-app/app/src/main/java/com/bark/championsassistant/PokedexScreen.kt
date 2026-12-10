@@ -683,16 +683,34 @@ private fun PokemonDetailScreen(
             val jaName = remember(form.species.showdownId) {
                 SpeciesLocalization.jaNameFor(context, form.species.showdownId)
             }
+            var showShiny by rememberSaveable(form.species.showdownId) { mutableStateOf(false) }
+            val hasShiny = remember(form.species.showdownId) {
+                SpriteAssetCatalog.hasShiny(context, form.species.showdownId)
+            }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 PokemonAvatar(
                     showdownId = form.species.showdownId,
                     displayName = form.species.displayName,
                     size = 96.dp,
+                    shiny = showShiny,
                     fallbackColor = TYPE_COLORS[form.types.firstOrNull()] ?: Color(0xFF9FA19F),
+                    modifier = if (hasShiny) Modifier.clickable { showShiny = !showShiny } else Modifier,
                 )
                 Spacer(Modifier.width(14.dp))
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    if (dexLabel != null) DexNumberBadge(dexLabel)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        dexLabel?.let { DexNumberBadge(it) }
+                        if (showShiny) {
+                            Text(
+                                "异色",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = Color(0xFFB8860B),
+                                modifier = Modifier
+                                    .background(Color(0xFFFFF3C4), RoundedCornerShape(4.dp))
+                                    .padding(horizontal = 6.dp, vertical = 2.dp),
+                            )
+                        }
+                    }
                     Text(
                         form.species.displayName,
                         style = MaterialTheme.typography.headlineMedium,
