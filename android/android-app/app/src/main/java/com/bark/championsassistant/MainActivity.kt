@@ -739,6 +739,20 @@ private fun ManualCalculatorScreen(
         opponentSelection.config.item?.showdownId,
         gravity,
     )
+    // 防守方场上有钉子时，引擎会把「满血才成立」的特性（多重鳞片等）按非满血处理。
+    // 用户看不到这个差别，所以在结果下面点一句。
+    val hazardNotes = buildList {
+        val fullHpHalf = opponentAbilityId in setOf("Multiscale", "Shadow Shield", "Tera Shell")
+        if (fullHpHalf) {
+            val boots = opponentSelection.config.item?.showdownId?.equals("Heavy-Duty Boots", ignoreCase = true) == true
+            // 隐形岩算给所有没穿厚底靴的；撒菱只算给不飘的。
+            val broken = !boots && (opponentStealthRock || (opponentSpikes > 0 && defenderGrounded))
+            if (broken) {
+                val name = opponentSelection.config.ability?.displayName ?: opponentAbilityId
+                add("防守方场上有钉子，$name 条件被破坏")
+            }
+        }
+    }
     val otherConditionsSummary = buildList {
         if (gravity) add("重力")
         if (wonderRoom) add("奇妙空间")
@@ -1365,7 +1379,15 @@ private fun ManualCalculatorScreen(
             moves = detailMoves,
         )
         // 段数提示只描述主招式，多招时每一招都挂一遍反而误导。
-        result?.let { CalculationResultCard(it, manualStateHints, if (extraMoves.isEmpty()) hitsNote else "", detail) }
+        result?.let {
+            CalculationResultCard(
+                result = it,
+                stateHints = manualStateHints,
+                hitsNote = if (extraMoves.isEmpty()) hitsNote else "",
+                detail = detail,
+                extraNotes = hazardNotes,
+            )
+        }
         Spacer(Modifier.height(16.dp))
     }
 }
@@ -1954,22 +1976,6 @@ private fun CalculatorSideCard(
                     }
                 }
             }
-
-            CompactPicker(
-                label = "状态",
-                options = listOf(
-                    "" to "无",
-                    "brn" to "灼伤",
-                    "psn" to "中毒",
-                    "tox" to "剧毒",
-                    "par" to "麻痹",
-                    "slp" to "睡眠",
-                    "frz" to "冰冻",
-                ),
-                selected = status,
-                modifier = Modifier.fillMaxWidth(),
-                onSelect = onStatus,
-            )
 
             if (showScreens) {
                 TextButton(onClick = { screensExpanded = !screensExpanded }) {
@@ -2881,6 +2887,7 @@ private fun CalculationResultCard(
     stateHints: List<String> = emptyList(),
     hitsNote: String = "",
     detail: CalculationDetail? = null,
+    extraNotes: List<String> = emptyList(),
 ) {
     SectionCard(if (result.direction == "OWN_TO_OPPONENT") "结果：我方输出" else "结果：我方承伤") {
         Text("${result.attacker}  →  ${result.defender}", fontWeight = FontWeight.Bold)
@@ -2934,6 +2941,11 @@ private fun CalculationResultCard(
             HorizontalDivider()
             Text("状态加成（已计入）", fontWeight = FontWeight.Bold, color = Color(0xFF2F6B5E))
             stateHints.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
+        }
+        if (extraNotes.isNotEmpty()) {
+            HorizontalDivider()
+            Text("未生效的加成", fontWeight = FontWeight.Bold, color = Color(0xFFB26A00))
+            extraNotes.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
         }
         if (result.warnings.isNotEmpty()) {
             HorizontalDivider()
